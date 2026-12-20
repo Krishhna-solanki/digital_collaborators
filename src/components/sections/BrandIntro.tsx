@@ -167,7 +167,7 @@ export function BrandIntro() {
           <div ref={panel} className="md:col-span-6">
             <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#01081f] p-4 sm:p-6">
               <PixelGrid />
-              <div className="pointer-events-none absolute inset-x-5 bottom-4 flex justify-between font-display text-[10px] tracking-[0.3em] text-lavender/70 sm:inset-x-7 sm:bottom-6">
+              <div className="pointer-events-none absolute inset-x-5 bottom-4 flex justify-between font-display text-[11px] tracking-[0.3em] text-lavender/90 sm:inset-x-7 sm:bottom-6">
                 <span>MOVE · TAP</span>
                 <span>PX / 01</span>
               </div>

@@ -66,9 +66,12 @@ export function PixelField({ count, reduced }: { count: number; reduced: boolean
   useLayoutEffect(() => {
     const r = seeded(11);
     const c = new THREE.Color();
-    cubes.forEach((_, i) => {
+    cubes.forEach((cube, i) => {
       c.set(PALETTE[Math.floor(r() * PALETTE.length)]);
       c.offsetHSL(0, 0, (r() - 0.5) * 0.08);
+      // keep the copy side (left) calmer so cubes never compete with text/nav
+      if (cube.x < -3) c.multiplyScalar(0.5);
+      else if (cube.x < 1) c.multiplyScalar(0.75);
       mesh.current.setColorAt(i, c);
     });
     if (mesh.current.instanceColor) mesh.current.instanceColor.needsUpdate = true;
@@ -159,7 +162,7 @@ export function PixelField({ count, reduced }: { count: number; reduced: boolean
       const bob = Math.sin(t * 0.6 + c.phase) * c.wobble * m;
       _dummy.position.set(c.x + O[i3], y + bob + O[i3 + 1], lz + O[i3 + 2]);
       _dummy.rotation.set(bob * 0.6 + T[i], bob * 0.8 + T[i] * 0.7, T[i] * 0.3);
-      _dummy.scale.setScalar(c.s * e);
+      _dummy.scale.setScalar(c.s * e * (c.x < -3 ? 0.78 : c.x < 1 ? 0.9 : 1));
       _dummy.updateMatrix();
       mesh.current.setMatrixAt(i, _dummy.matrix);
     }

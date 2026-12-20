@@ -42,12 +42,19 @@ export function Navbar() {
       <motion.header
         initial={{ y: -30, opacity: 0 }}
         animate={intro ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
         className="fixed inset-x-0 top-0 z-[90] px-4 pt-4 md:px-6"
       >
+        {/* soft top veil so page content never peeks untidily around the pill */}
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-obsidian/75 via-obsidian/35 to-transparent backdrop-blur-[3px] transition-opacity duration-500 [mask-image:linear-gradient(to_bottom,black_55%,transparent)] ${
+            scrolled ? "opacity-100" : "opacity-60"
+          }`}
+        />
         <nav
           aria-label="Main"
-          className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full py-1.5 pl-4 pr-2.5 transition-all duration-500 ease-out-expo ${
+          className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full py-2 pl-5 pr-2.5 transition-all duration-500 ease-out-expo ${
             scrolled
               ? "border border-white/10 bg-obsidian/60 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
               : "border border-transparent bg-transparent"
@@ -62,7 +69,7 @@ export function Navbar() {
               width={618}
               height={478}
               fetchPriority="high"
-              className="h-16 w-auto drop-shadow-[0_4px_18px_rgba(124,58,237,0.45)] sm:h-[4.5rem] lg:h-20"
+              className="h-[3.25rem] w-auto drop-shadow-[0_4px_18px_rgba(124,58,237,0.45)] sm:h-[3.625rem] lg:h-16"
             />
           </Link>
 

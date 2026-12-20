@@ -20,12 +20,12 @@ const line: Variants = {
   show: (i: number) => ({
     y: "0%",
     rotate: 0,
-    transition: { duration: 1, ease: EASE, delay: 0.05 + i * 0.09 },
+    transition: { duration: 1.25, ease: EASE, delay: 0.1 + i * 0.13 },
   }),
 };
 const fade: Variants = {
   hidden: { opacity: 0, y: 24 },
-  show: (d: number) => ({ opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE, delay: d } }),
+  show: (d: number) => ({ opacity: 1, y: 0, transition: { duration: 1.15, ease: EASE, delay: d } }),
 };
 
 const SERVICES = ["Websites", "Branding", "Social Media", "SEO & Ads", "Automation"];
@@ -117,8 +117,11 @@ export function Hero() {
 
         {/* readability veils */}
         {/* (kept to the text side so the 3D logo stays bright) */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 via-45% to-transparent to-65% md:hidden" />
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-obsidian/95 via-obsidian/55 via-35% to-transparent to-55% md:block" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 via-55% to-obsidian/30 md:hidden" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-obsidian/95 via-obsidian/70 via-40% to-transparent to-62% md:block" />
+        {/* extra copy scrim + nav-zone veil: cubes frame the text, never fight it */}
+        <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_55%_60%_at_28%_52%,rgba(0,12,62,0.55),transparent_70%)] md:block" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-obsidian/80 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-obsidian to-transparent" />
 
         <div

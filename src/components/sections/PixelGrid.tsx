@@ -77,7 +77,7 @@ export function PixelGrid({ className = "" }: { className?: string }) {
     const tint = new Float32Array(N * N * 3); // precomputed gradient colour
 
     // Logo rect in board-cell coordinates, centred, aligned to the cell grid
-    const logoW = N * 0.68;
+    const logoW = N * 0.74;
     const logoH = (logoW * MASK_ROWS) / MASK_COLS;
     const logoX = (N - logoW) / 2;
     const logoY = (N - logoH) / 2 - N * 0.015;
@@ -90,7 +90,7 @@ export function PixelGrid({ className = "" }: { className?: string }) {
         const my = Math.floor(((y + 0.5 - logoY) / logoH) * MASK_ROWS);
         if (mx >= 0 && mx < MASK_COLS && my >= 0 && my < MASK_ROWS) {
           const c = Number(LOGO_MASK[my][mx]) / 9;
-          cover[i] = c < 0.22 ? 0 : c; // crisp pixel-art edges
+          cover[i] = c < 0.34 ? 0 : c; // crisp pixel-art edges, no stray specks
           if (cover[i] > 0) delay[i] += 0.12; // board first, logo forms into it
         }
         // logo cells take the full gradient across the mark itself
@@ -103,6 +103,22 @@ export function PixelGrid({ className = "" }: { className?: string }) {
         tint[i * 3] = r;
         tint[i * 3 + 1] = g;
         tint[i * 3 + 2] = b;
+      }
+    }
+
+    // drop isolated low-coverage cells so the mark's edge never looks eroded
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const i = y * N + x;
+        if (cover[i] === 0 || cover[i] >= 0.6) continue;
+        let neighbours = 0;
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if ((dx || dy) && nx >= 0 && nx < N && ny >= 0 && ny < N && cover[ny * N + nx] > 0) neighbours++;
+          }
+        if (neighbours <= 2) cover[i] = 0;
       }
     }
 

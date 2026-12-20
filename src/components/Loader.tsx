@@ -8,15 +8,15 @@ import { LOGO_ICON, SITE } from "@/lib/site";
 const SEGMENTS = 28;
 const COVER_COLS = 12; // pixel tiles over the DC mark (≈ 9:8)
 const COVER_ROWS = 11;
-const MIN_SHOW_MS = 850; // let the mark land, but never linger
-const MAX_WAIT_MS = 2200; // never block the page longer than this, scene or not
+const MIN_SHOW_MS = 1350; // let the mark land and breathe before entry
+const MAX_WAIT_MS = 3000; // never block the page longer than this, scene or not
 
 /**
  * Preloader, kept deliberately cheap so it never lags:
  * one canvas paints the pixel-tile backdrop (no hundreds of DOM tiles),
  * progress only touches styles that actually change, and the exit is a
- * single canvas dissolve that overlaps the hero entry — total time on
- * screen is ~1.2–1.7s instead of waiting on the 3D scene.
+ * single canvas dissolve that overlaps the hero entry — a calm ~2.6s
+ * entry instead of waiting on the 3D scene.
  */
 export function Loader() {
   const root = useRef<HTMLDivElement>(null);
@@ -61,7 +61,7 @@ export function Loader() {
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         const d = Math.hypot((x + 0.5) * tile - cx, (y + 0.5) * tile - cy) / maxD;
-        tileDelay[y * cols + x] = d * 0.38 + Math.random() * 0.06;
+        tileDelay[y * cols + x] = d * 0.5 + Math.random() * 0.05;
       }
     }
 
@@ -71,7 +71,7 @@ export function Loader() {
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           const i = y * cols + x;
-          const local = Math.min(1, Math.max(0, (exitT - tileDelay[i]) / 0.34));
+          const local = Math.min(1, Math.max(0, (exitT - tileDelay[i]) / 0.42));
           if (local >= 1) continue;
           const shrink = local * local;
           const inset = (tile * shrink) / 2;
@@ -143,16 +143,16 @@ export function Loader() {
       }
 
       // hero entry overlaps the dissolve so there is no dead frame or jump
-      gsap.to(heroState, { intro: 1, duration: 1.8, ease: "expo.out", delay: 0.1 });
-      gsap.to(counter, { v: 100, duration: 0.3, ease: "power2.out", onUpdate: render });
-      gsap.to(content.current, { y: -28, opacity: 0, duration: 0.4, ease: "power3.in" });
-      gsap.delayedCall(0.18, finishIntro);
+      gsap.to(heroState, { intro: 1, duration: 2.6, ease: "sine.inOut", delay: 0.15 });
+      gsap.to(counter, { v: 100, duration: 0.55, ease: "power2.inOut", onUpdate: render });
+      gsap.to(content.current, { y: -18, opacity: 0, duration: 0.7, ease: "power2.inOut" });
+      gsap.delayedCall(0.35, finishIntro);
 
       const t0 = performance.now();
-      const DISSOLVE_MS = 780;
+      const DISSOLVE_MS = 1250;
       const step = () => {
         const t = Math.min(1, (performance.now() - t0) / DISSOLVE_MS);
-        paintTiles(t);
+        paintTiles(t * t * (3 - 2 * t)); // smoothstep: gentle start and landing
         if (t < 1) {
           raf = requestAnimationFrame(step);
         } else {
@@ -167,22 +167,22 @@ export function Loader() {
 
     const progressTween = gsap.to(counter, {
       v: 88,
-      duration: reduced ? 0.01 : 0.95,
-      ease: "power2.out",
+      duration: reduced ? 0.01 : 1.45,
+      ease: "power2.inOut",
       onUpdate: render,
     });
     const markTween = gsap.from("[data-loader-mark]", {
       opacity: 0,
-      scale: 0.96,
-      duration: 0.55,
+      scale: 0.97,
+      duration: 0.9,
       ease: "power2.out",
     });
     const lineTween = gsap.from("[data-loader-line]", {
       yPercent: 120,
-      duration: 0.8,
-      ease: "expo.out",
-      stagger: 0.07,
-      delay: 0.1,
+      duration: 1.05,
+      ease: "power3.out",
+      stagger: 0.1,
+      delay: 0.15,
     });
 
     const minTimer = setTimeout(
@@ -269,7 +269,7 @@ export function Loader() {
                 {Array.from({ length: COVER_COLS * COVER_ROWS }, (_, i) => (
                   <span
                     key={i}
-                    className="bg-[#010a2e] transition-[opacity,transform] duration-300 ease-out"
+                    className="bg-[#010a2e] transition-[opacity,transform] duration-[450ms] ease-out"
                     style={{ boxShadow: "0 0 0 1px #000c3e" }}
                   />
                 ))}
