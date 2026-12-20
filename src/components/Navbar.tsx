@@ -3,19 +3,21 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { getLenis, useIntroDone } from "@/lib/heroState";
 import { LOGO, SITE } from "@/lib/site";
 
 const LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
   { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
-  const intro = useIntroDone();
+  const pathname = usePathname();
+  const intro = useIntroDone() || pathname !== "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 

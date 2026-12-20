@@ -7,7 +7,7 @@ import { heroState } from "@/lib/heroState";
 import { LOGO_ICON, LOGO_ICON_ASPECT } from "@/lib/site";
 
 /*
- * The logo's D mark as a physical 3D object: the same PNG is stacked in thin
+ * The logo's DC mark as a physical 3D object: the same PNG is stacked in thin
  * layers. The front face keeps the artwork's own colours (with soft reflections),
  * a narrow lighter "bevel" rim sits just behind it, and the body layers shade
  * from mid to deep violet so the sides read as solid. No halo / neon glow.
@@ -25,7 +25,7 @@ const BODY = Array.from({ length: BODY_LAYERS }, (_, i) => {
   const k = (i + 1) / BODY_LAYERS;
   return {
     z: -DEPTH * (0.18 + 0.82 * k),
-    color: new THREE.Color("#5a34b8").lerp(new THREE.Color("#1c0d40"), k),
+    color: new THREE.Color("#1d4ed8").lerp(new THREE.Color("#000c3e"), k),
   };
 });
 
@@ -143,7 +143,7 @@ export function LogoSculpture({ reduced }: { reduced: boolean }) {
             <meshPhysicalMaterial
               map={map}
               alphaTest={0.5}
-              color="#b892ff"
+              color="#7dd3fc"
               metalness={0.6}
               roughness={0.2}
               clearcoat={1}

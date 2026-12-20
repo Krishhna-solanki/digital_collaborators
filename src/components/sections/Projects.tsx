@@ -54,19 +54,19 @@ function ProjectCard({ p, onHover }: { p: Project; onHover: (on: boolean) => voi
           whileInView={{ clipPath: "inset(0% 0% 0% 0% round 26px)" }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 1.3, ease: EASE }}
-          className="relative aspect-[16/11] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#110e18]"
+          className="relative aspect-[16/11] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#081a42]"
         >
           {/* parallax layer */}
           <motion.div style={{ y }} className="absolute -inset-y-[8%] inset-x-0">
             <div
               className="absolute inset-0"
               style={{
-                background: `radial-gradient(120% 90% at 20% 10%, color-mix(in oklab, ${p.mock.accent} 35%, #110e18), #0d0b13 70%)`,
+                background: `radial-gradient(120% 90% at 20% 10%, color-mix(in oklab, ${p.mock.accent} 35%, #081a42), #030b24 70%)`,
               }}
             />
             {/* browser frame */}
             <div className="absolute inset-x-[7%] bottom-[2%] top-[16%] overflow-hidden rounded-t-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10 transition-transform duration-700 ease-out-expo [transform:perspective(1200px)_rotateX(0deg)] group-hover:[transform:perspective(1200px)_rotateX(5deg)_translateY(-2%)]">
-              <div className="flex items-center gap-1.5 bg-[#1b1823] px-3 py-2">
+              <div className="flex items-center gap-1.5 bg-[#0b1d45] px-3 py-2">
                 <span className="size-2 rounded-full bg-white/20" />
                 <span className="size-2 rounded-full bg-white/20" />
                 <span className="size-2 rounded-full bg-white/20" />
@@ -194,7 +194,7 @@ export function Projects() {
         mx.set(e.clientX);
         my.set(e.clientY);
       }}
-      className="relative z-40 overflow-hidden rounded-t-[32px] border-t border-white/[0.08] bg-[#0c0a12] motion-safe:md:-mt-[100vh] md:rounded-t-[56px]"
+      className="relative z-40 overflow-hidden rounded-t-[32px] border-t border-white/[0.08] bg-[#010a2e] motion-safe:md:-mt-[100vh] md:rounded-t-[56px]"
     >
       <div ref={dim} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-obsidian opacity-0" />
       <div ref={inner} className="relative">
@@ -284,10 +284,10 @@ export function Projects() {
             Every project starts with understanding the business behind it. Here&apos;s a look at how we work.
           </p>
           <Link
-            href="/work"
+            href="/contact"
             className="group inline-flex items-center gap-3 rounded-full border border-white/15 px-6 py-3.5 font-display text-sm font-semibold transition-colors hover:border-orchid hover:bg-orchid"
           >
-            View all projects
+            Start your project
             <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">→</span>
           </Link>
         </div>

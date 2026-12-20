@@ -10,7 +10,7 @@ import { heroState, seeded } from "@/lib/heroState";
 import { LOGO_ICON } from "@/lib/site";
 
 /*
- * The logo's D mark, rebuilt from its own pixels: logo-icon.png is sampled into a
+ * The logo's DC mark, rebuilt from its own pixels: logo-icon.png is sampled into a
  * grid and every opaque sample becomes a small cube in that pixel's colour.
  * Cubes fly in and assemble the logo on scroll, pop toward the cursor, and
  * burst apart on click.
@@ -168,7 +168,7 @@ function Drift({ reduced }: { reduced: boolean }) {
   });
   return (
     <instancedMesh ref={mesh} args={[geometry, undefined, items.length]} frustumCulled={false}>
-      <meshPhysicalMaterial color="#8B35F5" metalness={0.5} roughness={0.2} clearcoat={1} envMapIntensity={1.6} />
+      <meshPhysicalMaterial color="#7c3aed" metalness={0.5} roughness={0.2} clearcoat={1} envMapIntensity={1.6} />
     </instancedMesh>
   );
 }
@@ -196,10 +196,10 @@ export default function CtaScene({ shared, active }: { shared: RefObject<CtaShar
       {/* bright, even light so the cubes keep the logo's own colours */}
       <ambientLight intensity={1.6} />
       <directionalLight position={[3, 4, 8]} intensity={1.4} color="#ffffff" />
-      <pointLight position={[-4, 2, 5]} intensity={14} color="#c34dff" distance={20} />
+      <pointLight position={[-4, 2, 5]} intensity={14} color="#22d3ee" distance={20} />
       <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={3} color="#D946EF" position={[-6, 2, 3]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
-        <Lightformer form="rect" intensity={2} color="#6200EA" position={[6, -1, 3]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} />
+        <Lightformer form="rect" intensity={3} color="#7c3aed" position={[-6, 2, 3]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
+        <Lightformer form="rect" intensity={2} color="#06b6d4" position={[6, -1, 3]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} />
         <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[12, 1.2, 1]} />
       </Environment>
       {voxels && voxels.length > 0 && (

@@ -27,7 +27,7 @@ function PointerLight({ reduced }: { reduced: boolean }) {
     const flash = reduced ? 0 : Math.max(0, 1 - age / 0.6);
     light.current.intensity = 22 + flash * 70;
   });
-  return <pointLight ref={light} color="#c34dff" intensity={22} distance={16} decay={2} />;
+  return <pointLight ref={light} color="#22d3ee" intensity={22} distance={16} decay={2} />;
 }
 
 /** Intro fly-in + pointer drift + scroll dolly. */
@@ -69,23 +69,23 @@ export default function HeroScene({ active = true }: { active?: boolean }) {
       camera={{ position: [0, 0, 22], fov: 40, near: 0.1, far: 80 }}
       gl={{ antialias: mobile, powerPreference: "high-performance", alpha: false }}
       onCreated={({ scene }) => {
-        scene.background = new THREE.Color("#08080D");
+        scene.background = new THREE.Color("#000c3e");
       }}
       aria-hidden
     >
-      <fog attach="fog" args={["#08080D", 17, 40]} />
+      <fog attach="fog" args={["#000c3e", 17, 40]} />
       <ambientLight intensity={0.15} />
-      <directionalLight position={[6, 8, 6]} intensity={1.2} color="#f0e6ff" />
+      <directionalLight position={[6, 8, 6]} intensity={1.2} color="#e0f2fe" />
       <PointerLight reduced={reduced} />
       <CameraRig reduced={reduced} />
 
       <Suspense fallback={null}>
         <Environment resolution={256} frames={1}>
-          <Lightformer form="rect" intensity={5} color="#D946EF" position={[-6, 2, 3]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
-          <Lightformer form="rect" intensity={4} color="#6200EA" position={[6, -1, 3]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} />
+          <Lightformer form="rect" intensity={5} color="#7c3aed" position={[-6, 2, 3]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
+          <Lightformer form="rect" intensity={4} color="#06b6d4" position={[6, -1, 3]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} />
           <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[12, 1.2, 1]} />
-          <Lightformer form="ring" intensity={3} color="#C34DFF" position={[2, 1, 6]} scale={2.5} />
-          <Lightformer form="rect" intensity={1.2} color="#8B35F5" position={[0, 0, -10]} scale={[20, 20, 1]} />
+          <Lightformer form="ring" intensity={3} color="#22d3ee" position={[2, 1, 6]} scale={2.5} />
+          <Lightformer form="rect" intensity={1.2} color="#7c3aed" position={[0, 0, -10]} scale={[20, 20, 1]} />
         </Environment>
 
         <PixelField count={mobile ? 90 : 260} reduced={reduced} />

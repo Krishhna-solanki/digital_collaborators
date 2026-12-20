@@ -9,10 +9,10 @@ import { LOGO_ICON, SITE } from "@/lib/site";
 
 const NAV = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
-  { label: "Insights", href: "/insights" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -200,7 +200,7 @@ export function Footer() {
               </Link>
               <button
                 type="button"
-                onClick={() => getLenis()?.scrollTo(0, { duration: 2 })}
+                onClick={() => { const lenis = getLenis(); if (lenis) lenis.scrollTo(0, { duration: 2 }); else window.scrollTo({ top: 0, behavior: "smooth" }); }}
                 className="group inline-flex items-center gap-2 hover:text-white"
               >
                 Back to top

@@ -20,8 +20,8 @@ export const SITE = {
   year: 2026,
 };
 
-/** the official full logo (transparent PNG, 2172 × 724): used in the header only */
-export const LOGO = "/brand/logo.png";
-/** just the D mark, cropped from the official logo (504 × 448): used everywhere else */
-export const LOGO_ICON = "/brand/logo-icon.png";
-export const LOGO_ICON_ASPECT = 448 / 504; // height / width
+/** the official full logo (transparent SVG, 1772 × 652): used in the header only */
+export const LOGO = "/brand/logo.svg";
+/** just the DC mark (transparent SVG, 618 × 478): used everywhere else */
+export const LOGO_ICON = "/brand/logo-icon.svg";
+export const LOGO_ICON_ASPECT = 478 / 618; // height / width

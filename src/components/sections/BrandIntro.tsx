@@ -131,9 +131,9 @@ export function BrandIntro() {
       ref={section}
       id="about-intro"
       aria-labelledby="intro-title"
-      className="relative z-20 -mt-px overflow-hidden rounded-t-[32px] border-t border-white/[0.08] bg-[#0c0a12] md:rounded-t-[56px]"
+      className="relative z-20 -mt-px overflow-hidden rounded-t-[32px] border-t border-white/[0.08] bg-[#010a2e] md:rounded-t-[56px]"
     >
-      {/* soft purple glow along the top edge */}
+      {/* soft violet-cyan glow along the top edge */}
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[120px]"
@@ -165,7 +165,7 @@ export function BrandIntro() {
 
         <div className="mt-14 grid items-start gap-12 md:mt-24 md:grid-cols-12 md:gap-10">
           <div ref={panel} className="md:col-span-6">
-            <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#09070e] p-4 sm:p-6">
+            <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#01081f] p-4 sm:p-6">
               <PixelGrid />
               <div className="pointer-events-none absolute inset-x-5 bottom-4 flex justify-between font-display text-[10px] tracking-[0.3em] text-lavender/70 sm:inset-x-7 sm:bottom-6">
                 <span>MOVE · TAP</span>
@@ -199,7 +199,7 @@ export function BrandIntro() {
 
             <div data-reveal className="mt-10">
               <Link
-                href="/about"
+                href="/#about"
                 className="group inline-flex items-center gap-3 font-display text-sm font-semibold tracking-[0.14em] uppercase"
               >
                 <span className="relative">

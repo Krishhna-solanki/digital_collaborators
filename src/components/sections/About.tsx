@@ -284,7 +284,7 @@ export function About() {
                 onClick={() => setActive(i)}
                 aria-expanded={on}
                 className={`group relative flex min-w-0 flex-col overflow-hidden rounded-[28px] border p-6 text-left transition-[flex-grow,border-color,background-color] duration-700 ease-out-expo sm:p-8 ${
-                  on ? "is-active border-orchid/30 bg-[#120e1b] md:grow-[2.4]" : "border-white/[0.08] bg-[#0e0b14] md:grow"
+                  on ? "is-active border-orchid/30 bg-[#0a1e4a] md:grow-[2.4]" : "border-white/[0.08] bg-[#04102e] md:grow"
                 } md:basis-0`}
               >
                 {/* glow */}
@@ -345,7 +345,7 @@ export function About() {
             Want the full story: how we started, what we value and how we work with clients?
           </p>
           <Link
-            href="/about"
+            href="/#process"
             className="group inline-flex items-center gap-3 rounded-full border border-white/15 px-6 py-3.5 font-display text-sm font-semibold transition-colors hover:border-orchid hover:bg-orchid"
           >
             More about us

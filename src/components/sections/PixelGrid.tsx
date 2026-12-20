@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { heroState } from "@/lib/heroState";
 import { LOGO_ICON } from "@/lib/site";
 
-// logo gradient stops: #D946EF → #A020F0 → #6200EA
+// logo gradient stops: #7c3aed → #2563eb → #06b6d4
 const STOPS = [
   [217, 70, 239],
   [160, 32, 240],
@@ -178,12 +178,12 @@ export function PixelGrid({ className = "" }: { className?: string }) {
   return (
     <div ref={wrap} className={`relative aspect-square w-full ${className}`}>
       <canvas ref={cv} className="absolute inset-0 touch-pan-y" aria-hidden />
-      {/* the logo's D mark */}
+      {/* the logo's DC mark */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={LOGO_ICON}
         alt=""
-        className="pointer-events-none absolute left-1/2 top-1/2 w-[48%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_10px_40px_rgba(139,53,245,0.45)]"
+        className="pointer-events-none absolute left-1/2 top-1/2 w-[48%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_10px_40px_rgba(124,58,237,0.45)]"
       />
     </div>
   );

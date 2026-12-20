@@ -41,7 +41,7 @@ function PixelQuestion({ pulse }: { pulse: number }) {
             data-faq-px
             className="block size-5 rounded-[3px] transition-[filter,translate] duration-300 hover:-translate-y-1 hover:brightness-150 sm:size-6"
             style={{
-              background: `color-mix(in oklab, #D946EF ${100 - ((c.x + (MARK.length - c.y)) / 16) * 100}%, #6200EA)`,
+              background: `color-mix(in oklab, #7c3aed ${100 - ((c.x + (MARK.length - c.y)) / 16) * 100}%, #06b6d4)`,
             }}
             initial={pulse ? { scale: 0.4, opacity: 0.4 } : false}
             animate={{ scale: 1, opacity: 1 }}

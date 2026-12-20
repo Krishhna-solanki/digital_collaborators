@@ -70,7 +70,7 @@ export function Particles({ count, reduced }: { count: number; reduced: boolean 
         transparent
         depthWrite={false}
         opacity={0.75}
-        color="#d9a6ff"
+        color="#a5f3fc"
         blending={THREE.AdditiveBlending}
       />
     </points>

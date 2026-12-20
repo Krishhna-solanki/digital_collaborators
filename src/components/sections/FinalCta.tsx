@@ -117,7 +117,7 @@ export function FinalCta() {
       aria-labelledby="cta-title"
       onPointerMove={move}
       onPointerDown={burst}
-      className="relative z-[78] flex min-h-screen items-center overflow-hidden rounded-t-[32px] border-t border-white/[0.08] bg-[#0c0a12] md:rounded-t-[56px]"
+      className="relative z-[78] flex min-h-screen items-center overflow-hidden rounded-t-[32px] border-t border-white/[0.08] bg-[#010a2e] md:rounded-t-[56px]"
     >
       {/* 3D pixel sculpture */}
       <div className="absolute inset-0">{mounted && <CtaScene shared={shared} active={visible} />}</div>
@@ -130,8 +130,8 @@ export function FinalCta() {
         style={{ background: "var(--logo-gradient)", transform: "translate(50vw, 50vh) translate(-50%, -50%)" }}
       />
       {/* readability veils */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0a12] via-[#0c0a12]/60 to-transparent md:hidden" />
-      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0c0a12] via-[#0c0a12]/70 to-transparent md:block" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#010a2e] via-[#010a2e]/60 to-transparent md:hidden" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#010a2e] via-[#010a2e]/70 to-transparent md:block" />
 
       <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-20 pt-[52vh] sm:px-8 md:px-10 md:py-32">
         <div data-cta-fade className="flex items-center gap-4 font-display text-[11px] tracking-[0.3em] text-lavender sm:text-xs">

@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { heroState, inputStrength, nowSec, seeded } from "@/lib/heroState";
 
-const PALETTE = ["#C34DFF", "#8B35F5", "#A020F0", "#6200EA", "#D946EF", "#7B3CFF"];
+const PALETTE = ["#22d3ee", "#7c3aed", "#2563eb", "#06b6d4", "#7c3aed", "#3b82f6"];
 const SPAN_Y = 22; // vertical wrap range (local units)
 
 // interaction tuning

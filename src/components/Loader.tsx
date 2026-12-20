@@ -15,7 +15,7 @@ const COVER_ROWS = 11;
 /**
  * Preloader: pixel tiles uncover the logo (and a pixel-block bar fills)
  * while the 3D scene compiles, then the screen
- * breaks into pixels that flash purple and dissolve outward from the centre,
+ * breaks into pixels that flash violet and cyan and dissolve outward from the centre,
  * revealing the hero as its camera flies in.
  */
 export function Loader() {
@@ -95,7 +95,7 @@ export function Loader() {
               ? { opacity: 0, duration: 0.3 }
               : {
                   keyframes: [
-                    { backgroundColor: "#2a0f55", duration: 0.14, ease: "none" },
+                    { backgroundColor: "#071638", duration: 0.14, ease: "none" },
                     { scale: 0, rotate: 45, duration: 0.55, ease: "power3.in" },
                   ],
                   stagger: (i: number) => delays[i],
@@ -153,7 +153,7 @@ export function Loader() {
         style={{ gridTemplateColumns: `repeat(${COLS}, var(--tile))`, gridAutoRows: "var(--tile)" }}
       >
         {Array.from({ length: COLS * ROWS }, (_, i) => (
-          <div key={i} data-tile className="bg-obsidian" style={{ boxShadow: "0 0 0 1px #08080D" }} />
+          <div key={i} data-tile className="bg-obsidian" style={{ boxShadow: "0 0 0 1px #000c3e" }} />
         ))}
       </div>
 
@@ -178,7 +178,7 @@ export function Loader() {
               style={{ background: "var(--logo-gradient)" }}
             />
             <div className="relative">
-              {/* the logo's D mark */}
+              {/* the logo's DC mark */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO_ICON} alt={SITE.name} className="h-auto w-[min(42vw,200px)]" />
               {/* pixel tiles that uncover the logo as loading progresses */}
@@ -195,7 +195,7 @@ export function Loader() {
                   <span
                     key={i}
                     className="bg-obsidian transition-[opacity,transform] duration-500 ease-out"
-                    style={{ boxShadow: "0 0 0 1px #08080D" }}
+                    style={{ boxShadow: "0 0 0 1px #000c3e" }}
                   />
                 ))}
               </div>
@@ -219,7 +219,7 @@ export function Loader() {
                 className="h-[6px] flex-1 rounded-[1px] transition-[opacity,transform] duration-300"
                 style={{
                   opacity: 0.12,
-                  background: `color-mix(in oklab, #D946EF ${100 - (i / (SEGMENTS - 1)) * 100}%, #6200EA)`,
+                  background: `color-mix(in oklab, #7c3aed ${100 - (i / (SEGMENTS - 1)) * 100}%, #06b6d4)`,
                 }}
               />
             ))}

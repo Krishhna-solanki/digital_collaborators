@@ -248,9 +248,9 @@ export function Process() {
             <svg viewBox="0 0 600 600" className="absolute inset-0 size-full overflow-visible" aria-hidden>
               <defs>
                 <linearGradient id="pr-grad" x1="0" y1="1" x2="1" y2="0">
-                  <stop offset="0" stopColor="#6200EA" />
-                  <stop offset="0.5" stopColor="#A020F0" />
-                  <stop offset="1" stopColor="#D946EF" />
+                  <stop offset="0" stopColor="#06b6d4" />
+                  <stop offset="0.5" stopColor="#2563eb" />
+                  <stop offset="1" stopColor="#7c3aed" />
                 </linearGradient>
                 <filter id="pr-glow" x="-100%" y="-100%" width="300%" height="300%">
                   <feGaussianBlur stdDeviation="8" />
@@ -271,13 +271,13 @@ export function Process() {
                       width={32}
                       height={32}
                       rx={5}
-                      fill={done ? "url(#pr-grad)" : "#100d17"}
+                      fill={done ? "url(#pr-grad)" : "#071638"}
                       stroke={done ? "none" : "rgba(255,255,255,0.18)"}
                       strokeWidth="1.5"
                       style={{ transition: "fill .4s" }}
                     />
                     {i === active && (
-                      <rect x={-26} y={-26} width={52} height={52} rx={8} fill="none" stroke="#C34DFF" strokeOpacity="0.6">
+                      <rect x={-26} y={-26} width={52} height={52} rx={8} fill="none" stroke="#22d3ee" strokeOpacity="0.6">
                         <animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite" />
                       </rect>
                     )}
@@ -286,7 +286,7 @@ export function Process() {
               })}
               {/* climbing pixel */}
               <g ref={traveler} transform={`translate(${NODE[0].x} ${NODE[0].y})`}>
-                <rect x={-14} y={-14} width={28} height={28} fill="#D946EF" filter="url(#pr-glow)" opacity="0.9" />
+                <rect x={-14} y={-14} width={28} height={28} fill="#7c3aed" filter="url(#pr-glow)" opacity="0.9" />
                 <rect x={-7} y={-7} width={14} height={14} rx={2} fill="#fff" />
               </g>
             </svg>
@@ -339,7 +339,7 @@ export function Process() {
               <li
                 key={s.title}
                 data-pr-item
-                className="group relative rounded-[22px] border border-white/[0.08] bg-[#100d17] p-6 transition-colors duration-500 [&.is-active]:border-orchid/30"
+                className="group relative rounded-[22px] border border-white/[0.08] bg-[#071638] p-6 transition-colors duration-500 [&.is-active]:border-orchid/30"
               >
                 <span
                   aria-hidden

@@ -177,7 +177,7 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4"
           >
             <MagneticButton href="/contact">Start a Project</MagneticButton>
-            <MagneticButton href="/work" variant="ghost">
+            <MagneticButton href="/#work" variant="ghost">
               Explore Our Work
             </MagneticButton>
           </motion.div>

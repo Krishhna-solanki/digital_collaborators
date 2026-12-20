@@ -38,14 +38,14 @@ function ServiceCard({ s, i }: { s: Service; i: number }) {
       className="group relative shrink-0 [perspective:1200px] max-md:sticky max-md:top-[calc(5.5rem+var(--i)*14px)] md:h-[min(640px,74vh)] md:w-[min(440px,36vw)]"
       style={{ "--i": i } as React.CSSProperties}
     >
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#100d17] p-6 transition-[transform,border-color] duration-500 ease-out-expo [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover:border-orchid/40 group-[.is-active]:border-orchid/30 sm:p-8">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#071638] p-6 transition-[transform,border-color] duration-500 ease-out-expo [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover:border-orchid/40 group-[.is-active]:border-orchid/30 sm:p-8">
         {/* cursor spotlight */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgba(195,77,255,0.16), transparent 60%)",
+              "radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgba(34,211,238,0.16), transparent 60%)",
           }}
         />
         {/* gradient line on top edge */}

@@ -35,7 +35,7 @@ export function MagneticButton({ href, children, variant = "primary", className 
     "group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 font-display text-sm font-semibold tracking-[0.14em] uppercase outline-none transition-colors focus-visible:ring-2 focus-visible:ring-orchid focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian";
   const styles =
     variant === "primary"
-      ? "bg-electric text-white shadow-[0_10px_40px_-10px_rgba(139,53,245,0.7)]"
+      ? "bg-electric text-white shadow-[0_10px_40px_-10px_rgba(124,58,237,0.7)]"
       : "border border-white/15 bg-white/[0.03] text-white backdrop-blur-md hover:border-white/35";
 
   return (

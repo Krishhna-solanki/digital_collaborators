@@ -2,15 +2,15 @@ import type { CSSProperties } from "react";
 
 const FACES: { t: string; bg: string }[] = [
   // front, back, right, left, top, bottom
-  { t: "translateZ(var(--h))", bg: "linear-gradient(135deg,#a24bff,#7a2cf0)" },
-  { t: "rotateY(180deg) translateZ(var(--h))", bg: "#4a10b8" },
-  { t: "rotateY(90deg) translateZ(var(--h))", bg: "linear-gradient(135deg,#6d22e8,#4a10b8)" },
-  { t: "rotateY(-90deg) translateZ(var(--h))", bg: "linear-gradient(135deg,#b45cff,#8b35f5)" },
-  { t: "rotateX(90deg) translateZ(var(--h))", bg: "linear-gradient(135deg,#e9a8ff,#c34dff)" },
-  { t: "rotateX(-90deg) translateZ(var(--h))", bg: "#3a0c90" },
+  { t: "translateZ(var(--h))", bg: "linear-gradient(135deg,#6366f1,#4f46e5)" },
+  { t: "rotateY(180deg) translateZ(var(--h))", bg: "#1e3a8a" },
+  { t: "rotateY(90deg) translateZ(var(--h))", bg: "linear-gradient(135deg,#4338ca,#1e3a8a)" },
+  { t: "rotateY(-90deg) translateZ(var(--h))", bg: "linear-gradient(135deg,#38bdf8,#7c3aed)" },
+  { t: "rotateX(90deg) translateZ(var(--h))", bg: "linear-gradient(135deg,#a5f3fc,#22d3ee)" },
+  { t: "rotateX(-90deg) translateZ(var(--h))", bg: "#172554" },
 ];
-const ACCENT_TOP = "linear-gradient(135deg,#ffffff,#f0c6ff)";
-const ACCENT_FRONT = "linear-gradient(135deg,#e879f9,#c34dff)";
+const ACCENT_TOP = "linear-gradient(135deg,#ffffff,#cffafe)";
+const ACCENT_FRONT = "linear-gradient(135deg,#22d3ee,#22d3ee)";
 
 /**
  * A small CSS-3D cluster of glossy pixel cubes (no WebGL).

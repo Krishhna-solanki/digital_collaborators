@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title: "Digital Collaborators | Creative Technology & Digital Growth Studio",
   description:
     "Digital Collaborators helps businesses build a powerful digital presence through creative design, modern websites, branding and smart technology.",
+  icons: { icon: "/brand/logo-icon.svg", shortcut: "/brand/logo-icon.svg" },
   openGraph: {
     title: "Digital Collaborators | Your Vision. Our Digital Expertise.",
     description:
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080D",
+  themeColor: "#000c3e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
