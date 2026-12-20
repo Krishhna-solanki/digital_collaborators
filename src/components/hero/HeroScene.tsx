@@ -65,7 +65,7 @@ export default function HeroScene({ active = true }: { active?: boolean }) {
     <Canvas
       frameloop={active ? "always" : "never"}
       resize={{ offsetSize: true }}
-      dpr={mobile ? [1, 1.5] : [1, 1.75]}
+      dpr={mobile ? [1, 1.25] : [1, 1.5]}
       camera={{ position: [0, 0, 22], fov: 40, near: 0.1, far: 80 }}
       gl={{ antialias: mobile, powerPreference: "high-performance", alpha: false }}
       onCreated={({ scene }) => {

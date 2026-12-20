@@ -5,136 +5,212 @@ import { useEffect, useRef, useState } from "react";
 import { finishIntro, heroState, onSceneReady } from "@/lib/heroState";
 import { LOGO_ICON, SITE } from "@/lib/site";
 
-const COLS = 28;
-const ROWS = 18;
-const MAX_WAIT_MS = 6000; // never block the page longer than this
 const SEGMENTS = 28;
-const COVER_COLS = 12; // pixel tiles over the D mark (≈ 9:8)
+const COVER_COLS = 12; // pixel tiles over the DC mark (≈ 9:8)
 const COVER_ROWS = 11;
+const MIN_SHOW_MS = 850; // let the mark land, but never linger
+const MAX_WAIT_MS = 2200; // never block the page longer than this, scene or not
 
 /**
- * Preloader: pixel tiles uncover the logo (and a pixel-block bar fills)
- * while the 3D scene compiles, then the screen
- * breaks into pixels that flash violet and cyan and dissolve outward from the centre,
- * revealing the hero as its camera flies in.
+ * Preloader, kept deliberately cheap so it never lags:
+ * one canvas paints the pixel-tile backdrop (no hundreds of DOM tiles),
+ * progress only touches styles that actually change, and the exit is a
+ * single canvas dissolve that overlaps the hero entry — total time on
+ * screen is ~1.2–1.7s instead of waiting on the 3D scene.
  */
 export function Loader() {
   const root = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const cover = useRef<HTMLDivElement>(null);
-  const progress = useRef({ v: 0 });
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
+    const cv = canvas.current;
+    if (!el || !cv) return;
+    const ctx2d = cv.getContext("2d");
+    if (!ctx2d) {
+      finishIntro();
+      setGone(true);
+      return;
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
 
-    const tiles = Array.from(el.querySelectorAll<HTMLElement>("[data-tile]"));
-    const onScreen: HTMLElement[] = [];
-    const delays: number[] = [];
-    const cx = vw / 2;
-    const cy = vh / 2;
+    // lock scroll (touch included) until the curtain opens
+    const html = document.documentElement;
+    const prevOverflow = html.style.overflow;
+    html.style.overflow = "hidden";
+
+    /* ---- pixel-tile backdrop on one canvas ---- */
+    const tile = window.innerWidth < 768 ? 56 : 88;
+    const cols = Math.ceil(window.innerWidth / tile);
+    const rows = Math.ceil(window.innerHeight / tile);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    cv.width = Math.round(cols * tile * dpr);
+    cv.height = Math.round(rows * tile * dpr);
+    cv.style.width = `${cols * tile}px`;
+    cv.style.height = `${rows * tile}px`;
+    ctx2d.scale(dpr, dpr);
+
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
     const maxD = Math.hypot(cx, cy);
-    tiles.forEach((t) => {
-      const r = t.getBoundingClientRect();
-      if (r.left < vw && r.top < vh) {
-        onScreen.push(t);
-        const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy) / maxD;
-        delays.push(d * 0.75 + Math.random() * 0.12);
-      } else {
-        t.style.visibility = "hidden";
+    const tileDelay = new Float32Array(cols * rows);
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const d = Math.hypot((x + 0.5) * tile - cx, (y + 0.5) * tile - cy) / maxD;
+        tileDelay[y * cols + x] = d * 0.38 + Math.random() * 0.06;
       }
-    });
+    }
 
-    const counter = progress.current;
-    counter.v = 0;
+    const paintTiles = (exitT: number) => {
+      // exitT: 0 = fully covered, 1 = fully dissolved
+      ctx2d.clearRect(0, 0, cols * tile, rows * tile);
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          const local = Math.min(1, Math.max(0, (exitT - tileDelay[i]) / 0.34));
+          if (local >= 1) continue;
+          const shrink = local * local;
+          const inset = (tile * shrink) / 2;
+          if (local > 0) {
+            // flash brand violet → cyan as the tile dissolves
+            const t = (x / cols + (rows - y) / rows) / 2;
+            const r = Math.round(124 + (6 - 124) * t);
+            const g = Math.round(58 + (182 - 58) * t);
+            const b = Math.round(237 + (212 - 237) * t);
+            ctx2d.fillStyle = `rgb(${r},${g},${b})`;
+          } else {
+            ctx2d.fillStyle = "#010a2e";
+          }
+          ctx2d.fillRect(x * tile + inset + 0.5, y * tile + inset + 0.5, tile - inset * 2 - 1, tile - inset * 2 - 1);
+        }
+      }
+    };
+    paintTiles(0);
+
+    /* ---- progress: cover tiles uncover + segment bar, change-only writes ---- */
+    const counter = { v: 0 };
     const segs = Array.from(bar.current?.children ?? []) as HTMLElement[];
-    // pixel tiles covering the logo: each uncovers at its own progress threshold (left → right, jittered)
     const coverCells = Array.from(cover.current?.children ?? []) as HTMLElement[];
     const thresholds = coverCells.map((_, i) => {
-      const x = i % COVER_COLS;
-      return 2 + ((x / COVER_COLS) * 0.65 + Math.random() * 0.35) * 94;
+      const col = i % COVER_COLS;
+      return 2 + ((col / COVER_COLS) * 0.65 + Math.random() * 0.35) * 94;
     });
+    const coverOn = new Array<boolean>(coverCells.length).fill(false);
+    let litCount = -1;
     const render = () => {
-      coverCells.forEach((c, i) => {
+      for (let i = 0; i < coverCells.length; i++) {
         const on = counter.v >= thresholds[i];
-        c.style.opacity = on ? "0" : "1";
-        c.style.transform = on ? "scale(0.4) rotate(45deg)" : "scale(1)";
-      });
+        if (on !== coverOn[i]) {
+          coverOn[i] = on;
+          coverCells[i].style.opacity = on ? "0" : "1";
+          coverCells[i].style.transform = on ? "scale(0.4) rotate(45deg)" : "scale(1)";
+        }
+      }
       const lit = Math.round((counter.v / 100) * segs.length);
-      segs.forEach((s, i) => {
-        s.style.opacity = i < lit ? "1" : "0.12";
-        s.style.transform = i === lit - 1 && counter.v < 100 ? "translateY(-3px)" : "translateY(0)";
-      });
+      if (lit !== litCount) {
+        litCount = lit;
+        segs.forEach((s, i) => {
+          s.style.opacity = i < lit ? "1" : "0.12";
+        });
+      }
     };
+    render();
 
-    const ctx = gsap.context(() => {}, el);
     let ready = false;
-    let filled = false;
+    let minShown = false;
     let exiting = false;
+    let raf = 0;
 
     const exit = () => {
       if (exiting) return;
       exiting = true;
-      ctx.add(() => {
-        const tl = gsap.timeline({ onComplete: () => setGone(true) });
-        tl.to(counter, { v: 100, duration: reduced ? 0 : 0.5, ease: "power2.out", onUpdate: render })
-          // hold so the last pixels land and the shine sweeps across the logo
-          .to(content.current, { yPercent: -8, opacity: 0, duration: 0.55, ease: "power3.in" }, reduced ? "+=0" : "+=1")
-          // hero camera starts flying in just before the pixels open
-          .add(() => {
-            gsap.to(heroState, { intro: 1, duration: reduced ? 0.01 : 2.8, ease: "expo.out" });
-          }, "-=0.2")
-          .to(
-            onScreen,
-            reduced
-              ? { opacity: 0, duration: 0.3 }
-              : {
-                  keyframes: [
-                    { backgroundColor: "#071638", duration: 0.14, ease: "none" },
-                    { scale: 0, rotate: 45, duration: 0.55, ease: "power3.in" },
-                  ],
-                  stagger: (i: number) => delays[i],
-                },
-            "<",
-          )
-          .call(finishIntro, [], reduced ? "<" : "<0.6");
-      });
-    };
-    const maybeExit = () => ready && filled && exit();
+      html.style.overflow = prevOverflow;
 
-    ctx.add(() => {
-      gsap.to(counter, {
-        v: 86,
-        duration: reduced ? 0 : 1.6,
-        ease: "power2.inOut",
-        onUpdate: render,
-        onComplete: () => {
-          filled = true;
-          maybeExit();
-        },
-      });
-      gsap.from("[data-loader-mark]", { opacity: 0, duration: 0.6, ease: "power2.out" });
-      gsap.from("[data-loader-line]", { yPercent: 120, duration: 1, ease: "expo.out", stagger: 0.08, delay: 0.15 });
+      if (reduced) {
+        gsap.to(el, {
+          opacity: 0,
+          duration: 0.25,
+          ease: "power1.out",
+          onComplete: () => setGone(true),
+        });
+        gsap.to(heroState, { intro: 1, duration: 0.01 });
+        finishIntro();
+        return;
+      }
+
+      // hero entry overlaps the dissolve so there is no dead frame or jump
+      gsap.to(heroState, { intro: 1, duration: 1.8, ease: "expo.out", delay: 0.1 });
+      gsap.to(counter, { v: 100, duration: 0.3, ease: "power2.out", onUpdate: render });
+      gsap.to(content.current, { y: -28, opacity: 0, duration: 0.4, ease: "power3.in" });
+      gsap.delayedCall(0.18, finishIntro);
+
+      const t0 = performance.now();
+      const DISSOLVE_MS = 780;
+      const step = () => {
+        const t = Math.min(1, (performance.now() - t0) / DISSOLVE_MS);
+        paintTiles(t);
+        if (t < 1) {
+          raf = requestAnimationFrame(step);
+        } else {
+          setGone(true);
+        }
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const maybeExit = () => {
+      if (ready && minShown) exit();
+    };
+
+    const progressTween = gsap.to(counter, {
+      v: 88,
+      duration: reduced ? 0.01 : 0.95,
+      ease: "power2.out",
+      onUpdate: render,
+    });
+    const markTween = gsap.from("[data-loader-mark]", {
+      opacity: 0,
+      scale: 0.96,
+      duration: 0.55,
+      ease: "power2.out",
+    });
+    const lineTween = gsap.from("[data-loader-line]", {
+      yPercent: 120,
+      duration: 0.8,
+      ease: "expo.out",
+      stagger: 0.07,
+      delay: 0.1,
     });
 
+    const minTimer = setTimeout(
+      () => {
+        minShown = true;
+        maybeExit();
+      },
+      reduced ? 120 : MIN_SHOW_MS,
+    );
+    const capTimer = setTimeout(() => {
+      ready = true;
+      minShown = true;
+      exit();
+    }, MAX_WAIT_MS);
     const off = onSceneReady(() => {
       ready = true;
       maybeExit();
     });
-    const cap = setTimeout(() => {
-      ready = true;
-      maybeExit();
-    }, MAX_WAIT_MS);
 
     return () => {
       off();
-      clearTimeout(cap);
-      ctx.revert();
+      clearTimeout(minTimer);
+      clearTimeout(capTimer);
+      if (raf) cancelAnimationFrame(raf);
+      progressTween.kill();
+      markTween.kill();
+      lineTween.kill();
+      html.style.overflow = prevOverflow;
     };
   }, []);
 
@@ -145,19 +221,11 @@ export function Loader() {
       ref={root}
       role="status"
       aria-label="Loading Digital Collaborators"
-      className="pp-tiles fixed inset-0 z-[100] overflow-hidden"
+      className="fixed inset-0 z-[100] overflow-hidden bg-obsidian"
     >
-      <div
-        aria-hidden
-        className="absolute left-0 top-0 grid"
-        style={{ gridTemplateColumns: `repeat(${COLS}, var(--tile))`, gridAutoRows: "var(--tile)" }}
-      >
-        {Array.from({ length: COLS * ROWS }, (_, i) => (
-          <div key={i} data-tile className="bg-obsidian" style={{ boxShadow: "0 0 0 1px #000c3e" }} />
-        ))}
-      </div>
+      <canvas ref={canvas} aria-hidden className="absolute left-0 top-0" />
 
-      <div ref={content} className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-8 md:p-10">
+      <div ref={content} className="relative z-10 flex h-full flex-col justify-between p-5 will-change-transform sm:p-8 md:p-10">
         <div className="flex items-center justify-between">
           <span className="overflow-hidden font-display text-[11px] tracking-[0.3em] text-lavender">
             <span data-loader-line className="block">
@@ -174,13 +242,20 @@ export function Loader() {
         <div className="grid place-items-center">
           <div data-loader-mark className="relative">
             <div
-              className="absolute inset-[30%] -z-10 rounded-full opacity-30 blur-3xl"
+              className="absolute inset-[30%] -z-10 rounded-full opacity-25 blur-2xl"
               style={{ background: "var(--logo-gradient)" }}
             />
             <div className="relative">
               {/* the logo's DC mark */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={LOGO_ICON} alt={SITE.name} className="h-auto w-[min(42vw,200px)]" />
+              <img
+                src={LOGO_ICON}
+                alt={SITE.name}
+                width={618}
+                height={478}
+                fetchPriority="high"
+                className="h-auto w-[min(40vw,190px)]"
+              />
               {/* pixel tiles that uncover the logo as loading progresses */}
               <div
                 ref={cover}
@@ -194,7 +269,7 @@ export function Loader() {
                 {Array.from({ length: COVER_COLS * COVER_ROWS }, (_, i) => (
                   <span
                     key={i}
-                    className="bg-obsidian transition-[opacity,transform] duration-500 ease-out"
+                    className="bg-[#010a2e] transition-[opacity,transform] duration-300 ease-out"
                     style={{ boxShadow: "0 0 0 1px #000c3e" }}
                   />
                 ))}
@@ -216,7 +291,7 @@ export function Loader() {
             {Array.from({ length: SEGMENTS }, (_, i) => (
               <span
                 key={i}
-                className="h-[6px] flex-1 rounded-[1px] transition-[opacity,transform] duration-300"
+                className="h-[6px] flex-1 rounded-[1px]"
                 style={{
                   opacity: 0.12,
                   background: `color-mix(in oklab, #7c3aed ${100 - (i / (SEGMENTS - 1)) * 100}%, #06b6d4)`,

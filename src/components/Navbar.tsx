@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getLenis, useIntroDone } from "@/lib/heroState";
-import { LOGO, SITE } from "@/lib/site";
+import { LOGO_ICON, SITE } from "@/lib/site";
 
 const LINKS = [
   { label: "Home", href: "/" },
@@ -42,20 +42,28 @@ export function Navbar() {
       <motion.header
         initial={{ y: -30, opacity: 0 }}
         animate={intro ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
         className="fixed inset-x-0 top-0 z-[90] px-4 pt-4 md:px-6"
       >
         <nav
           aria-label="Main"
-          className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full py-2.5 pl-5 pr-2.5 transition-all duration-500 ease-out-expo ${
+          className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full py-1.5 pl-4 pr-2.5 transition-all duration-500 ease-out-expo ${
             scrolled
               ? "border border-white/10 bg-obsidian/60 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
               : "border border-transparent bg-transparent"
           }`}
         >
-          <Link href="/" aria-label={`${SITE.name} home`} className="relative z-10 flex items-center">
+          <Link href="/" aria-label={`${SITE.name} home`} className="relative z-10 flex shrink-0 items-center">
+            {/* DC mark only (no wordmark), sized up a touch */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGO} alt={SITE.name} className="h-14 w-auto sm:h-16 lg:h-20" />
+            <img
+              src={LOGO_ICON}
+              alt=""
+              width={618}
+              height={478}
+              fetchPriority="high"
+              className="h-16 w-auto drop-shadow-[0_4px_18px_rgba(124,58,237,0.45)] sm:h-[4.5rem] lg:h-20"
+            />
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">

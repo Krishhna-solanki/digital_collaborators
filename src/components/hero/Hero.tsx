@@ -20,12 +20,12 @@ const line: Variants = {
   show: (i: number) => ({
     y: "0%",
     rotate: 0,
-    transition: { duration: 1.2, ease: EASE, delay: 0.1 + i * 0.12 },
+    transition: { duration: 1, ease: EASE, delay: 0.05 + i * 0.09 },
   }),
 };
 const fade: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
-  show: (d: number) => ({ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 1, ease: EASE, delay: d } }),
+  hidden: { opacity: 0, y: 24 },
+  show: (d: number) => ({ opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE, delay: d } }),
 };
 
 const SERVICES = ["Websites", "Branding", "Social Media", "SEO & Ads", "Automation"];
@@ -160,7 +160,7 @@ export function Hero() {
 
           <motion.p
             variants={fade}
-            custom={0.5}
+            custom={0.38}
             initial="hidden"
             animate={state}
             className="mt-7 max-w-[34rem] text-base leading-relaxed text-lavender sm:text-lg"
@@ -171,7 +171,7 @@ export function Hero() {
 
           <motion.div
             variants={fade}
-            custom={0.65}
+            custom={0.52}
             initial="hidden"
             animate={state}
             className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4"
@@ -185,7 +185,7 @@ export function Hero() {
           {/* bottom rail */}
           <motion.div
             variants={fade}
-            custom={0.9}
+            custom={0.72}
             initial="hidden"
             animate={state}
             className="absolute inset-x-0 bottom-0 flex items-end justify-between px-5 pb-7 sm:px-8 md:px-10"
