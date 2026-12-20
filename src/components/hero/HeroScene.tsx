@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { heroState, nowSec, signalSceneReady } from "@/lib/heroState";
 import { Particles } from "./Particles";
 import { PixelField } from "./PixelField";
-import { PSculpture } from "./PSculpture";
+import { LogoSculpture } from "./LogoSculpture";
 
 const _target = new THREE.Vector3();
 
@@ -89,7 +89,7 @@ export default function HeroScene({ active = true }: { active?: boolean }) {
         </Environment>
 
         <PixelField count={mobile ? 90 : 260} reduced={reduced} />
-        <PSculpture reduced={reduced} />
+        <LogoSculpture reduced={reduced} />
         <Particles count={mobile ? 220 : 520} reduced={reduced} />
         <Ready />
 

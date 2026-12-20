@@ -172,7 +172,7 @@ export function Process() {
         <div className="relative mx-auto hidden h-full max-w-[1400px] grid-cols-12 items-center gap-10 px-10 motion-safe:md:grid">
           <div className="col-span-5 flex h-full flex-col justify-center py-24">
             <div className="flex items-center gap-4 font-display text-xs tracking-[0.3em] text-lavender">
-              <span className="text-orchid">(07)</span>
+              <span className="text-orchid">(06)</span>
               <span>OUR PROCESS</span>
             </div>
             <h2
@@ -320,7 +320,7 @@ export function Process() {
         {/* ---------- mobile / reduced-motion timeline ---------- */}
         <div className="relative px-5 pb-24 pt-20 sm:px-8 motion-safe:md:hidden md:px-10">
           <div className="flex items-center gap-4 font-display text-[11px] tracking-[0.3em] text-lavender">
-            <span className="text-orchid">(07)</span>
+            <span className="text-orchid">(06)</span>
             <span>OUR PROCESS</span>
           </div>
           <h2 className="mt-6 font-display text-[clamp(2.4rem,9vw,4rem)] font-bold uppercase leading-[0.92] tracking-[-0.045em]">

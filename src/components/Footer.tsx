@@ -5,19 +5,18 @@ import Link from "next/link";
 import { useRef, useSyncExternalStore } from "react";
 import { getLenis } from "@/lib/heroState";
 import { SERVICES } from "@/lib/services";
-import { SITE } from "@/lib/site";
+import { LOGO_ICON, SITE } from "@/lib/site";
 
 const NAV = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
 
-const BIG = "PASSIVE PIXEL";
+const BIG = "DIGITAL COLLABORATORS";
 
 function BigLetter({ ch, i, progress }: { ch: string; i: number; progress: MotionValue<number> }) {
   // letters rise one after another as the footer is revealed
@@ -89,9 +88,8 @@ export function Footer() {
           {/* top row */}
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
             <div>
-              {/* the tagline version of the logo file is cropped on the right, so use the full logo + text tagline */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/passivepixel-logo.png" alt="Passive Pixel" className="h-10 w-auto md:h-12" />
+              <img src={LOGO_ICON} alt={SITE.name} className="h-16 w-auto md:h-20" />
               <p className="mt-3 font-display text-[11px] tracking-[0.35em] text-lavender">{SITE.tagline}</p>
               <p className="mt-6 max-w-sm text-sm leading-relaxed text-lavender">
                 Creative technology and digital growth studio. Websites, branding, social media, SEO and automation.
@@ -181,7 +179,7 @@ export function Footer() {
           {/* giant brand name */}
           <p
             aria-hidden
-            className="mt-auto select-none whitespace-nowrap pt-10 font-display text-[13.5vw] font-bold leading-[0.8] tracking-[-0.06em] text-white md:pt-8 md:text-[min(12.5vw,12rem)]"
+            className="mt-auto select-none whitespace-nowrap pt-10 font-display text-[7.6vw] font-bold leading-[0.85] tracking-[-0.05em] text-white md:pt-8 md:text-[min(7.4vw,7.2rem)]"
           >
             {BIG.split("").map((ch, i) => (
               <BigLetter key={i} ch={ch} i={i} progress={scrollYProgress} />

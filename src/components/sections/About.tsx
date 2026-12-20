@@ -6,12 +6,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { heroState } from "@/lib/heroState";
+import { LOGO_ICON } from "@/lib/site";
 import { PixelIcon } from "./PixelIcon";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const STATEMENT =
-  "Passive Pixel is a creative technology and digital growth agency focused on helping businesses establish, improve and expand their digital presence. We believe good design should look impressive, solve real problems and create meaningful experiences.";
+  "Digital Collaborators is a creative technology and digital growth agency focused on helping businesses establish, improve and expand their digital presence. We believe good design should look impressive, solve real problems and create meaningful experiences.";
 
 const PILLARS: {
   key: string;
@@ -149,7 +150,7 @@ export function About() {
         });
       });
 
-      // Exit: pin at the bottom while the Founder section slides up over this one
+      // Exit: pin at the bottom while the Process section slides up over this one
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const exit = gsap.timeline({
         defaults: { ease: "none" },
@@ -203,7 +204,7 @@ export function About() {
       <div ref={inner} className="relative mx-auto max-w-[1400px] px-5 pb-12 pt-20 sm:px-8 md:px-10 md:pt-32">
         <div className="flex items-center gap-4 font-display text-[11px] tracking-[0.3em] text-lavender sm:text-xs">
           <span className="text-orchid">(05)</span>
-          <span>ABOUT PASSIVE PIXEL</span>
+          <span>ABOUT US</span>
           <span className="h-px flex-1 bg-white/15" />
         </div>
 
@@ -228,30 +229,29 @@ export function About() {
           </span>
         </h2>
 
-        {/* statement + founder note */}
+        {/* statement + brand note */}
         <div className="mt-20 grid gap-12 md:mt-32 md:grid-cols-12">
           <div className="md:col-span-4">
             <div className="md:sticky md:top-32">
               <p data-ab-reveal className="font-display text-xs tracking-[0.3em] text-lavender">WHO WE ARE</p>
               <div
                 data-ab-reveal
-                className="mt-6 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4"
+                className="mt-6 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5"
               >
-                <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-violet-deep">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/brand/passivepixel-icon.png" alt="" className="h-8 w-auto" />
-                </div>
-                <p className="text-sm leading-relaxed text-lavender">
-                  Founded by a frontend developer who loves modern web technology, creative design and building
-                  practical digital solutions.
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={LOGO_ICON} alt="" className="h-14 w-fit" />
+                <p className="font-display text-sm font-medium leading-relaxed tracking-wide text-white/90">
+                  Your vision.
+                  <br />
+                  <span className="text-gradient">Our digital expertise.</span>
                 </p>
               </div>
               <a
                 data-ab-reveal
-                href="#founder"
+                href="#process"
                 className="group mt-5 inline-flex items-center gap-2 font-display text-xs font-semibold tracking-[0.18em] uppercase hover:text-orchid"
               >
-                Meet the founder
+                See how we work
                 <span className="transition-transform duration-500 ease-out-expo group-hover:translate-y-0.5">↓</span>
               </a>
             </div>

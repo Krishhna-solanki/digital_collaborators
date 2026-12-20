@@ -3,15 +3,17 @@
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 import { finishIntro, heroState, onSceneReady } from "@/lib/heroState";
-import { PixelMark } from "./PixelMark";
+import { LOGO_ICON, SITE } from "@/lib/site";
 
 const COLS = 28;
 const ROWS = 18;
 const MAX_WAIT_MS = 6000; // never block the page longer than this
 const SEGMENTS = 28;
+const COVER_COLS = 12; // pixel tiles over the D mark (≈ 9:8)
+const COVER_ROWS = 11;
 
 /**
- * Preloader: the logo assembles pixel by pixel (and a pixel-block bar fills)
+ * Preloader: pixel tiles uncover the logo (and a pixel-block bar fills)
  * while the 3D scene compiles, then the screen
  * breaks into pixels that flash purple and dissolve outward from the centre,
  * revealing the hero as its camera flies in.
@@ -20,7 +22,8 @@ export function Loader() {
   const root = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const progress = useRef({ v: 0 }); // shared with the pixel mark
+  const cover = useRef<HTMLDivElement>(null);
+  const progress = useRef({ v: 0 });
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
@@ -50,7 +53,18 @@ export function Loader() {
     const counter = progress.current;
     counter.v = 0;
     const segs = Array.from(bar.current?.children ?? []) as HTMLElement[];
+    // pixel tiles covering the logo: each uncovers at its own progress threshold (left → right, jittered)
+    const coverCells = Array.from(cover.current?.children ?? []) as HTMLElement[];
+    const thresholds = coverCells.map((_, i) => {
+      const x = i % COVER_COLS;
+      return 2 + ((x / COVER_COLS) * 0.65 + Math.random() * 0.35) * 94;
+    });
     const render = () => {
+      coverCells.forEach((c, i) => {
+        const on = counter.v >= thresholds[i];
+        c.style.opacity = on ? "0" : "1";
+        c.style.transform = on ? "scale(0.4) rotate(45deg)" : "scale(1)";
+      });
       const lit = Math.round((counter.v / 100) * segs.length);
       segs.forEach((s, i) => {
         s.style.opacity = i < lit ? "1" : "0.12";
@@ -130,7 +144,7 @@ export function Loader() {
     <div
       ref={root}
       role="status"
-      aria-label="Loading Passive Pixel"
+      aria-label="Loading Digital Collaborators"
       className="pp-tiles fixed inset-0 z-[100] overflow-hidden"
     >
       <div
@@ -147,7 +161,7 @@ export function Loader() {
         <div className="flex items-center justify-between">
           <span className="overflow-hidden font-display text-[11px] tracking-[0.3em] text-lavender">
             <span data-loader-line className="block">
-              PASSIVE PIXEL
+              DIGITAL COLLABORATORS
             </span>
           </span>
           <span className="overflow-hidden font-display text-[11px] tracking-[0.3em] text-lavender">
@@ -163,7 +177,29 @@ export function Loader() {
               className="absolute inset-[30%] -z-10 rounded-full opacity-30 blur-3xl"
               style={{ background: "var(--logo-gradient)" }}
             />
-            <PixelMark progress={progress} />
+            <div className="relative">
+              {/* the logo's D mark */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LOGO_ICON} alt={SITE.name} className="h-auto w-[min(42vw,200px)]" />
+              {/* pixel tiles that uncover the logo as loading progresses */}
+              <div
+                ref={cover}
+                aria-hidden
+                className="absolute inset-0 grid"
+                style={{
+                  gridTemplateColumns: `repeat(${COVER_COLS}, 1fr)`,
+                  gridTemplateRows: `repeat(${COVER_ROWS}, 1fr)`,
+                }}
+              >
+                {Array.from({ length: COVER_COLS * COVER_ROWS }, (_, i) => (
+                  <span
+                    key={i}
+                    className="bg-obsidian transition-[opacity,transform] duration-500 ease-out"
+                    style={{ boxShadow: "0 0 0 1px #08080D" }}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -171,7 +207,7 @@ export function Loader() {
           <div className="flex justify-center">
             <span className="overflow-hidden font-display text-[11px] tracking-[0.3em] text-lavender">
               <span data-loader-line className="block">
-                THINK DIGITAL. GROW BIGGER.
+                YOUR VISION. OUR DIGITAL EXPERTISE.
               </span>
             </span>
           </div>

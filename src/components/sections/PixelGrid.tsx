@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { heroState } from "@/lib/heroState";
+import { LOGO_ICON } from "@/lib/site";
 
 // logo gradient stops: #D946EF → #A020F0 → #6200EA
 const STOPS = [
@@ -16,10 +17,9 @@ function gradient(t: number): [number, number, number] {
 }
 
 /**
- * Interactive pixel grid. The Passive Pixel icon is sampled into the grid,
- * pixels assemble diagonally (bottom-left → top-right, "growth") when it
- * scrolls into view, light up under the pointer / finger, ripple on tap,
- * and shimmer with scroll speed.
+ * Interactive pixel grid behind the official logo: pixels assemble diagonally
+ * (bottom-left → top-right, "growth") when it scrolls into view, light up under
+ * the pointer / finger, ripple on tap, and shimmer with scroll speed.
  */
 export function PixelGrid({ className = "" }: { className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -40,20 +40,7 @@ export function PixelGrid({ className = "" }: { className?: string }) {
     for (let y = 0; y < N; y++)
       for (let x = 0; x < N; x++) delay[y * N + x] = ((N - 1 - y + x) / (2 * N)) * 1.3 + Math.random() * 0.25;
 
-    // sample the official icon into the grid
-    const img = new Image();
-    img.src = "/brand/passivepixel-icon.png";
-    img.onload = () => {
-      const off = document.createElement("canvas");
-      off.width = off.height = N;
-      const o = off.getContext("2d");
-      if (!o) return;
-      const h = N * 0.66;
-      const w = (h * img.width) / img.height;
-      o.drawImage(img, Math.round((N - w) / 2), Math.round((N - h) / 2), w, h);
-      const d = o.getImageData(0, 0, N, N).data;
-      for (let i = 0; i < N * N; i++) mask[i] = d[i * 4 + 3] > 110 ? 1 : 0;
-    };
+    // (the real logo image is shown on top of the grid; the grid itself has no shape mask)
 
     let size = 0;
     const resize = () => {
@@ -191,6 +178,13 @@ export function PixelGrid({ className = "" }: { className?: string }) {
   return (
     <div ref={wrap} className={`relative aspect-square w-full ${className}`}>
       <canvas ref={cv} className="absolute inset-0 touch-pan-y" aria-hidden />
+      {/* the logo's D mark */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={LOGO_ICON}
+        alt=""
+        className="pointer-events-none absolute left-1/2 top-1/2 w-[48%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_10px_40px_rgba(139,53,245,0.45)]"
+      />
     </div>
   );
 }

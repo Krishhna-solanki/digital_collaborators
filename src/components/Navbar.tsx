@@ -4,13 +4,13 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { getLenis, useIntroDone } from "@/lib/heroState";
+import { LOGO, SITE } from "@/lib/site";
 
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -51,15 +51,9 @@ export function Navbar() {
               : "border border-transparent bg-transparent"
           }`}
         >
-          <Link href="/" aria-label="Passive Pixel home" className="relative z-10 flex items-center">
+          <Link href="/" aria-label={`${SITE.name} home`} className="relative z-10 flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/passivepixel-logo.png"
-              alt="Passive Pixel"
-              className="hidden h-9 w-auto sm:block"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/passivepixel-icon.png" alt="Passive Pixel" className="h-9 w-auto sm:hidden" />
+            <img src={LOGO} alt={SITE.name} className="h-14 w-auto sm:h-16 lg:h-20" />
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -156,7 +150,7 @@ export function Navbar() {
               >
                 Let&apos;s Talk ↗
               </Link>
-              <p className="font-display text-xs tracking-[0.3em] text-lavender">THINK DIGITAL. GROW BIGGER.</p>
+              <p className="font-display text-xs tracking-[0.3em] text-lavender">{SITE.tagline}</p>
             </motion.div>
           </motion.div>
         )}

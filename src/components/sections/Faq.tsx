@@ -240,7 +240,7 @@ export function Faq() {
       ref={section}
       id="faq"
       aria-labelledby="faq-title"
-      className="relative z-[75] overflow-clip rounded-t-[32px] border-t border-white/[0.08] bg-obsidian md:rounded-t-[56px]"
+      className="relative z-[75] overflow-clip rounded-t-[32px] border-t border-white/[0.08] bg-obsidian motion-safe:md:-mt-[100vh] md:rounded-t-[56px]"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div ref={dim} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-obsidian opacity-0" />
@@ -252,7 +252,7 @@ export function Faq() {
         />
         <div className="relative mx-auto max-w-[1400px] px-5 pb-24 pt-20 sm:px-8 md:px-10 md:pb-36 md:pt-32">
           <div className="flex items-center gap-4 font-display text-[11px] tracking-[0.3em] text-lavender sm:text-xs">
-            <span className="text-orchid">(09)</span>
+            <span className="text-orchid">(07)</span>
             <span>FAQ</span>
             <span className="h-px flex-1 bg-white/15" />
           </div>

@@ -116,8 +116,9 @@ export function Hero() {
         </div>
 
         {/* readability veils */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent md:hidden" />
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-obsidian/95 via-obsidian/55 to-transparent md:block" />
+        {/* (kept to the text side so the 3D logo stays bright) */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 via-45% to-transparent to-65% md:hidden" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-obsidian/95 via-obsidian/55 via-35% to-transparent to-55% md:block" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-obsidian to-transparent" />
 
         <div
@@ -140,18 +141,21 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="font-display text-[clamp(3rem,7.4vw,7.75rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em]"
+            className="font-display text-[clamp(2.7rem,6.6vw,6.9rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em]"
           >
-            <span className="block overflow-hidden pb-[0.06em]">
-              <motion.span className="block origin-left" variants={line} custom={0} initial="hidden" animate={state}>
-                Think Digital.
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pb-[0.06em]">
-              <motion.span className="block origin-left" variants={line} custom={1} initial="hidden" animate={state}>
-                Grow <span className="text-gradient">Bigger.</span>
-              </motion.span>
-            </span>
+            {["Your Vision.", "Our Digital", "Expertise."].map((text, i) => (
+              <span key={text} className="block overflow-hidden pb-[0.06em]">
+                <motion.span
+                  className={`block origin-left ${i === 2 ? "text-gradient" : ""}`}
+                  variants={line}
+                  custom={i}
+                  initial="hidden"
+                  animate={state}
+                >
+                  {text}
+                </motion.span>
+              </span>
+            ))}
           </h1>
 
           <motion.p

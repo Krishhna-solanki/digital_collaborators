@@ -1,4 +1,4 @@
-export type ProjectCategory = "Client Project" | "Independent Project" | "Founder Portfolio";
+export type ProjectCategory = "Client Project" | "Independent Project";
 
 export type Project = {
   slug: string;
@@ -84,17 +84,6 @@ export const PROJECTS: Project[] = [
     demo: true,
     mock: { brand: "Nestora", headline: "Find a place to belong.", bg: "#f7f3ee", surface: "#ffffff", accent: "#1f4d3a", accent2: "#c08457", ink: "#1d1a16", layout: "center" },
   },
-  {
-    slug: "founder-portfolio",
-    name: "Developer Portfolio",
-    category: "Founder Portfolio",
-    year: "2026",
-    description: "The founder's personal frontend portfolio: interactive 3D, motion design and case studies.",
-    services: ["Frontend Development", "Motion Design"],
-    tech: ["Next.js", "Three.js", "GSAP"],
-    demo: true,
-    mock: { brand: "dev/folio", headline: "Building for the web.", bg: "#08080d", surface: "#17131f", accent: "#c34dff", accent2: "#8b35f5", ink: "#ffffff", layout: "split" },
-  },
 ];
 
-export const PROJECT_FILTERS = ["All", "Client Project", "Independent Project", "Founder Portfolio"] as const;
+export const PROJECT_FILTERS = ["All", "Client Project", "Independent Project"] as const;

@@ -16,11 +16,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Passive Pixel | Creative Technology & Digital Growth Studio",
+  title: "Digital Collaborators | Creative Technology & Digital Growth Studio",
   description:
-    "Passive Pixel helps businesses build a powerful digital presence through creative design, modern websites, branding and smart technology.",
+    "Digital Collaborators helps businesses build a powerful digital presence through creative design, modern websites, branding and smart technology.",
   openGraph: {
-    title: "Passive Pixel | Think Digital. Grow Bigger.",
+    title: "Digital Collaborators | Your Vision. Our Digital Expertise.",
     description:
       "Creative design, modern websites, branding and smart technology for growing businesses.",
     type: "website",

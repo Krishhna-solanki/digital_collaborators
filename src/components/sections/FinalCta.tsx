@@ -135,7 +135,7 @@ export function FinalCta() {
 
       <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-20 pt-[52vh] sm:px-8 md:px-10 md:py-32">
         <div data-cta-fade className="flex items-center gap-4 font-display text-[11px] tracking-[0.3em] text-lavender sm:text-xs">
-          <span className="text-orchid">(10)</span>
+          <span className="text-orchid">(08)</span>
           <span>LET&apos;S TALK</span>
         </div>
 

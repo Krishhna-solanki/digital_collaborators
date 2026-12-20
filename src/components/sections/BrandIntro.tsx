@@ -203,7 +203,7 @@ export function BrandIntro() {
                 className="group inline-flex items-center gap-3 font-display text-sm font-semibold tracking-[0.14em] uppercase"
               >
                 <span className="relative">
-                  Discover Passive Pixel
+                  Discover more about us
                   <span className="absolute -bottom-1 left-0 h-px w-full origin-left bg-orchid transition-transform duration-500 ease-out-expo group-hover:scale-x-0" />
                 </span>
                 <span className="grid size-9 place-items-center rounded-full border border-white/15 transition-all duration-500 ease-out-expo group-hover:border-orchid group-hover:bg-orchid">

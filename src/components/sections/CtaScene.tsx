@@ -3,29 +3,20 @@
 import { Environment, Lightformer } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useReducedMotion } from "framer-motion";
-import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { heroState, seeded } from "@/lib/heroState";
+import { LOGO_ICON } from "@/lib/site";
 
-// voxel "P" (8 wide × 9 tall), two layers deep, with the logo's loose pixels
-const BITMAP = [
-  "XXXXXX..",
-  "XX...XX.",
-  "XX...XX.",
-  "XX...XX.",
-  "XXXXXX..",
-  "XX......",
-  "XX......",
-  "..X.....",
-  "X.......",
-];
-const LOOSE: [number, number, number][] = [
-  [7.3, 2.6, 0.5],
-  [8.3, 1.6, 0.2],
-];
-const SIZE = 0.5;
-const STEP = 0.56;
+/*
+ * The logo's D mark, rebuilt from its own pixels: logo-icon.png is sampled into a
+ * grid and every opaque sample becomes a small cube in that pixel's colour.
+ * Cubes fly in and assemble the logo on scroll, pop toward the cursor, and
+ * burst apart on click.
+ */
+const COLS = 64; // samples across the D mark
+const STEP = 0.06; // world units per sample (mark ≈ 3.8 wide before scaling)
 
 /** written by the DOM section: scroll progress and a click counter */
 export type CtaShared = { assemble: number; bursts: number };
@@ -35,41 +26,53 @@ type Voxel = { home: THREE.Vector3; from: THREE.Vector3; rot: THREE.Euler; delay
 const _d = new THREE.Object3D();
 const _v = new THREE.Vector3();
 
-function Sculpture({ shared, reduced, narrow }: { shared: RefObject<CtaShared>; reduced: boolean; narrow: boolean }) {
+/** sample the logo image into voxels (runs once in the browser) */
+function voxelize(img: HTMLImageElement): Voxel[] {
+  const rows = Math.round((COLS * img.height) / img.width);
+  const c = document.createElement("canvas");
+  c.width = COLS;
+  c.height = rows;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  if (!g) return [];
+  g.drawImage(img, 0, 0, COLS, rows);
+  const data = g.getImageData(0, 0, COLS, rows).data;
+  const r = seeded(31);
+  const out: Voxel[] = [];
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < COLS; x++) {
+      const k = (y * COLS + x) * 4;
+      if (data[k + 3] < 150) continue;
+      const home = new THREE.Vector3((x - COLS / 2) * STEP, (rows / 2 - y) * STEP, 0);
+      const dir = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize();
+      out.push({
+        home,
+        from: dir.multiplyScalar(4 + r() * 5).add(new THREE.Vector3(0, -1.5, -2.5)),
+        rot: new THREE.Euler(r() * 6, r() * 6, r() * 6),
+        delay: (x / COLS) * 0.45 + r() * 0.2, // assembles left → right
+        color: new THREE.Color().setRGB(data[k] / 255, data[k + 1] / 255, data[k + 2] / 255, THREE.SRGBColorSpace),
+      });
+    }
+  }
+  return out;
+}
+
+function LogoVoxels({
+  voxels,
+  shared,
+  reduced,
+  narrow,
+}: {
+  voxels: Voxel[];
+  shared: RefObject<CtaShared>;
+  reduced: boolean;
+  narrow: boolean;
+}) {
   const mesh = useRef<THREE.InstancedMesh>(null!);
   const group = useRef<THREE.Group>(null!);
   const pops = useRef<Float32Array | null>(null);
   const burstRef = useRef(0);
   const seenBursts = useRef(0);
-  const geometry = useMemo(() => new RoundedBoxGeometry(SIZE, SIZE, SIZE, 3, 0.07), []);
-
-  const voxels = useMemo<Voxel[]>(() => {
-    const r = seeded(31);
-    const cells: [number, number, number][] = [];
-    BITMAP.forEach((row, y) =>
-      row.split("").forEach((c, x) => {
-        if (c === "X") for (let z = 0; z < 2; z++) cells.push([x, y, z]);
-      }),
-    );
-    cells.push(...LOOSE);
-    const cx = 3.5;
-    const cy = 4;
-    const a = new THREE.Color("#D946EF");
-    const b = new THREE.Color("#6200EA");
-    return cells.map(([x, y, z]) => {
-      const home = new THREE.Vector3((x - cx) * STEP, (cy - y) * STEP, (z - 0.5) * STEP);
-      // scattered start: a loose shell around the sculpture
-      const dir = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize();
-      const from = dir.multiplyScalar(5 + r() * 5).add(new THREE.Vector3(0, -2, -3));
-      return {
-        home,
-        from,
-        rot: new THREE.Euler(r() * 6, r() * 6, r() * 6),
-        delay: ((8 - y) / 8) * 0.35 + r() * 0.2, // assembles bottom-up
-        color: a.clone().lerp(b, Math.min(1, Math.max(0, (y + x * 0.4) / 11))),
-      };
-    });
-  }, []);
+  const geometry = useMemo(() => new THREE.BoxGeometry(STEP * 0.9, STEP * 0.9, STEP * 0.9), []);
 
   useLayoutEffect(() => {
     voxels.forEach((v, i) => mesh.current.setColorAt(i, v.color));
@@ -93,11 +96,12 @@ function Sculpture({ shared, reduced, narrow }: { shared: RefObject<CtaShared>; 
     }
     burstRef.current = THREE.MathUtils.damp(burstRef.current, 0, 2.2, dt);
     const burstNow = burstRef.current;
+    const m = reduced ? 0 : 1;
 
     const g = group.current;
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, -0.5 + px * 0.55 + Math.sin(t * 0.3) * 0.12 * (reduced ? 0 : 1), 3, dt);
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, 0.12 - py * 0.3, 3, dt);
-    g.position.y = Math.sin(t * 0.7) * 0.08 * (reduced ? 0 : 1);
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, -0.32 + px * 0.4 + Math.sin(t * 0.3) * 0.1 * m, 3, dt);
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, 0.08 - py * 0.25, 3, dt);
+    g.position.y = (narrow ? 2.1 : 0) + Math.sin(t * 0.7) * 0.06 * m;
     g.updateMatrixWorld();
 
     for (let i = 0; i < n; i++) {
@@ -105,20 +109,20 @@ function Sculpture({ shared, reduced, narrow }: { shared: RefObject<CtaShared>; 
       const k = THREE.MathUtils.clamp((assemble * 1.5 - v.delay) / 0.9, 0, 1);
       const e = 1 - Math.pow(1 - k, 3);
 
-      // pointer: voxels near the cursor (in screen space) pop out towards the viewer
+      // pointer: cubes near the cursor (in screen space) pop out towards the viewer
       _v.copy(v.home).applyMatrix4(g.matrixWorld).project(state.camera);
       const dist = Math.hypot(_v.x - px, (_v.y - py) * 0.8);
-      const target = reduced ? 0 : Math.max(0, 1 - dist / 0.28) * 0.9 * e;
-      P[i] = THREE.MathUtils.damp(P[i], target, 7, dt);
+      const target = reduced ? 0 : Math.max(0, 1 - dist / 0.18) * 0.7 * e;
+      P[i] = THREE.MathUtils.damp(P[i], target, 8, dt);
 
-      const burst = burstNow * (0.8 + (i % 5) * 0.15);
+      const burst = burstNow * (0.7 + (i % 7) * 0.08);
       _d.position.set(
-        THREE.MathUtils.lerp(v.from.x, v.home.x, e) + v.home.x * burst,
-        THREE.MathUtils.lerp(v.from.y, v.home.y, e) + v.home.y * burst,
-        THREE.MathUtils.lerp(v.from.z, v.home.z, e) + P[i] + (v.home.z + 0.6) * burst * 2,
+        THREE.MathUtils.lerp(v.from.x, v.home.x, e) + v.home.x * burst * 0.8,
+        THREE.MathUtils.lerp(v.from.y, v.home.y, e) + v.home.y * burst * 1.6,
+        THREE.MathUtils.lerp(v.from.z, v.home.z, e) + P[i] + burst * (1.2 + (i % 5) * 0.4),
       );
-      _d.rotation.set(v.rot.x * (1 - e) + burst, v.rot.y * (1 - e) + burst * 0.7, v.rot.z * (1 - e));
-      _d.scale.setScalar(0.35 + 0.65 * e);
+      _d.rotation.set(v.rot.x * (1 - e) + burst * 2, v.rot.y * (1 - e) + burst * 1.4, v.rot.z * (1 - e));
+      _d.scale.setScalar(0.3 + 0.7 * e);
       _d.updateMatrix();
       mesh.current.setMatrixAt(i, _d.matrix);
     }
@@ -126,17 +130,10 @@ function Sculpture({ shared, reduced, narrow }: { shared: RefObject<CtaShared>; 
   });
 
   return (
-    <group ref={group} position={narrow ? [0, 2.2, 0] : [4, 0, 0]} scale={narrow ? 0.55 : 0.85}>
+    <group ref={group} position={narrow ? [0, 2.1, 0] : [4, 0, 0]} scale={narrow ? 0.55 : 0.78}>
       <instancedMesh ref={mesh} args={[geometry, undefined, voxels.length]} frustumCulled={false}>
-        <meshPhysicalMaterial
-          metalness={0.5}
-          roughness={0.16}
-          clearcoat={1}
-          clearcoatRoughness={0.1}
-          envMapIntensity={2}
-          emissive="#2a0866"
-          emissiveIntensity={0.25}
-        />
+        {/* no tone mapping so the cubes keep the logo's own bright colours */}
+        <meshStandardMaterial metalness={0.1} roughness={0.6} toneMapped={false} />
       </instancedMesh>
     </group>
   );
@@ -179,6 +176,14 @@ function Drift({ reduced }: { reduced: boolean }) {
 export default function CtaScene({ shared, active }: { shared: RefObject<CtaShared>; active: boolean }) {
   const reduced = useReducedMotion() ?? false;
   const [narrow] = useState(() => window.matchMedia("(max-width: 767px)").matches);
+  const [voxels, setVoxels] = useState<Voxel[] | null>(null);
+
+  useEffect(() => {
+    const img = new Image();
+    img.src = LOGO_ICON;
+    img.onload = () => setVoxels(voxelize(img));
+  }, []);
+
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
@@ -188,15 +193,18 @@ export default function CtaScene({ shared, active }: { shared: RefObject<CtaShar
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       aria-hidden
     >
-      <ambientLight intensity={0.2} />
-      <directionalLight position={[5, 6, 6]} intensity={1.1} color="#f0e6ff" />
-      <pointLight position={[-4, 2, 5]} intensity={18} color="#c34dff" distance={20} />
+      {/* bright, even light so the cubes keep the logo's own colours */}
+      <ambientLight intensity={1.6} />
+      <directionalLight position={[3, 4, 8]} intensity={1.4} color="#ffffff" />
+      <pointLight position={[-4, 2, 5]} intensity={14} color="#c34dff" distance={20} />
       <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={5} color="#D946EF" position={[-6, 2, 3]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
-        <Lightformer form="rect" intensity={4} color="#6200EA" position={[6, -1, 3]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} />
+        <Lightformer form="rect" intensity={3} color="#D946EF" position={[-6, 2, 3]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
+        <Lightformer form="rect" intensity={2} color="#6200EA" position={[6, -1, 3]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} />
         <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[12, 1.2, 1]} />
       </Environment>
-      <Sculpture shared={shared} reduced={reduced} narrow={narrow} />
+      {voxels && voxels.length > 0 && (
+        <LogoVoxels key={voxels.length} voxels={voxels} shared={shared} reduced={reduced} narrow={narrow} />
+      )}
       <Drift reduced={reduced} />
     </Canvas>
   );

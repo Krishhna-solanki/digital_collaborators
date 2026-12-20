@@ -5,7 +5,7 @@
 export const FAQS: { q: string; a: string; topic: string }[] = [
   {
     topic: "Services",
-    q: "What services does Passive Pixel offer?",
+    q: "What services does Digital Collaborators offer?",
     a: "We build websites and e-commerce stores, create logos and brand identities, manage social media, handle SEO and Google Business Profile, and build business automation such as Excel automation, API integrations and custom tools.",
   },
   {
@@ -15,8 +15,8 @@ export const FAQS: { q: string; a: string; topic: string }[] = [
   },
   {
     topic: "Pricing",
-    q: "How much does a website cost?",
-    a: "Website packages start from ₹4,999 for a starter site, ₹8,999 for a business website, ₹14,999 for a professional build and ₹19,999 for e-commerce. The final price depends on your requirements, and hosting, domain and third-party costs are extra unless included in the quotation.",
+    q: "How much does a project cost?",
+    a: "Every project is priced according to your requirements, so there are no fixed packages. Share what you need and we will send you a clear custom quotation. Hosting, domain, advertising budget and third-party costs are additional unless included in the quotation.",
   },
   {
     topic: "Payments",
@@ -26,7 +26,7 @@ export const FAQS: { q: string; a: string; topic: string }[] = [
   {
     topic: "Revisions",
     q: "How many revisions are included?",
-    a: "Every website plan includes a set number of revision rounds (one to three, depending on the plan). Additional revisions can be added if needed, and we agree on them before any extra work is done.",
+    a: "The number of revision rounds is agreed in your quotation, based on the size of the project. Additional revisions can be added if needed, and we agree on them before any extra work is done.",
   },
   {
     topic: "Maintenance",
