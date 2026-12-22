@@ -168,14 +168,6 @@ body.pre-lock{overflow:hidden}
 .hero-visual{position:relative;margin:-14px -12px -14px -4px}
 .hero-visual::before{content:"";position:absolute;inset:-14% -20%;pointer-events:none;background:radial-gradient(42% 42% at 74% 28%,rgba(34,211,238,.2),transparent 70%),radial-gradient(48% 48% at 26% 80%,rgba(124,58,237,.26),transparent 70%),radial-gradient(55% 55% at 52% 52%,rgba(37,99,235,.14),transparent 72%)}
 @media (min-width:1290px){.hero-visual{margin:-24px -30px -24px -8px}}
-.float-chip{position:absolute;z-index:4;display:flex;align-items:center;gap:11px;background:rgba(10,27,94,0.88);border:1px solid var(--line2);border-radius:16px;padding:12px 16px;font-weight:800;font-size:.9rem;box-shadow:0 20px 44px rgba(0,0,0,.5);backdrop-filter:blur(10px)}
-.float-chip small{display:block;color:var(--muted);font-weight:700;font-size:.74rem}
-.float-chip .dot{width:37px;height:37px;border-radius:11px;background:linear-gradient(140deg,#7C3AED,#2563EB 58%,#06B6D4);display:grid;place-items:center;color:#FFFFFF;flex:none}
-.chip-a{left:-14px;bottom:30px}.chip-b{right:0;top:20px}
-.orbit-badge{position:absolute;z-index:4;right:-4px;bottom:-34px;width:118px;height:118px;display:grid;place-items:center}
-.orbit-badge svg.ring{position:absolute;inset:0;animation:spin 16s linear infinite}
-.orbit-badge svg.ring text{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:2.6px;fill:var(--cyan2);font-weight:600}
-.orbit-badge .core{width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,#7C3AED,#2563EB 58%,#06B6D4);display:grid;place-items:center;color:#FFFFFF;box-shadow:0 14px 34px rgba(124,58,237,0.341)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .scroll-hint{position:absolute;z-index:3;right:30px;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.34em;color:var(--muted);writing-mode:vertical-rl}
 .scroll-hint i{width:1px;height:56px;background:linear-gradient(var(--cyan),transparent);display:block;animation:drip 2s infinite}
@@ -429,8 +421,7 @@ footer h4{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
   .process-line{display:none}
   .packages{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .orbit-badge{right:2px;bottom:-34px}
-}
+  }
 @media (max-width:760px){
   .nav-links,.nav-cta{display:none}
   .menu-btn{display:grid;place-items:center}
@@ -439,20 +430,16 @@ footer h4{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
   .process{grid-template-columns:1fr}
   .field-row{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
-  .chip-a{left:10px;bottom:16px}
-  .chip-b{right:10px;top:16px}
-  .float-chip{padding:10px 13px;font-size:.82rem}
   .hero-ctas .btn{flex:1 1 100%}
   .pillar{grid-template-columns:54px 1fr;gap:16px}
   .pill{font-size:.66rem;padding:10px 15px;letter-spacing:.08em;border-radius:20px;line-height:1.55}
   .brand small{letter-spacing:.24em}
   .hero h1{font-size:clamp(2.55rem,13vw,3.4rem)}
   .marquee{transform:rotate(-1deg) scale(1.03)}
-  .orbit-badge{width:96px;height:96px}
-}
+  }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .grain,.orbit-badge svg.ring,.pill i,.scroll-hint i{animation:none}
+  .grain,.pill i,.scroll-hint i{animation:none}
   *{transition:none!important}
 }
 
@@ -738,15 +725,13 @@ body.modal-open{overflow:hidden}
   .about-icon,.why-icon,.why-item{transition:none}
 }
 
-/* ---------- Major upgrade: services grid, CTAs, enquiry form, WhatsApp ---------- */
-.btn-wa{background:#128C4B;color:#FFFFFF;box-shadow:0 12px 30px rgba(18,140,75,.32)}
-.btn-wa:hover{background:#0E7A40;box-shadow:0 16px 38px rgba(18,140,75,.4)}
+/* ---------- Services, CTAs, enquiry form ---------- */
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:46px}
 .cta-row .btn{min-height:56px}
 #about .cta-row{margin-top:38px}
 footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;margin:0 0 17px}
 
-/* Services: premium six-card grid */
+/* Services: stacked-card helpers */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
 .svc-grid .svc-card{position:relative;top:auto;z-index:auto;display:flex;flex-direction:column;grid-template-areas:none;column-gap:0;row-gap:0;margin:0!important;padding:34px 30px 30px;border-radius:26px;background:linear-gradient(165deg,rgba(219,234,254,.055),rgba(10,27,94,.78) 58%);box-shadow:0 26px 60px rgba(0,0,0,.42);transform:none;transition:border-color .3s,transform .3s,box-shadow .3s}
 .svc-grid .svc-card::before{height:3px;opacity:.9}
@@ -850,20 +835,33 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
 .final-cta-panel .cta-row{margin-top:36px}
 @media (max-width:640px){.final-cta-panel{padding:44px 24px;border-radius:24px}}
 
-/* Floating WhatsApp button */
-.wa-float{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:95;display:flex;align-items:center;gap:0;background:#128C4B;color:#FFFFFF;border-radius:999px;padding:8px;box-shadow:0 18px 42px rgba(0,0,0,.48);transition:background .25s,transform .25s}
-.wa-float:hover{background:#0E7A40;transform:translateY(-2px)}
-.wa-float-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
-.wa-float-label{max-width:0;overflow:hidden;white-space:nowrap;font-weight:800;font-size:.95rem;opacity:0;transition:max-width .35s,opacity .3s,padding .35s}
-.wa-float:hover .wa-float-label,.wa-float:focus-visible .wa-float-label{max-width:180px;opacity:1;padding-right:14px}
-body.modal-open .wa-float{display:none}
-@media (max-width:640px){.wa-float{right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
-@media (prefers-reduced-motion:reduce){.wa-float,.wa-float-label{transition:none}.wa-float:hover{transform:none}}
 .contact-form .field label{font-size:.68rem;letter-spacing:.11em}
 .contact-form .chip-check,.contact-form .radio-pill{font-family:"Manrope",system-ui,sans-serif;text-transform:none;letter-spacing:normal;margin:0}
 .contact-shell>*,.contact-form .field,.contact-form .field-row>*{min-width:0}.chip-check,.radio-pill{white-space:normal}.chip-check span,.radio-pill span{white-space:normal;min-width:0;overflow-wrap:break-word}
 .foot-grid>*{min-width:0}.foot-links button{white-space:normal;overflow-wrap:break-word;line-height:1.4}
 
+
+/* ---------- Frameless animated scenes + stacked services (final) ---------- */
+.split-media{border:0;box-shadow:none;border-radius:0;overflow:visible;background:transparent}
+.split-media::after{content:none}
+.anim-scene.split-scene{background:transparent;overflow:visible}
+.split-scene svg.scene-art{-webkit-mask-image:radial-gradient(118% 108% at 50% 50%,#000 60%,transparent 97%);mask-image:radial-gradient(118% 108% at 50% 50%,#000 60%,transparent 97%)}
+.anim-scene .scene-vignette{display:none}
+.h-int-chip{transform-box:fill-box;transform-origin:center;animation:hChipFloat 5.2s ease-in-out infinite}
+.h-int-chip:nth-child(2){animation-delay:1.1s}
+@keyframes hChipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.h-orbit-ring{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+.svc-enquire-wrap{grid-area:btn;align-self:end;justify-self:start;position:relative;z-index:1}
+.svc-stack{padding-bottom:6vh}
+.svc-card:last-child{margin-bottom:8vh}
+@media (max-width:760px){
+  .svc-enquire-wrap{justify-self:stretch;width:100%}
+  .svc-scroll-cue{font-size:.6rem;letter-spacing:.12em;justify-content:center}
+  .svc-scroll-cue>span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .h-int-chip,.h-orbit-ring{animation:none}
+}
 </style>
 </head>
 <body>
@@ -974,7 +972,7 @@ body.modal-open .wa-float{display:none}
     <a href="#packages">Packages</a>
     <a href="#faq">FAQ</a>
     <a class="btn btn-grad" href="#contact">Start Your Project</a>
-    <a class="btn btn-ghost" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20would%20like%20to%20book%20a%20free%20consultation%20to%20discuss%20my%20project.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener">Book a Free Consultation</a>
+    <a class="btn btn-ghost" href="#contact">Book a Free Consultation</a>
   </nav>
 </header>
 
@@ -1001,7 +999,7 @@ body.modal-open .wa-float{display:none}
             <a class="btn btn-grad magnetic" href="#contact">Start Your Project
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="btn btn-ghost magnetic" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20would%20like%20to%20book%20a%20free%20consultation%20to%20discuss%20my%20project.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Book a Free Consultation</a>
+            <a class="btn btn-ghost magnetic" href="#contact">Book a Free Consultation</a>
           </div>
           <ul class="hero-trust hero-anim" aria-label="What you can expect">
             <li>Custom design, never templates</li>
@@ -1148,6 +1146,31 @@ body.modal-open .wa-float{display:none}
                   <path d="M42.5 429l4 4 7-8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                   <text x="68" y="435" font-size="14.5" font-weight="700" fill="#FFFFFF">Mobile ready</text>
                 </g></g>
+                
+                <g class="h-integrated">
+                  <g class="h-int-chip">
+                    <rect x="452" y="28" width="244" height="62" rx="18" fill="#000000" opacity=".32"/>
+                    <rect x="452" y="20" width="244" height="62" rx="18" fill="url(#hCardGrad)" stroke="#22D3EE" stroke-opacity=".5" stroke-width="1.5"/>
+                    <circle cx="484" cy="51" r="18" fill="url(#hGrad)"/>
+                    <g transform="translate(473,40) scale(.92)" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></g>
+                    <text x="512" y="48" font-size="16.5" font-weight="800" fill="#FFFFFF">Marketing &amp; SEO</text>
+                    <text x="512" y="67" font-size="12.5" font-weight="600" fill="#A9BADA">Growth that compounds</text>
+                  </g>
+                  <g class="h-int-chip">
+                    <rect x="24" y="478" width="238" height="62" rx="18" fill="#000000" opacity=".32"/>
+                    <rect x="24" y="470" width="238" height="62" rx="18" fill="url(#hCardGrad)" stroke="#22D3EE" stroke-opacity=".5" stroke-width="1.5"/>
+                    <circle cx="56" cy="501" r="18" fill="url(#hGrad)"/>
+                    <g transform="translate(45,490) scale(.92)" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></g>
+                    <text x="84" y="498" font-size="16.5" font-weight="800" fill="#FFFFFF">Websites &amp; Stores</text>
+                    <text x="84" y="517" font-size="12.5" font-weight="600" fill="#A9BADA">Designed to convert</text>
+                  </g>
+                  <g class="h-orbit">
+                    <defs><path id="hOrbitPath" d="M322,528 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+                    <g class="h-orbit-ring"><text font-size="8.6" letter-spacing="2.2" fill="#67E8F9" font-weight="700"><textPath href="#hOrbitPath">DIGITAL COLLABORATORS • EST. FOR GROWTH • </textPath></text></g>
+                    <circle cx="322" cy="528" r="22" fill="url(#hGrad)"/>
+                    <g transform="translate(311,517) scale(.92)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g>
+                  </g>
+                </g>
                 <g class="h-sparks" fill="#A5F3FC">
                   <path class="h-spark" d="M300 66l2.6 6.4 6.4 2.6-6.4 2.6L300 84l-2.6-6.4L291 75l6.4-2.6z"/>
                   <path class="h-spark" d="M646 292l2.4 5.8 5.8 2.4-5.8 2.4-2.4 5.8-2.4-5.8-5.8-2.4 5.8-2.4z"/>
@@ -1160,21 +1183,6 @@ body.modal-open .wa-float{display:none}
                 </g>
               </g>
             </svg>
-          </div>
-          <div class="float-chip chip-a">
-            <span class="dot"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
-            <span>Websites &amp; Stores<small>Designed to convert</small></span>
-          </div>
-          <div class="float-chip chip-b">
-            <span class="dot"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
-            <span>Marketing &amp; SEO<small>Growth that compounds</small></span>
-          </div>
-          <div class="orbit-badge" aria-hidden="true">
-            <svg class="ring" viewBox="0 0 120 120">
-              <defs><path id="circlePath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-              <text><textPath href="#circlePath">DIGITAL COLLABORATORS • EST. FOR GROWTH • </textPath></text>
-            </svg>
-            <span class="core"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
           </div>
         </div>
       </div>
@@ -1232,7 +1240,7 @@ body.modal-open .wa-float{display:none}
       </div>
       <div class="cta-row reveal">
         <a class="btn btn-grad magnetic" href="#contact">Start Your Project</a>
-        <a class="btn btn-outline magnetic" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20would%20like%20to%20discuss%20my%20requirements.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener">Discuss Your Requirements</a>
+        <a class="btn btn-outline magnetic" href="#contact">Discuss Your Requirements</a>
       </div>
     </div>
   </section>
@@ -1266,10 +1274,11 @@ body.modal-open .wa-float{display:none}
         <h2>Everything your business needs to <span class="grad">grow online</span></h2>
         <p>Websites, branding, social media, marketing, automation and e-commerce — connected services under one roof, so everything we build for you speaks the same language. Open any service to see what is included.</p>
       </div>
-      <div class="svc-grid" id="serviceGrid" aria-label="Our service categories"></div>
+      <div class="svc-scroll-cue" aria-hidden="true"><span class="cue-left">SCROLL TO EXPLORE <span class="cue-arrow">↓</span></span><span>SERVICES STACK AS YOU GO</span></div>
+      <div class="svc-stack" id="serviceGrid" aria-label="Our service categories"></div>
       <div class="cta-row reveal">
         <a class="btn btn-grad magnetic" href="#contact">Start Your Project</a>
-        <a class="btn btn-outline magnetic" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20would%20like%20to%20discuss%20my%20requirements.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener">Discuss Your Requirements</a>
+        <a class="btn btn-outline magnetic" href="#contact">Discuss Your Requirements</a>
       </div>
     </div>
   </section>
@@ -1290,8 +1299,8 @@ body.modal-open .wa-float{display:none}
                 <pattern id="bDots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#22D3EE" opacity=".15"/></pattern>
                 <clipPath id="bPostClip"><rect x="172" y="118" width="216" height="196" rx="18"/></clipPath>
               </defs>
-              <rect width="560" height="476" fill="url(#bBg)"/>
-              <rect width="560" height="476" fill="url(#bDots)"/>
+              
+              
               <circle cx="510" cy="36" r="180" fill="url(#bGlowC)"/>
               <circle cx="30" cy="448" r="200" fill="url(#bGlowV)"/>
               <circle cx="66" cy="74" r="42" fill="none" stroke="#22D3EE" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="3 8"/>
@@ -1375,7 +1384,6 @@ body.modal-open .wa-float{display:none}
                 </g>
               </g>
             </svg>
-            <span class="scene-vignette" aria-hidden="true"></span>
           </div>
         </div>
         <div>
@@ -1415,8 +1423,8 @@ body.modal-open .wa-float{display:none}
                 <pattern id="eDots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#22D3EE" opacity=".15"/></pattern>
                 <clipPath id="eStoreClip"><rect x="52" y="46" width="300" height="300" rx="22"/></clipPath>
               </defs>
-              <rect width="560" height="476" fill="url(#eBg)"/>
-              <rect width="560" height="476" fill="url(#eDots)"/>
+              
+              
               <circle cx="516" cy="30" r="180" fill="url(#eGlowC)"/>
               <circle cx="24" cy="452" r="200" fill="url(#eGlowV)"/>
               <circle cx="500" cy="330" r="46" fill="none" stroke="#22D3EE" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="3 8"/>
@@ -1524,7 +1532,6 @@ body.modal-open .wa-float{display:none}
                 </g>
               </g>
             </svg>
-            <span class="scene-vignette" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -1602,7 +1609,7 @@ body.modal-open .wa-float{display:none}
       </div>
       <div class="cta-row reveal">
         <a class="btn btn-grad magnetic" href="#contact">Start Your Project</a>
-        <a class="btn btn-outline magnetic" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20would%20like%20to%20book%20a%20free%20consultation%20to%20discuss%20my%20project.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener">Book a Free Consultation</a>
+        <a class="btn btn-outline magnetic" href="#contact">Book a Free Consultation</a>
       </div>
     </div>
   </section>
@@ -1683,18 +1690,18 @@ body.modal-open .wa-float{display:none}
       <div class="contact-shell">
         <aside class="contact-panel reveal rim" aria-label="Contact details and what happens next">
           <h3>Prefer to talk first?</h3>
-          <p class="panel-sub">Message us on WhatsApp, call or email directly — or send the enquiry form and we will reply with the next steps.</p>
+          <p class="panel-sub">Email us directly, call us, or send the enquiry form and we will reply with the next steps.</p>
           <div class="contact-cards">
-            <a class="contact-card rim" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20have%20an%20enquiry%20about%20your%20services.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener" aria-label="Chat with Digital Collaborators on WhatsApp">
-              <span class="cicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span><small>WhatsApp / Call</small><b>+91 83499 21209</b></span><svg class="cgo" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
             <a class="contact-card rim" href="mailto:digitalcollaborators@gmail.com">
               <span class="cicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
               <span><small>Email us</small><b>digitalcollaborators@gmail.com</b></span><svg class="cgo" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
+            <a class="contact-card rim" href="tel:+918349921209" aria-label="Call Digital Collaborators">
+              <span class="cicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><small>Call</small><b>+91 83499 21209</b></span><svg class="cgo" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
           </div>
-          <a class="btn btn-wa panel-cta" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20would%20like%20to%20book%20a%20free%20consultation%20to%20discuss%20my%20project.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Book a Free Consultation</a>
+          <a class="btn btn-grad panel-cta" href="#contact">Book a Free Consultation</a>
           <div class="panel-divider" aria-hidden="true"></div>
           <ol class="next-steps">
             <li>
@@ -1751,7 +1758,7 @@ body.modal-open .wa-float{display:none}
                 <p class="field-error" id="errEmail" role="alert"></p>
               </div>
               <div class="field">
-                <label for="fPhone">WhatsApp Number <span class="req" aria-hidden="true">*</span></label>
+                <label for="fPhone">Phone Number <span class="req" aria-hidden="true">*</span></label>
                 <div class="input-wrap">
                   <span class="f-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
                   <input id="fPhone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="errPhone phoneHint" />
@@ -1791,9 +1798,8 @@ body.modal-open .wa-float{display:none}
               <fieldset class="field contact-method">
                 <legend>Preferred Contact Method</legend>
                 <div class="radio-row" role="radiogroup" aria-label="Preferred contact method">
-                  <label class="radio-pill"><input type="radio" name="contactMethod" value="WhatsApp" checked /><span>WhatsApp</span></label>
+                  <label class="radio-pill"><input type="radio" name="contactMethod" value="Email" checked /><span>Email</span></label>
                   <label class="radio-pill"><input type="radio" name="contactMethod" value="Call" /><span>Call</span></label>
-                  <label class="radio-pill"><input type="radio" name="contactMethod" value="Email" /><span>Email</span></label>
                 </div>
               </fieldset>
             </div>
@@ -1812,20 +1818,17 @@ body.modal-open .wa-float{display:none}
               <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
             <div class="form-actions">
-              <button class="btn btn-grad magnetic" id="sendBtn" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span id="sendBtnText">Send Enquiry via WhatsApp</span></button>
+              <button class="btn btn-grad magnetic" id="sendBtn" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span id="sendBtnText">Send</span></button>
             </div>
-            <p class="form-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Submitting opens WhatsApp with your full enquiry prefilled to +91 83499 21209 — just press send there. You can also send it by email instead.</span></p>
           </div>
           <div class="thankyou" id="thankYou" hidden>
             <div class="ty-check" aria-hidden="true">
               <svg viewBox="0 0 72 72"><circle class="ty-circle" cx="36" cy="36" r="32"/><path class="ty-tick" d="M22.5 37.5l9.5 9.5L50 27.5"/></svg>
             </div>
             <h3 id="tyTitle" tabindex="-1">Thank you!</h3>
-            <p>Your enquiry is ready in WhatsApp — <b>press send there</b> and it will reach us on +91 83499 21209. Nothing is delivered until you press send in WhatsApp.</p>
+            <p>Thanks for reaching out — we will get back to you soon with the next steps.</p>
             <p class="ty-meta" id="tyMeta"></p>
             <div class="ty-actions">
-              <a class="btn btn-wa" id="reopenWhatsApp" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20have%20an%20enquiry%20about%20your%20services.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Open WhatsApp again</a>
-              <a class="btn btn-outline" id="reopenMail" href="mailto:digitalcollaborators@gmail.com">Also send by email</a>
               <button type="button" class="btn btn-ghost" id="sendAnotherBtn">Send another enquiry</button>
             </div>
           </div>
@@ -1843,7 +1846,7 @@ body.modal-open .wa-float{display:none}
         <p>Whether you need a powerful website, a stronger brand identity, or smarter digital solutions, we're ready to collaborate.</p>
         <div class="cta-row">
           <a class="btn btn-grad magnetic" href="#contact">Start Your Project</a>
-          <a class="btn btn-wa magnetic" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20have%20an%20enquiry%20about%20your%20services.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Talk to Our Team</a>
+          <a class="btn btn-outline magnetic" href="#contact">Talk to Our Team</a>
         </div>
       </div>
     </div>
@@ -1883,9 +1886,8 @@ body.modal-open .wa-float{display:none}
       <div>
         <h3>Contact</h3>
         <div class="foot-contact">
-          <a href="tel:+918349921209"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+91 83499 21209</span></a>
-          <a href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20have%20an%20enquiry%20about%20your%20services.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener" aria-label="Chat with Digital Collaborators on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg><span>Chat on WhatsApp</span></a>
           <a href="mailto:digitalcollaborators@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>digitalcollaborators@gmail.com</span></a>
+          <a href="tel:+918349921209"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call +91 83499 21209</span></a>
         </div>
       </div>
     </div>
@@ -1897,11 +1899,6 @@ body.modal-open .wa-float{display:none}
     <div class="foot-word" aria-hidden="true">DIGITAL COLLABORATORS</div>
   </div>
 </footer>
-
-<a class="wa-float" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20have%20an%20enquiry%20about%20your%20services.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener" aria-label="Chat with Digital Collaborators on WhatsApp">
-  <span class="wa-float-icon"><svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg></span>
-  <span class="wa-float-label">Chat on WhatsApp</span>
-</a>
 
 <div class="modal-backdrop" id="serviceModal" hidden>
   <div class="modal-panel svc-modal-panel" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
@@ -1917,7 +1914,7 @@ body.modal-open .wa-float{display:none}
       <ul class="svc-modal-items" id="svcModalItems"></ul>
       <div class="svc-modal-actions">
         <button type="button" class="btn btn-grad" id="svcModalEnquire">Start Your Project</button>
-        <a class="btn btn-wa" id="svcModalWhatsApp" href="https://wa.me/918349921209?text=Hello%20Digital%20Collaborators%2C%20I%20have%20an%20enquiry%20about%20your%20services.%20Source%3A%20Digital%20Collaborators%20website" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Discuss on WhatsApp</a>
+        <a class="btn btn-outline" href="mailto:digitalcollaborators@gmail.com">Email Us</a>
       </div>
     </div>
   </div>
@@ -1978,10 +1975,10 @@ body.modal-open .wa-float{display:none}
       desc:"Get found on Google, reach the right audience with ads and turn clicks into enquiries.",
       detail:"We improve your search visibility with SEO and local SEO, set up and optimise your Google Business Profile, and run Meta and Google ad campaigns focused on lead generation — with website analytics so you can see what is working.",
       items:["Search Engine Optimization","Local SEO","Google Business Profile","Meta Ads","Google Ads","Lead Generation","Website Analytics"] },
-    { id:"automation", icon:"automation", title:"Business Automation & Technology", short:"WhatsApp, CRM & workflow automation",
+    { id:"automation", icon:"automation", title:"Business Automation & Technology", short:"CRM, chat & workflow automation",
       desc:"Systems that replace repetitive manual work — follow-ups, reports and processes that run themselves.",
-      detail:"From WhatsApp automation and CRM setup to Excel automation, API integrations and custom dashboards, we connect your tools and digitise manual processes so your team spends time on customers, not copy-pasting.",
-      items:["WhatsApp Automation","CRM Setup","Excel Automation","API Integrations","Workflow Automation","Custom Dashboards","Business Process Automation"] },
+      detail:"From chat automation and CRM setup to Excel automation, API integrations and custom dashboards, we connect your tools and digitise manual processes so your team spends time on customers, not copy-pasting.",
+      items:["Chat Automation","CRM Setup","Excel Automation","API Integrations","Workflow Automation","Custom Dashboards","Business Process Automation"] },
     { id:"ecommerce", icon:"ecommerce", title:"E-commerce Solutions", short:"Shopify & WooCommerce stores",
       desc:"Online stores that are easy to shop and easy to run — catalogue, payments, orders and growth.",
       detail:"We build Shopify and WooCommerce stores with product upload and management, payment gateway setup and order management done right — then support you with e-commerce SEO and store maintenance as sales grow.",
@@ -1990,7 +1987,7 @@ body.modal-open .wa-float{display:none}
 
   var FAQS = [
     { q:"How do we start working together?",
-      a:"Fill in the enquiry form on this page and submit \u2014 it opens WhatsApp with your enquiry prefilled to +91 83499 21209, ready for you to press send. Prefer email? The form also gives you an email option, or write to digitalcollaborators@gmail.com. Either way, we\u2019ll reply with questions if needed, then a clear scope, timeline and fixed quote before any work begins." },
+      a:"Fill in the enquiry form on this page and submit \u2014 it sends your enquiry to digitalcollaborators@gmail.com. We\u2019ll reply with questions if needed, then a clear scope, timeline and fixed quote before any work begins." },
     { q:"I only need a logo / only a website. Is that okay?",
       a:"Absolutely. Every service can be taken on its own. Many clients start with a logo or a website and add social media, SEO or automation once they see the results." },
     { q:"Can you redesign my existing website or store?",
@@ -2051,22 +2048,15 @@ body.modal-open .wa-float{display:none}
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
   }
 
-  /* Services — premium card grid; each card opens a detail modal
+  /* Services — sticky stacked cards; each card opens a detail modal
      whose enquiry CTA pre-selects that service in the form. */
   var gridEl = document.getElementById("serviceGrid");
   var ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  var WA_NUMBER = "918349921209";
-  function waLink(message){
-    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
-  }
-  function serviceWhatsApp(sv){
-    return waLink("Hello Digital Collaborators, I would like to discuss " + sv.title +
-      " for my business. Source: Digital Collaborators website");
-  }
 
-  SERVICES.forEach(function(sv){
+  SERVICES.forEach(function(sv, idx){
     var card = document.createElement("article");
     card.className = "svc-card rim";
+    card.style.setProperty("--i", idx);
     card.dataset.id = sv.id;
     card.innerHTML =
       '<div class="svc-main">' +
@@ -2079,6 +2069,7 @@ body.modal-open .wa-float{display:none}
         '<p class="svc-side-label">WHAT\'S INCLUDED</p>' +
         '<ul class="svc-chips">' + sv.items.map(function(it){ return "<li>" + it + "</li>"; }).join("") + '</ul>' +
       '</div>' +
+      '<span class="svc-dim" aria-hidden="true"></span>' +
       '<div class="svc-enquire-wrap"><button type="button" class="btn btn-outline svc-enquire" aria-haspopup="dialog" aria-label="Discuss your project: ' + sv.title + '">Discuss Your Project' + ARROW + '</button></div>';
     card.querySelector(".svc-enquire").addEventListener("click", function(){
       openServiceModal(sv, this);
@@ -2117,7 +2108,6 @@ body.modal-open .wa-float{display:none}
     document.getElementById("svcModalDesc").textContent = sv.detail;
     document.getElementById("svcModalItems").innerHTML =
       sv.items.map(function(it){ return "<li>" + it + "</li>"; }).join("");
-    document.getElementById("svcModalWhatsApp").href = serviceWhatsApp(sv);
     svcModal.hidden = false;
     document.body.classList.add("modal-open");
     svcModal.querySelector(".modal-panel").scrollTop = 0;
@@ -2230,7 +2220,7 @@ body.modal-open .wa-float{display:none}
     faqList.appendChild(item);
   });
 
-  /* ---- Project enquiry form: validation + WhatsApp send ---- */
+  /* ---- Project enquiry form: validation + email send ---- */
   var fields = {
     name: document.getElementById("fName"),
     phone: document.getElementById("fPhone"),
@@ -2247,7 +2237,7 @@ body.modal-open .wa-float{display:none}
   }
   function preferredContact(){
     var chosen = document.querySelector('input[name="contactMethod"]:checked');
-    return chosen ? chosen.value : "WhatsApp";
+    return chosen ? chosen.value : "Email";
   }
   /* Indian mobile: optional +91 / 91 prefix, then 10 digits starting 6-9 */
   function indianMobile(value){
@@ -2262,7 +2252,7 @@ body.modal-open .wa-float{display:none}
       "Name: " + fields.name.value.trim(),
       "Business / Company: " + (fields.company.value.trim() || "\u2014"),
       "Email: " + fields.email.value.trim(),
-      "WhatsApp Number: " + fields.phone.value.trim(),
+      "Phone Number: " + fields.phone.value.trim(),
       "Service Required: " + selectedServices().join(", "),
       "Project Type: " + (fields.projectType.value || "Not Sure Yet"),
       "Preferred Contact Method: " + preferredContact(),
@@ -2272,9 +2262,6 @@ body.modal-open .wa-float{display:none}
       "",
       "Source: Digital Collaborators website"
     ];
-  }
-  function whatsappEnquiryUrl(){
-    return waLink(enquiryLines().join("\n"));
   }
   function mailtoUrl(){
     var subject = "New enquiry from " + fields.name.value.trim() + " \u2014 Digital Collaborators";
@@ -2382,13 +2369,10 @@ body.modal-open .wa-float{display:none}
     }
   }
 
-  function showThankYou(waUrl, mailUrl){
+  function showThankYou(mailUrl){
     var firstName = fields.name.value.trim().split(/\s+/)[0];
     document.getElementById("tyTitle").textContent = "Thank you, " + firstName + "!";
-    document.getElementById("tyMeta").textContent =
-      "To: +91 83499 21209 \u00b7 " + selectedServices().join(", ");
-    document.getElementById("reopenWhatsApp").href = waUrl;
-    document.getElementById("reopenMail").href = mailUrl;
+    document.getElementById("tyMeta").textContent = selectedServices().join(", ");
     formFields.hidden = true;
     thankYou.hidden = false;
     contactForm.scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block: "center"});
@@ -2422,29 +2406,18 @@ body.modal-open .wa-float{display:none}
     e.preventDefault();
     /* Honeypot: bots fill the hidden field \u2014 quietly drop the submission */
     var hp = document.getElementById("fWebsite");
-    if (hp && hp.value){ showThankYou(whatsappEnquiryUrl(), mailtoUrl()); return; }
+    if (hp && hp.value){ showThankYou(mailtoUrl()); return; }
     if (!validateForm()) return;
-    var waUrl = whatsappEnquiryUrl();
     var mailUrl = mailtoUrl();
     sendBtn.disabled = true;
     sendBtn.setAttribute("aria-busy", "true");
-    sendBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Preparing your WhatsApp enquiry\u2026';
+    sendBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending\u2026';
     setTimeout(function(){
-      var opened = false;
-      try {
-        var a = document.createElement("a");
-        a.href = waUrl;
-        a.target = "_blank";
-        a.rel = "noopener";
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        opened = true;
-      } catch (err) { opened = false; }
+      try { window.location.href = mailUrl; } catch (err) {}
       sendBtn.disabled = false;
       sendBtn.removeAttribute("aria-busy");
       sendBtn.innerHTML = sendBtnHTML;
-      showThankYou(waUrl, mailUrl);
-      if (!opened)
-        showToast("WhatsApp could not open automatically \u2014 use the Open WhatsApp button.");
+      showThankYou(mailUrl);
     }, REDUCED ? 60 : 750);
   });
 
@@ -2466,6 +2439,30 @@ body.modal-open .wa-float{display:none}
 
   document.getElementById("year").textContent = new Date().getFullYear();
   highlightService(activeId, false);
+
+  /* Stacked services: previous card dims + scales as the next covers it */
+  (function stackDim(){
+    var cards = Array.prototype.slice.call(gridEl.querySelectorAll(".svc-card"));
+    if (!cards.length) return;
+    var ticking = false;
+    function update(){
+      ticking = false;
+      cards.forEach(function(card, i){
+        var dim = card.querySelector(".svc-dim");
+        if (i === cards.length - 1){ card.style.transform = ""; if (dim) dim.style.opacity = "0"; return; }
+        var nextTop = cards[i+1].getBoundingClientRect().top;
+        var cardRect = card.getBoundingClientRect();
+        var cover = Math.min(1, Math.max(0, (cardRect.bottom - nextTop) / Math.max(1, cardRect.height)));
+        var p = REDUCED ? 0 : cover;
+        card.style.transform = p ? "scale(" + (1 - p * 0.045).toFixed(4) + ")" : "";
+        if (dim) dim.style.opacity = (p * 0.55).toFixed(3);
+      });
+    }
+    function request(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", request, {passive:true});
+    window.addEventListener("resize", request);
+    update();
+  })();
 
   /* ============================================================
      Animated video-style scenes replacing the illustration images.
@@ -2531,6 +2528,10 @@ body.modal-open .wa-float{display:none}
         .to(q(root, ".h-bell"), { rotation: 0, svgOrigin: "56 74", duration: .16 }, 3.77)
         .fromTo(q(root, ".h-tag"), { x: -32, opacity: 0 },
           { x: 0, opacity: 1, duration: .55, ease: "back.out(1.6)" }, 3.4)
+        .fromTo(qa(root, ".h-int-chip"), { y: 26, opacity: 0, scale: .94, transformOrigin: "50% 50%" },
+          { y: 0, opacity: 1, scale: 1, duration: .6, stagger: .14, ease: "back.out(1.7)" }, 3.45)
+        .fromTo(q(root, ".h-orbit"), { scale: 0, opacity: 0, transformOrigin: "50% 50%" },
+          { scale: 1, opacity: 1, duration: .65, ease: "back.out(1.8)" }, 3.65)
         .fromTo(qa(root, ".h-spark"), { scale: 0, opacity: 0, transformOrigin: "50% 50%" },
           { scale: 1, opacity: 1, duration: .45, stagger: .1, ease: "back.out(2)" }, 3.6)
         .fromTo(q(root, ".h-shine"), { x: 0 }, { x: 780, duration: 1.1, ease: "power2.inOut" }, 3.8)
@@ -2988,7 +2989,7 @@ body.modal-open .wa-float{display:none}
     } else {
       killPreloader();
       if (HAS_GSAP){
-        gsap.set(".hero-anim, .float-chip, .orbit-badge", { opacity: 1, clearProps: "transform" });
+        gsap.set(".hero-anim", { opacity: 1, clearProps: "transform" });
         gsap.set(".hero h1 .line-inner", { yPercent: 0, rotate: 0 });
       }
     }
@@ -3003,14 +3004,10 @@ body.modal-open .wa-float{display:none}
   });
   setTimeout(function(){ /* failsafe: hero content always ends up visible */
     if (HAS_GSAP && !heroIntroDone){
-      gsap.killTweensOf(".hero-anim, .float-chip, .orbit-badge, .hero h1 .line-inner");
-      gsap.set(".hero-anim, .float-chip, .orbit-badge", { opacity: 1, clearProps: "transform" });
+      gsap.killTweensOf(".hero-anim, .hero h1 .line-inner");
+      gsap.set(".hero-anim", { opacity: 1, clearProps: "transform" });
       gsap.set(".hero h1 .line-inner", { yPercent: 0, rotate: 0 });
-      if (!REDUCED){
-        gsap.to(".chip-a", { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
-        gsap.to(".chip-b", { y: 12, duration: 3.1, yoyo: true, repeat: -1, ease: "sine.inOut" });
       }
-    }
   }, 3400);
 
   function heroIntro(){
@@ -3023,18 +3020,9 @@ body.modal-open .wa-float{display:none}
       .fromTo(".hero-anim",
         { y: 36 },
         { y: 0, duration: 0.55, stagger: 0.07, immediateRender: false, clearProps: "transform" }, "-=0.45")
-      .fromTo(".float-chip",
-        { scale: 0.6, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.6, stagger: 0.14, ease: "back.out(2.2)", clearProps: "opacity" }, "-=0.45")
-      .fromTo(".orbit-badge",
-        { scale: 0, rotate: -60, opacity: 0 },
-        { scale: 1, rotate: 0, opacity: 1, duration: 0.7, ease: "back.out(1.8)", clearProps: "opacity" }, "-=0.4")
       .fromTo(".hud, .scroll-hint",
         { opacity: 0 },
         { opacity: 1, duration: 0.8, clearProps: "opacity" }, "-=0.4");
-    /* gentle idle float for chips */
-    gsap.to(".chip-a", { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(".chip-b", { y: 12, duration: 3.1, yoyo: true, repeat: -1, ease: "sine.inOut" });
   }
 
   if (HAS_GSAP && !REDUCED){
@@ -3284,7 +3272,7 @@ body.modal-open .wa-float{display:none}
     });
 
     /* ---- Service grid cards rise in as the section enters ---- */
-    gsap.fromTo(".svc-grid .svc-card",
+    gsap.fromTo(".svc-stack .svc-card",
       { y: 44, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.8, stagger: 0.09, ease: "power3.out",
         immediateRender: false, clearProps: "transform,opacity",
@@ -3506,9 +3494,9 @@ body.modal-open .wa-float{display:none}
   "use strict";
   var DOCS = {
     privacy: { title:"Privacy Policy", html:
-      "<h4>What we collect</h4><p>When you contact Digital Collaborators through this website, the enquiry form opens WhatsApp (or your email app) with your enquiry prefilled. We only receive the details you choose to send: your name, business name, email address, WhatsApp number, services required, project type, preferred contact method and project description.</p>" +
+      "<h4>What we collect</h4><p>When you contact Digital Collaborators through this website, the enquiry form prepares an email to us with your enquiry details. We only receive the details you choose to send: your name, business name, email address, phone number, services required, project type, preferred contact method and project description.</p>" +
       "<h4>How we use it</h4><p>We use your details solely to respond to your enquiry, prepare a quote and deliver services you engage us for. We do not sell your personal information.</p>" +
-      "<h4>Storage &amp; sharing</h4><p>This website does not store form submissions. Enquiries you send us on WhatsApp or email are kept for business correspondence. We share information only with service providers needed to deliver your project, or where required by law.</p>" +
+      "<h4>Storage &amp; sharing</h4><p>This website does not store form submissions. Enquiries you send us by email are kept for business correspondence. We share information only with service providers needed to deliver your project, or where required by law.</p>" +
       "<h4>Your choices</h4><p>You may ask us at any time to update or delete the personal information we hold about you by emailing digitalcollaborators@gmail.com or calling +91 83499 21209.</p>" },
     terms: { title:"Terms & Conditions", html:
       "<h4>Services &amp; quotes</h4><p>Digital Collaborators provides website development, branding and graphic design, social media management, digital marketing and SEO, business automation and e-commerce solutions. Every project is scoped and quoted individually; work begins once scope and quote are agreed in writing.</p>" +
