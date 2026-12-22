@@ -6,18 +6,20 @@ export const SITE = {
   name: "Digital Collaborators",
   tagline: "YOUR VISION. OUR DIGITAL EXPERTISE.",
   /** e.g. "hello@yourdomain.com" */
-  email: "",
+  email: "digitalcollabrators@gmail.com",
   /** digits only, with country code, e.g. "919876543210" */
-  whatsapp: "",
+  whatsapp: "918349921209",
   /** how the number is shown, e.g. "+91 98765 43210" */
-  whatsappDisplay: "",
+  whatsappDisplay: "+91 83499 21209",
   socials: [
     { label: "Instagram", url: "" },
-    { label: "LinkedIn", url: "" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/digital-collaborators/" },
     { label: "Facebook", url: "" },
     { label: "Behance", url: "" },
   ],
   year: 2026,
+  /** canonical site URL; set NEXT_PUBLIC_SITE_URL when a custom domain is connected */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://digital-collaborators.vercel.app",
 };
 
 /** the official full logo with wordmark (transparent SVG, 1772 × 652) */

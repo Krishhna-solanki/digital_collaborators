@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { SITE } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -16,16 +17,31 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Digital Collaborators | Creative Technology & Digital Growth Studio",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "Digital Collaborators | Creative Technology & Digital Growth Studio",
+    template: "%s | Digital Collaborators",
+  },
   description:
     "Digital Collaborators helps businesses build a powerful digital presence through creative design, modern websites, branding and smart technology.",
+  alternates: { canonical: "/" },
   icons: { icon: "/brand/logo-icon.svg", shortcut: "/brand/logo-icon.svg" },
   openGraph: {
     title: "Digital Collaborators | Your Vision. Our Digital Expertise.",
     description:
       "Creative design, modern websites, branding and smart technology for growing businesses.",
     type: "website",
+    url: "/",
+    siteName: "Digital Collaborators",
+    locale: "en_IN",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digital Collaborators | Your Vision. Our Digital Expertise.",
+    description:
+      "Creative design, modern websites, branding and smart technology for growing businesses.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
