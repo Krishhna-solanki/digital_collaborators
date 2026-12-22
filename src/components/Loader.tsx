@@ -24,6 +24,9 @@ export function Loader() {
   const content = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const cover = useRef<HTMLDivElement>(null);
+  const pct = useRef<HTMLSpanElement>(null);
+  const ring = useRef<SVGCircleElement>(null);
+  const skipRef = useRef<(() => void) | null>(null);
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
@@ -110,6 +113,11 @@ export function Loader() {
           coverCells[i].style.transform = on ? "scale(0.4) rotate(45deg)" : "scale(1)";
         }
       }
+      if (pct.current) pct.current.textContent = `${Math.round(counter.v)}%`;
+      if (ring.current) {
+        const c = 2 * Math.PI * 46;
+        ring.current.style.strokeDashoffset = `${c * (1 - counter.v / 100)}`;
+      }
       const lit = Math.round((counter.v / 100) * segs.length);
       if (lit !== litCount) {
         litCount = lit;
@@ -161,6 +169,7 @@ export function Loader() {
       };
       raf = requestAnimationFrame(step);
     };
+    skipRef.current = () => { ready = true; minShown = true; exit(); };
     const maybeExit = () => {
       if (ready && minShown) exit();
     };
@@ -221,7 +230,9 @@ export function Loader() {
       ref={root}
       role="status"
       aria-label="Loading Digital Collaborators"
-      className="fixed inset-0 z-[100] overflow-hidden bg-obsidian"
+      className="fixed inset-0 z-[100] cursor-pointer overflow-hidden bg-obsidian"
+      onClick={() => skipRef.current?.()}
+      title="Tap to skip"
     >
       <canvas ref={canvas} aria-hidden className="absolute left-0 top-0" />
 
@@ -241,6 +252,11 @@ export function Loader() {
 
         <div className="grid place-items-center">
           <div data-loader-mark className="relative">
+            <svg aria-hidden viewBox="0 0 100 100" className="absolute left-1/2 top-1/2 w-[min(62vw,300px)] -translate-x-1/2 -translate-y-1/2 -rotate-90">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" />
+              <circle ref={ring} cx="50" cy="50" r="46" fill="none" stroke="#22d3ee" strokeWidth="1.5" strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 46} strokeDashoffset={2 * Math.PI * 46} />
+            </svg>
             <div
               className="absolute inset-[30%] -z-10 rounded-full opacity-25 blur-2xl"
               style={{ background: "var(--logo-gradient)" }}
@@ -298,6 +314,11 @@ export function Loader() {
                 }}
               />
             ))}
+          </div>
+          <div className="mt-4 flex items-center justify-center gap-5 font-display text-[11px] tracking-[0.3em] text-lavender">
+            <span ref={pct} className="text-orchid">0%</span>
+            <span aria-hidden className="size-1 rotate-45 bg-electric" />
+            <span>TAP TO SKIP</span>
           </div>
         </div>
       </div>

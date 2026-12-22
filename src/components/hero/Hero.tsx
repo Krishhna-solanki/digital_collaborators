@@ -28,7 +28,7 @@ const fade: Variants = {
   show: (d: number) => ({ opacity: 1, y: 0, transition: { duration: 1.15, ease: EASE, delay: d } }),
 };
 
-const SERVICES = ["Websites", "Branding", "Social Media", "SEO & Ads", "Automation"];
+const SERVICES = ["Websites", "Branding", "Social Media", "SEO & Ads", "E-commerce", "Automation"];
 
 export function Hero() {
   const section = useRef<HTMLElement>(null);

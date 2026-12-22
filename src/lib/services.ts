@@ -66,4 +66,16 @@ export const SERVICES: Service[] = [
       [1, 1, 0], [0, 1, 0], [-1, 1, 0], [-1, 0, 0],
     ],
   },
+  {
+    slug: "e-commerce-solutions",
+    title: "E-commerce Solutions",
+    summary: "Online stores that look premium and make buying simple — product pages, checkout and payments.",
+    tags: ["Online Stores", "Shopify", "WooCommerce", "Payments"],
+    // a shopping bag / storefront block
+    icon: [
+      [-1, -1, 0], [0, -1, 0], [1, -1, 0],
+      [-1, 0, 0], [1, 0, 0],
+      [-1, 1, 0], [0, 1, 0], [1, 1, 0],
+    ],
+  },
 ];
