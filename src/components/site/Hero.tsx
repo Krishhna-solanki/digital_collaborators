@@ -23,7 +23,7 @@ export function Hero() {
             <a className="btn btn-grad magnetic" href="#contact">Start Your Project
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
-            <a className="btn btn-ghost magnetic" href="#contact"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>Book a Free Consultation</a>
+            <a className="btn btn-ghost magnetic" href="#services"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>Explore Services</a>
           </div>
           <ul className="hero-trust hero-anim" aria-label="What you can expect">
             <li>Custom design, never templates</li>

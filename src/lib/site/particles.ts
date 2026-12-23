@@ -529,6 +529,17 @@ export function initParticles() {
       var target = st.start + (idx / (STAGES.length - 1)) * (st.end - st.start);
       window.scrollTo({top: target, behavior: "smooth"});
     }
+    /* Header/footer Process links: native #process anchor lands at the
+       end of the pin spacer (Grow). Scroll to the pin start instead so
+       How It Works always opens on Discover. */
+    document.querySelectorAll('a[href="#process"]').forEach(function(a){
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        history.replaceState(null, "", "#process");
+        window.scrollTo({top: st.start + 2, behavior: "smooth"});
+        render(0);
+      });
+    });
     nodes.concat(dashes).forEach(function(el){
       el.addEventListener("click", function(){
         jumpTo(parseInt(el.getAttribute("data-stage"), 10) || 0);

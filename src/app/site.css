@@ -1188,3 +1188,31 @@ footer{background:rgba(0,12,62,.86)}
   .pp-m-card.active .pp-m-node::after{animation:none}
   .pp-m-body,.pp-m-node{transition:none}
 }
+
+/* User-test fixes */
+.ty-meta{word-break:normal;overflow-wrap:break-word}
+.foot-contact a{word-break:normal;overflow-wrap:anywhere;font-size:.94rem}
+.mission-quote .w{opacity:.38}
+#siteParticles{opacity:.82}
+.legal-page{min-height:100svh;background:#000C3E;color:#fff;position:relative;overflow:hidden}
+.legal-page::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 480px at 50% -10%,rgba(124,58,237,.35),transparent 65%),radial-gradient(700px 420px at 90% 110%,rgba(34,211,238,.18),transparent 65%);pointer-events:none}
+.legal-wrap{width:min(920px,100% - 40px);margin-inline:auto;position:relative;z-index:1}
+.legal-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.legal-head .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.legal-head .brand img{width:46px;height:auto}
+.legal-head .brand b{display:block;letter-spacing:.14em}
+.legal-head .brand small{display:block;letter-spacing:.34em;color:var(--muted);font-size:.62rem}
+.legal-nav{display:flex;gap:26px;flex-wrap:wrap}
+.legal-nav a{color:var(--muted2);text-decoration:none;font-weight:600}
+.legal-nav a:hover{color:#fff}
+.legal-main{padding:72px 0 84px}
+.legal-main .eyebrow{margin-bottom:16px}
+.legal-main h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;line-height:1.02}
+.legal-intro{color:var(--muted);font-size:1.08rem;line-height:1.7;margin-top:20px;max-width:44rem}
+.legal-sections{margin-top:52px;display:grid;gap:38px}
+.legal-sections h2{font-size:1.45rem;font-weight:800;margin-bottom:10px}
+.legal-sections p{color:var(--muted2);line-height:1.75;max-width:46rem}
+.legal-foot{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.legal-foot a{color:var(--muted2);text-decoration:none;margin-right:22px}
+.legal-foot a:hover{color:#fff}
+@media(max-width:640px){.legal-nav{display:none}.legal-main{padding:52px 0 64px}}

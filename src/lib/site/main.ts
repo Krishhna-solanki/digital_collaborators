@@ -39,7 +39,7 @@ export function initMain() {
     { id:"marketing", icon:"marketing", title:"Digital Marketing & SEO", short:"Search, ads & lead generation",
       desc:"Get found on Google, reach the right audience with ads and turn clicks into enquiries.",
       detail:"We improve your search visibility with SEO and local SEO, set up and optimise your Google Business Profile, and run Meta and Google ad campaigns focused on lead generation — with website analytics so you can see what is working.",
-      items:["Search Engine Optimization","Local SEO","Google Business Profile","Meta Ads","Google Ads","Lead Generation","Website Analytics"] },
+      items:["Search Engine Optimisation","Local SEO","Google Business Profile","Meta Ads","Google Ads","Lead Generation","Website Analytics"] },
     { id:"automation", icon:"automation", title:"Business Automation & Technology", short:"Chat, CRM & workflow automation",
       desc:"Systems that replace repetitive manual work — follow-ups, reports and processes that run themselves.",
       detail:"From chat automation and CRM setup to Excel automation, API integrations and custom dashboards, we connect your tools and digitise manual processes so your team spends time on customers, not copy-pasting.",
@@ -135,7 +135,7 @@ export function initMain() {
         '<ul class="svc-chips">' + sv.items.map(function(it){ return "<li>" + it + "</li>"; }).join("") + '</ul>' +
       '</div>' +
       '<div class="svc-actions">' +
-        '<button type="button" class="btn btn-outline svc-discuss" aria-haspopup="dialog" aria-label="View details: ' + sv.title + '">Discuss Your Project' + ARROW + '</button>' +
+        '<button type="button" class="btn btn-outline svc-discuss" aria-haspopup="dialog" aria-label="View details: ' + sv.title + '">View Details' + ARROW + '</button>' +
         '<button type="button" class="btn btn-grad svc-enquire" aria-label="Enquire about ' + sv.title + '">Enquire</button>' +
       '</div>' +
       '<span class="svc-dim" aria-hidden="true"></span>';
@@ -249,7 +249,13 @@ export function initMain() {
       if (match) target = c;
     });
     if (!scrollToCard || !target) return;
-    target.scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block: "start"});
+    /* Sticky stacked cards: scrollIntoView uses the stuck rect, so from
+       below the stack every card looks already visible and the last card
+       wins. Use the card's layout offset (offsetTop chain) instead so we
+       land on the requested card itself. */
+    var y = 0, node = target;
+    while (node){ y += node.offsetTop || 0; node = node.offsetParent; }
+    window.scrollTo({top: Math.max(0, y - 104), behavior: REDUCED ? "auto" : "smooth"});
     setTimeout(function(){
       target.classList.remove("flash");
       void target.offsetWidth;
