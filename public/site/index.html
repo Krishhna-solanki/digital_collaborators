@@ -1020,7 +1020,7 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
   #process .tl-node,#process .tl-card h3{transition:none}
 }
 /* ---------- Whole-site particle background ---------- */
-#siteParticles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#siteParticles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78}
 main,footer{position:relative;z-index:1}
 .hero{background:radial-gradient(900px 560px at 88% -10%,rgba(34,211,238,.10),transparent 62%),radial-gradient(900px 620px at -14% 18%,rgba(37,99,235,.16),transparent 62%),linear-gradient(165deg,rgba(0,12,62,.86),rgba(0,12,62,.78) 48%,rgba(10,27,94,.86))}
 .mission{background:radial-gradient(760px 480px at 92% 0%,rgba(34,211,238,.08),transparent 60%),radial-gradient(760px 540px at 0% 100%,rgba(37,99,235,.13),transparent 60%),linear-gradient(155deg,rgba(0,12,62,.84),rgba(10,27,94,.84))}
@@ -1118,13 +1118,13 @@ footer{background:rgba(0,12,62,.88)}
 }
 
 /* ---------- Particles visible on blue + smaller process icons + roomier contact form ---------- */
-/* Let the particle layer shine through the blue section backgrounds */
-.hero{background:radial-gradient(900px 560px at 88% -10%,rgba(34,211,238,.11),transparent 62%),radial-gradient(900px 620px at -14% 18%,rgba(37,99,235,.16),transparent 62%),linear-gradient(165deg,rgba(0,12,62,.52),rgba(0,12,62,.45) 48%,rgba(10,27,94,.58))}
-.hero::after{background:linear-gradient(90deg,rgba(0,12,62,.20),rgba(0,12,62,.03) 55%,transparent),linear-gradient(0deg,rgba(0,12,62,.55),transparent 24%)}
-.mission{background:radial-gradient(760px 480px at 92% 0%,rgba(34,211,238,.08),transparent 60%),radial-gradient(760px 540px at 0% 100%,rgba(37,99,235,.13),transparent 60%),linear-gradient(155deg,rgba(0,12,62,.66),rgba(10,27,94,.66))}
-#contact{background:linear-gradient(160deg,rgba(0,12,62,.65),rgba(6,22,74,.60) 52%,rgba(10,27,94,.68))}
+/* Particle layer shows through the blue section backgrounds, highlight kept soft */
+.hero{background:radial-gradient(900px 560px at 88% -10%,rgba(34,211,238,.08),transparent 62%),radial-gradient(900px 620px at -14% 18%,rgba(37,99,235,.12),transparent 62%),linear-gradient(165deg,rgba(0,12,62,.58),rgba(0,12,62,.52) 48%,rgba(10,27,94,.64))}
+.hero::after{background:linear-gradient(90deg,rgba(0,12,62,.38),rgba(0,12,62,.10) 55%,transparent),linear-gradient(0deg,rgba(0,12,62,.62),transparent 24%)}
+.mission{background:radial-gradient(760px 480px at 92% 0%,rgba(34,211,238,.06),transparent 60%),radial-gradient(760px 540px at 0% 100%,rgba(37,99,235,.10),transparent 60%),linear-gradient(155deg,rgba(0,12,62,.68),rgba(10,27,94,.68))}
+#contact{background:linear-gradient(160deg,rgba(0,12,62,.68),rgba(6,22,74,.64) 52%,rgba(10,27,94,.70))}
 #contact::after{background:linear-gradient(180deg,rgba(0,12,62,.34),rgba(0,12,62,.06) 30%,rgba(0,12,62,.10) 68%,rgba(0,12,62,.40))}
-footer{background:rgba(0,12,62,.82)}
+footer{background:rgba(0,12,62,.86)}
 
 /* How It Works: smaller, balanced icons */
 .pp-stage-icon{width:44px;height:44px;border-radius:14px;box-shadow:0 10px 26px rgba(37,99,235,.4)}
@@ -1543,7 +1543,7 @@ footer{background:rgba(0,12,62,.82)}
   </section>
 
   <!-- SERVICES -->
-  <section class="section" id="services" data-particles="grid">
+  <section class="section" id="services" data-particles="orbit">
     <div class="big-word" data-drift aria-hidden="true">Services — Services</div>
     <div class="wrap">
       <div class="sec-head reveal">
@@ -1561,7 +1561,7 @@ footer{background:rgba(0,12,62,.82)}
   </section>
 
   <!-- SHOWCASE -->
-  <section class="section" style="padding-top:20px" data-particles="grid">
+  <section class="section" style="padding-top:20px" data-particles="wave">
     <div class="wrap">
       <div class="split reveal">
         <div class="split-media">
@@ -3457,7 +3457,8 @@ footer{background:rgba(0,12,62,.82)}
 /* ============================================================
    Whole-site particle background + pinned staircase process.
    Particles morph between formations as sections enter:
-   hero DC network, about circles, why check, services grid,
+   hero DC network, about circles, why check, services orbit
+   (six service nodes around one core), showcase waves,
    process staircase, packages tiers, FAQ question,
    contact envelope with enquiry-flow pulses, footer network.
    ============================================================ */
@@ -3472,8 +3473,8 @@ footer{background:rgba(0,12,62,.82)}
     var ctx = canvas.getContext("2d");
     var W = 0, H = 0, raf = null, running = false, shape = "network", start = null, last = null, morphT = 99;
     var COUNT = window.innerWidth < 700 ? 190 : 540;
-    var RS = window.innerWidth < 700 ? .85 : 1.06;
-    /* Ice/cyan palette, toned to a subtle midpoint so particles stay elegant on the dark blue bg */
+    var RS = window.innerWidth < 700 ? .92 : 1.22;
+    /* Soft ice/cyan palette: visible on the dark blue bg, highlight kept subtle */
     var COLORS = ["165,243,252","103,232,249","125,211,252","147,197,253","224,242,254","196,181,253"];
     var mouse = {x:-9999, y:-9999, a:0, on:false};
     var particles = [], i;
@@ -3482,9 +3483,9 @@ footer{background:rgba(0,12,62,.82)}
       particles.push({
         x: Math.random(), y: Math.random(), vx: 0, vy: 0, tx: .5, ty: .5,
         z: z,
-        r: (.80 + z * 1.80) * RS,
+        r: (.75 + z * 1.55) * RS,
         c: COLORS[i % 13 === 12 ? 5 : i % 5],
-        a: .42 + z * .36,
+        a: .40 + z * .34,
         ph: Math.random() * Math.PI * 2,
         delay: 0
       });
@@ -3506,6 +3507,13 @@ footer{background:rgba(0,12,62,.82)}
       for (var k=0;k<n;k++){
         var t = k/n*Math.PI*2;
         pts.push([cx + Math.cos(t)*r/aspect, cy + Math.sin(t)*r]);
+      }
+    }
+    function ellipse(pts,cx,cy,rx,ry,tilt,n){
+      var ct = Math.cos(tilt), st = Math.sin(tilt), k, t, ex, ey;
+      for (k=0;k<n;k++){
+        t = k/n*Math.PI*2; ex = Math.cos(t)*rx; ey = Math.sin(t)*ry;
+        pts.push([cx + ex*ct - ey*st, cy + ex*st + ey*ct]);
       }
     }
     var textCache = {};
@@ -3538,9 +3546,44 @@ footer{background:rgba(0,12,62,.82)}
         circle(pts,.80,.50,.20,90,aspect);
         line(pts,.80-.10/aspect,.52,.80-.025/aspect,.615,34);
         line(pts,.80-.025/aspect,.615,.80+.115/aspect,.40,44);
-      } else if (name === "grid"){
-        for (r=0;r<2;r++) for (c=0;c<3;c++)
-          rect(pts,.055+c*.305,.13+r*.40,.265,.335,74);
+      } else if (name === "orbit"){
+        /* What We Do: six services orbiting one core — tilted rings
+           framing the stacked cards, a node for every service */
+        ellipse(pts,.5,.5,.445,.395,-.24,120);
+        ellipse(pts,.5,.5,.335,.295,.17,94);
+        ellipse(pts,.5,.5,.225,.195,-.10,68);
+        for (k=0;k<6;k++){
+          var ang = k*Math.PI/3 + .35;
+          var ex2 = Math.cos(ang)*.445, ey2 = Math.sin(ang)*.395;
+          var nx = .5 + ex2*Math.cos(-.24) - ey2*Math.sin(-.24);
+          var ny = .5 + ex2*Math.sin(-.24) + ey2*Math.cos(-.24);
+          line(pts,.5,.5,nx,ny,9);
+          circle(pts,nx,ny,.034,20,aspect);
+        }
+        circle(pts,.5,.5,.058,26,aspect);
+        circle(pts,.5,.5,.032,16,aspect);
+        for (k=0;k<30;k++){
+          var ox = Math.abs(Math.sin(k*149.3)*24634.6345) % 1;
+          var oy = Math.abs(Math.sin(k*271.9)*18231.9182) % 1;
+          pts.push([.03 + ox*.94, .05 + oy*.9]);
+        }
+      } else if (name === "wave"){
+        /* Showcase: three flowing content waves with glowing nodes */
+        for (var wv=0;wv<3;wv++){
+          var baseY = .29 + wv*.21, amp = .09 - wv*.013, phase = wv*1.2;
+          for (k=0;k<=108;k++){
+            var wx = .04 + .92*k/108;
+            pts.push([wx, baseY + Math.sin(wx*Math.PI*3 + phase)*amp]);
+          }
+        }
+        [[.16,.29,0],[.50,.29,0],[.84,.29,0],[.33,.50,1.2],[.67,.50,1.2],[.16,.71,2.4],[.50,.71,2.4],[.84,.71,2.4]].forEach(function(nd){
+          circle(pts,nd[0],nd[1] + Math.sin(nd[0]*Math.PI*3 + nd[2])*(.09 - (nd[1] > .6 ? .026 : nd[1] > .4 ? .013 : 0)),.03,18,aspect);
+        });
+        for (k=0;k<34;k++){
+          var vx = Math.abs(Math.sin(k*173.7)*31415.9265) % 1;
+          var vy = Math.abs(Math.sin(k*229.1)*27182.8182) % 1;
+          pts.push([.03 + vx*.94, .05 + vy*.9]);
+        }
       } else if (name === "stairs"){
         var nodes = [[.10,.84],[.26,.685],[.42,.53],[.58,.375],[.74,.22],[.90,.09]];
         for (k=0;k<nodes.length-1;k++){
@@ -3627,7 +3670,7 @@ footer{background:rgba(0,12,62,.82)}
         var dx = px[k+1]-px[k], dy = py[k+1]-py[k];
         var d2 = dx*dx + dy*dy;
         if (d2 < maxD*maxD){
-          var la = .16 * (1 - Math.sqrt(d2)/maxD) + .035;
+          var la = .16 * (1 - Math.sqrt(d2)/maxD) + .03;
           ctx.strokeStyle = "rgba(103,232,249," + la.toFixed(3) + ")";
           ctx.beginPath(); ctx.moveTo(px[k],py[k]); ctx.lineTo(px[k+1],py[k+1]); ctx.stroke();
         }
@@ -3636,26 +3679,26 @@ footer{background:rgba(0,12,62,.82)}
       if (mouse.a > .01){
         for (k=0;k<particles.length;k++){
           if (boost[k] > .12){
-            ctx.strokeStyle = "rgba(165,243,252," + (boost[k]*.22).toFixed(3) + ")";
+            ctx.strokeStyle = "rgba(165,243,252," + (boost[k]*.18).toFixed(3) + ")";
             ctx.beginPath(); ctx.moveTo(mouse.x,mouse.y); ctx.lineTo(px[k],py[k]); ctx.stroke();
           }
         }
       }
       for (k=0;k<particles.length;k++){
         pt = particles[k];
-        var tw = REDUCED ? 1 : .86 + .14*Math.sin(t*1.15 + pt.ph);
-        var alpha = Math.min(1, pt.a*tw + boost[k]*.30);
-        if (pt.z > .75){ /* soft halo on the nearest layers */
-          ctx.fillStyle = "rgba(" + pt.c + "," + (alpha*.10).toFixed(3) + ")";
-          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*2.6,0,Math.PI*2); ctx.fill();
+        var tw = REDUCED ? 1 : .88 + .12*Math.sin(t*1.15 + pt.ph);
+        var alpha = Math.min(1, pt.a*tw + boost[k]*.25);
+        if (pt.z > .7){ /* soft halo on the nearest layers */
+          ctx.fillStyle = "rgba(" + pt.c + "," + (alpha*.08).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*2.4,0,Math.PI*2); ctx.fill();
         }
         ctx.fillStyle = "rgba(" + pt.c + "," + alpha.toFixed(3) + ")";
         ctx.beginPath();
-        ctx.arc(px[k], py[k], pt.r * (1 + boost[k]*.38), 0, Math.PI*2);
+        ctx.arc(px[k], py[k], pt.r * (1 + boost[k]*.35), 0, Math.PI*2);
         ctx.fill();
-        if (pt.z > .92){ /* bright core */
-          ctx.fillStyle = "rgba(255,255,255," + (alpha*.55).toFixed(3) + ")";
-          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*.36,0,Math.PI*2); ctx.fill();
+        if (pt.z > .9){ /* bright core */
+          ctx.fillStyle = "rgba(255,255,255," + (alpha*.45).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*.42,0,Math.PI*2); ctx.fill();
         }
       }
       if (shape === "envelope" && !REDUCED){
@@ -3677,13 +3720,13 @@ footer{background:rgba(0,12,62,.82)}
             }
             acc += segs[s2];
           }
-          ctx.fillStyle = "rgba(224,242,254,.90)";
-          ctx.shadowColor = "rgba(34,211,238,.75)"; ctx.shadowBlur = 12;
-          ctx.beginPath(); ctx.arc(qx*W, qy*H, 3.2, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "rgba(224,242,254,.75)";
+          ctx.shadowColor = "rgba(34,211,238,.55)"; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(qx*W, qy*H, 3.6, 0, Math.PI*2); ctx.fill();
           ctx.shadowBlur = 0;
         }
         [.055,.945].forEach(function(nx2){
-          ctx.strokeStyle = "rgba(103,232,249,.45)";
+          ctx.strokeStyle = "rgba(103,232,249,.35)";
           ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(nx2*W, .50*H, 13 + Math.sin(t*2.2)*2.5, 0, Math.PI*2); ctx.stroke();
         });
