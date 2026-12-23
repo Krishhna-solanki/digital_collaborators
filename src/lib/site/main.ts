@@ -117,12 +117,6 @@ export function initMain() {
      modal, and its Enquire CTA pre-selects that service in the form. */
   var stackEl = document.getElementById("serviceStack");
   var ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  function serviceEmail(sv){
-    return "mailto:digitalcollaboratorsagency@gmail.com?subject=" +
-      encodeURIComponent("Enquiry: " + sv.title + " — Digital Collaborators") +
-      "&body=" + encodeURIComponent("Hello Digital Collaborators,\n\nI would like to discuss " +
-        sv.title + " for my business.\n\nSource: Digital Collaborators website");
-  }
 
   SERVICES.forEach(function(sv, idx){
     var card = document.createElement("article");
@@ -214,7 +208,7 @@ export function initMain() {
     document.getElementById("svcModalDesc").textContent = sv.detail;
     document.getElementById("svcModalItems").innerHTML =
       sv.items.map(function(it){ return "<li>" + it + "</li>"; }).join("");
-    document.getElementById("svcModalEmail").href = serviceEmail(sv);
+    document.getElementById("svcModalEmail").href = "mailto:digitalcollaboratorsagency@gmail.com";
     svcModal.hidden = false;
     document.body.classList.add("modal-open");
     svcModal.querySelector(".modal-panel").scrollTop = 0;
@@ -345,27 +339,6 @@ export function initMain() {
     if (digits.length === 12 && digits.indexOf("91") === 0) digits = digits.slice(2);
     return /^[6-9]\d{9}$/.test(digits) ? digits : null;
   }
-  function enquiryLines(){
-    return [
-      "New Enquiry \u2014 Digital Collaborators",
-      "",
-      "Name: " + fields.name.value.trim(),
-      "Business / Company: " + (fields.company.value.trim() || "\u2014"),
-      "Email: " + fields.email.value.trim(),
-      "Phone Number: " + fields.phone.value.trim(),
-      "Services Required: " + selectedServices().join(", "),
-      "",
-      "Project Description:",
-      fields.message.value.trim(),
-      "",
-      "Source: Digital Collaborators website"
-    ];
-  }
-  function mailtoUrl(){
-    var subject = "New enquiry from " + fields.name.value.trim() + " \u2014 Digital Collaborators";
-    return "mailto:digitalcollaboratorsagency@gmail.com?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(enquiryLines().join("\n"));
-  }
 
   function fieldWrap(input){ return input.closest ? input.closest(".field") : null; }
   function setError(input, errId, msg){
@@ -445,12 +418,11 @@ export function initMain() {
     }
   }
 
-  function showThankYou(mailUrl){
+  function showThankYou(){
     var firstName = fields.name.value.trim().split(/\s+/)[0];
     document.getElementById("tyTitle").textContent = "Thank you, " + firstName + "!";
     document.getElementById("tyMeta").textContent =
       selectedServices().join(" \u00b7 ");
-    document.getElementById("directMail").href = mailUrl;
     formFields.hidden = true;
     thankYou.hidden = false;
     contactForm.scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block: "center"});
@@ -480,27 +452,70 @@ export function initMain() {
 
   var sendBtn = document.getElementById("sendBtn");
   var sendBtnHTML = sendBtn.innerHTML;
+  var sending = false;
+  var ENQUIRY_ENDPOINT = "https://script.google.com/macros/s/AKfycbzPJw0glMzq7gbryzrgS7YPZugbh-EE6AsS5wYXNQxDU0H4TeIDaBhJvnVHhXUlzd38/exec";
+  function showFormError(){
+    var err = document.getElementById("formError");
+    if (!err){
+      err = document.createElement("p");
+      err.id = "formError"; err.className = "field-error"; err.setAttribute("role", "alert");
+      formFields.appendChild(err);
+    }
+    if (err){
+      err.textContent = "Sorry, your enquiry could not be sent just now. Please try again, or reach us at digitalcollaboratorsagency@gmail.com / +91 83499 21209.";
+      err.classList.add("show");
+    }
+    showToast("Enquiry could not be sent \u2014 please try again.");
+  }
+  function hideFormError(){
+    var err = document.getElementById("formError");
+    if (!err){
+      err = document.createElement("p");
+      err.id = "formError"; err.className = "field-error"; err.setAttribute("role", "alert");
+      formFields.appendChild(err);
+    }
+    if (err){ err.textContent = ""; err.classList.remove("show"); }
+  }
   contactForm.addEventListener("submit", function(e){
     e.preventDefault();
+    if (sending) return;
     /* Honeypot: bots fill the hidden field \u2014 quietly drop the submission */
     var hp = document.getElementById("fWebsite");
-    if (hp && hp.value){ showThankYou(mailtoUrl()); return; }
+    if (hp && hp.value){ showThankYou(); return; }
     if (!validateForm()) return;
-    var mailUrl = mailtoUrl();
+    hideFormError();
+    sending = true;
     sendBtn.disabled = true;
     sendBtn.setAttribute("aria-busy", "true");
     sendBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending\u2026';
-    setTimeout(function(){
-      try {
-        var a = document.createElement("a");
-        a.href = mailUrl;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      } catch (err) { /* thank-you state keeps a direct email link */ }
+    var payload = {
+      name: fields.name.value.trim(),
+      company: fields.company.value.trim(),
+      email: fields.email.value.trim(),
+      phone: fields.phone.value.trim(),
+      services: selectedServices(),
+      message: fields.message.value.trim(),
+      website: hp ? hp.value : ""
+    };
+    /* text/plain avoids a CORS preflight; Apps Script parses the JSON body */
+    fetch(ENQUIRY_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json().catch(function(){ return { ok: true }; });
+    }).then(function(data){
+      if (data && data.ok === false) throw new Error(data.error || "Send failed");
+      showThankYou();
+    }).catch(function(){
+      showFormError();
+    }).then(function(){
+      sending = false;
       sendBtn.disabled = false;
       sendBtn.removeAttribute("aria-busy");
       sendBtn.innerHTML = sendBtnHTML;
-      showThankYou(mailUrl);
-    }, REDUCED ? 60 : 750);
+    });
   });
 
   document.getElementById("sendAnotherBtn").addEventListener("click", function(){
