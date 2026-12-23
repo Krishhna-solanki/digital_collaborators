@@ -1119,12 +1119,12 @@ footer{background:rgba(0,12,62,.88)}
 
 /* ---------- Particles visible on blue + smaller process icons + roomier contact form ---------- */
 /* Let the particle layer shine through the blue section backgrounds */
-.hero{background:radial-gradient(900px 560px at 88% -10%,rgba(34,211,238,.13),transparent 62%),radial-gradient(900px 620px at -14% 18%,rgba(37,99,235,.18),transparent 62%),linear-gradient(165deg,rgba(0,12,62,.34),rgba(0,12,62,.27) 48%,rgba(10,27,94,.42))}
+.hero{background:radial-gradient(900px 560px at 88% -10%,rgba(34,211,238,.11),transparent 62%),radial-gradient(900px 620px at -14% 18%,rgba(37,99,235,.16),transparent 62%),linear-gradient(165deg,rgba(0,12,62,.52),rgba(0,12,62,.45) 48%,rgba(10,27,94,.58))}
 .hero::after{background:linear-gradient(90deg,rgba(0,12,62,.20),rgba(0,12,62,.03) 55%,transparent),linear-gradient(0deg,rgba(0,12,62,.55),transparent 24%)}
-.mission{background:radial-gradient(760px 480px at 92% 0%,rgba(34,211,238,.09),transparent 60%),radial-gradient(760px 540px at 0% 100%,rgba(37,99,235,.14),transparent 60%),linear-gradient(155deg,rgba(0,12,62,.52),rgba(10,27,94,.52))}
-#contact{background:linear-gradient(160deg,rgba(0,12,62,.52),rgba(6,22,74,.48) 52%,rgba(10,27,94,.55))}
+.mission{background:radial-gradient(760px 480px at 92% 0%,rgba(34,211,238,.08),transparent 60%),radial-gradient(760px 540px at 0% 100%,rgba(37,99,235,.13),transparent 60%),linear-gradient(155deg,rgba(0,12,62,.66),rgba(10,27,94,.66))}
+#contact{background:linear-gradient(160deg,rgba(0,12,62,.65),rgba(6,22,74,.60) 52%,rgba(10,27,94,.68))}
 #contact::after{background:linear-gradient(180deg,rgba(0,12,62,.34),rgba(0,12,62,.06) 30%,rgba(0,12,62,.10) 68%,rgba(0,12,62,.40))}
-footer{background:rgba(0,12,62,.78)}
+footer{background:rgba(0,12,62,.82)}
 
 /* How It Works: smaller, balanced icons */
 .pp-stage-icon{width:44px;height:44px;border-radius:14px;box-shadow:0 10px 26px rgba(37,99,235,.4)}
@@ -3472,8 +3472,8 @@ footer{background:rgba(0,12,62,.78)}
     var ctx = canvas.getContext("2d");
     var W = 0, H = 0, raf = null, running = false, shape = "network", start = null, last = null, morphT = 99;
     var COUNT = window.innerWidth < 700 ? 190 : 540;
-    var RS = window.innerWidth < 700 ? .92 : 1.22;
-    /* Bright ice/cyan palette so particles read clearly on the blue brand bg */
+    var RS = window.innerWidth < 700 ? .85 : 1.06;
+    /* Ice/cyan palette, toned to a subtle midpoint so particles stay elegant on the dark blue bg */
     var COLORS = ["165,243,252","103,232,249","125,211,252","147,197,253","224,242,254","196,181,253"];
     var mouse = {x:-9999, y:-9999, a:0, on:false};
     var particles = [], i;
@@ -3482,9 +3482,9 @@ footer{background:rgba(0,12,62,.78)}
       particles.push({
         x: Math.random(), y: Math.random(), vx: 0, vy: 0, tx: .5, ty: .5,
         z: z,
-        r: (.85 + z * 1.95) * RS,
+        r: (.80 + z * 1.80) * RS,
         c: COLORS[i % 13 === 12 ? 5 : i % 5],
-        a: .56 + z * .44,
+        a: .42 + z * .36,
         ph: Math.random() * Math.PI * 2,
         delay: 0
       });
@@ -3627,7 +3627,7 @@ footer{background:rgba(0,12,62,.78)}
         var dx = px[k+1]-px[k], dy = py[k+1]-py[k];
         var d2 = dx*dx + dy*dy;
         if (d2 < maxD*maxD){
-          var la = .30 * (1 - Math.sqrt(d2)/maxD) + .06;
+          var la = .16 * (1 - Math.sqrt(d2)/maxD) + .035;
           ctx.strokeStyle = "rgba(103,232,249," + la.toFixed(3) + ")";
           ctx.beginPath(); ctx.moveTo(px[k],py[k]); ctx.lineTo(px[k+1],py[k+1]); ctx.stroke();
         }
@@ -3636,26 +3636,26 @@ footer{background:rgba(0,12,62,.78)}
       if (mouse.a > .01){
         for (k=0;k<particles.length;k++){
           if (boost[k] > .12){
-            ctx.strokeStyle = "rgba(165,243,252," + (boost[k]*.34).toFixed(3) + ")";
+            ctx.strokeStyle = "rgba(165,243,252," + (boost[k]*.22).toFixed(3) + ")";
             ctx.beginPath(); ctx.moveTo(mouse.x,mouse.y); ctx.lineTo(px[k],py[k]); ctx.stroke();
           }
         }
       }
       for (k=0;k<particles.length;k++){
         pt = particles[k];
-        var tw = REDUCED ? 1 : .82 + .18*Math.sin(t*1.15 + pt.ph);
-        var alpha = Math.min(1, pt.a*tw + boost[k]*.45);
-        if (pt.z > .7){ /* soft halo on the nearest layers */
-          ctx.fillStyle = "rgba(" + pt.c + "," + (alpha*.19).toFixed(3) + ")";
-          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*3.1,0,Math.PI*2); ctx.fill();
+        var tw = REDUCED ? 1 : .86 + .14*Math.sin(t*1.15 + pt.ph);
+        var alpha = Math.min(1, pt.a*tw + boost[k]*.30);
+        if (pt.z > .75){ /* soft halo on the nearest layers */
+          ctx.fillStyle = "rgba(" + pt.c + "," + (alpha*.10).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*2.6,0,Math.PI*2); ctx.fill();
         }
         ctx.fillStyle = "rgba(" + pt.c + "," + alpha.toFixed(3) + ")";
         ctx.beginPath();
-        ctx.arc(px[k], py[k], pt.r * (1 + boost[k]*.55), 0, Math.PI*2);
+        ctx.arc(px[k], py[k], pt.r * (1 + boost[k]*.38), 0, Math.PI*2);
         ctx.fill();
-        if (pt.z > .9){ /* bright core */
-          ctx.fillStyle = "rgba(255,255,255," + (alpha*.85).toFixed(3) + ")";
-          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*.42,0,Math.PI*2); ctx.fill();
+        if (pt.z > .92){ /* bright core */
+          ctx.fillStyle = "rgba(255,255,255," + (alpha*.55).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*.36,0,Math.PI*2); ctx.fill();
         }
       }
       if (shape === "envelope" && !REDUCED){
@@ -3677,13 +3677,13 @@ footer{background:rgba(0,12,62,.78)}
             }
             acc += segs[s2];
           }
-          ctx.fillStyle = "rgba(224,242,254,.98)";
-          ctx.shadowColor = "rgba(34,211,238,.95)"; ctx.shadowBlur = 18;
-          ctx.beginPath(); ctx.arc(qx*W, qy*H, 3.6, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "rgba(224,242,254,.90)";
+          ctx.shadowColor = "rgba(34,211,238,.75)"; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(qx*W, qy*H, 3.2, 0, Math.PI*2); ctx.fill();
           ctx.shadowBlur = 0;
         }
         [.055,.945].forEach(function(nx2){
-          ctx.strokeStyle = "rgba(103,232,249,.6)";
+          ctx.strokeStyle = "rgba(103,232,249,.45)";
           ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(nx2*W, .50*H, 13 + Math.sin(t*2.2)*2.5, 0, Math.PI*2); ctx.stroke();
         });
