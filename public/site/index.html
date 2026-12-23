@@ -907,6 +907,118 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
   .tl-card{height:auto;padding:30px 24px;border-radius:22px}
   #process .cta-row{margin-top:44px}
 }
+
+/* ---------- Contact: compact form + long animated background ---------- */
+#contact{padding:88px 0;overflow:hidden;background:linear-gradient(160deg,#000C3E,#06164A 52%,#0A1B5E)}
+.contact-bg-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#contact::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,12,62,.55),rgba(0,12,62,.18) 30%,rgba(0,12,62,.28) 68%,rgba(0,12,62,.62))}
+#contact .big-word{z-index:0}
+#contact .wrap{z-index:2}
+#contact .sec-head{margin-bottom:36px}
+.contact-shell{gap:20px}
+.contact-panel{padding:28px 26px;background:linear-gradient(165deg,rgba(18,38,110,.88),rgba(6,20,70,.9) 58%,rgba(8,30,86,.88))}
+.contact-panel h3{font-size:1.38rem}
+.contact-panel .panel-sub{margin:9px 0 18px;font-size:.95rem;line-height:1.6}
+.contact-panel .contact-cards{gap:11px}
+.contact-panel .contact-card{padding:14px 16px;border-radius:16px;background:rgba(0,10,48,.62)}
+.contact-panel .contact-card .cicon{width:44px;height:44px;border-radius:13px}
+.contact-panel .contact-card b{font-size:1rem}
+.panel-cta{min-height:50px;margin-top:13px}
+.panel-divider{margin:20px 0 17px}
+.contact-panel .next-steps{gap:14px;margin-bottom:20px}
+.next-steps li{gap:12px}
+.next-steps .ns-icon{width:38px;height:38px;border-radius:12px}
+.next-steps b{font-size:.97rem}
+.next-steps p{font-size:.88rem;line-height:1.5;margin-top:2px}
+.panel-linkedin{min-height:44px;margin-top:auto;padding:10px 16px}
+.contact-shell .contact-form{padding:28px 28px 24px;background:linear-gradient(170deg,rgba(10,27,94,.86),rgba(3,14,56,.9) 62%);backdrop-filter:blur(16px)}
+.form-intro{margin-bottom:18px}
+.form-intro h3{font-size:1.38rem}
+.form-intro p{margin-top:5px;font-size:.93rem;line-height:1.55}
+.contact-form .field{margin-bottom:14px}
+.contact-form fieldset.field{margin-bottom:0}
+.contact-form .field label{margin-bottom:6px}
+.contact-form fieldset.field legend{margin-bottom:6px}
+.contact-form .field-row{gap:14px}
+.contact-form .field-row.service-row{grid-template-columns:1.28fr .72fr}
+.contact-form .field input,.contact-form .field select,.contact-form .field textarea{min-height:48px;padding:11px 42px 11px 44px;border-radius:13px;font-size:.97rem;background:rgba(0,8,46,.78)}
+.contact-form .field textarea{min-height:84px;line-height:1.55;padding-top:12px}
+.input-wrap .f-icon{left:14px}
+.input-wrap.is-textarea .f-icon{top:14px}
+.input-wrap .f-chevron{right:14px}
+.input-wrap .f-tick{right:12px;width:23px;height:23px}
+.field-error{margin-top:6px;font-size:.84rem}
+.radio-row{gap:9px}
+.radio-pill span{min-height:46px;padding:9px 14px;border-radius:13px;font-size:.93rem}
+.contact-shell .form-actions{margin-top:auto;padding-top:16px}
+.form-actions .btn{min-height:54px;font-size:1.02rem;border-radius:15px}
+@media (max-width:1020px){
+  .contact-panel .next-steps{gap:18px}
+}
+@media (max-width:760px){
+  #contact{padding:64px 0}
+  #contact .sec-head{margin-bottom:28px}
+  .contact-shell{gap:16px}
+  .contact-panel{padding:24px 20px}
+  .contact-shell .contact-form{padding:24px 19px 20px}
+  .form-intro{margin-bottom:15px}
+  .contact-form .field{margin-bottom:12px}
+  .contact-form .field-row,.contact-form .field-row.service-row{grid-template-columns:1fr;gap:0}
+  .contact-form .field input,.contact-form .field select,.contact-form .field textarea{min-height:48px;padding-left:43px}
+  .contact-form .field textarea{min-height:80px}
+  .radio-pill span{min-height:45px}
+  .form-actions .btn{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  .contact-bg-canvas{animation:none}
+}
+
+/* ---------- How It Works: spacious editorial process rows ---------- */
+#process .sec-head{margin-bottom:64px}
+#process .tl{max-width:1060px;margin:0 auto;padding:0 0 0 68px}
+#process .tl-line{display:block;top:14px;bottom:14px;left:21px;right:auto;width:2px;height:auto;background:rgba(34,211,238,.14)}
+#process .tl-fill{transform:scaleY(0);transform-origin:50% 0;background:linear-gradient(180deg,#7C3AED,#2563EB,#06B6D4);box-shadow:0 0 14px rgba(34,211,238,.55)}
+#process .tl-stages{display:block}
+#process .tl-stage{padding:58px 0;border-top:1px solid var(--line)}
+#process .tl-stage:last-child{border-bottom:1px solid var(--line)}
+#process .tl-stage::after{display:none}
+#process .tl-node{position:absolute;left:-68px;top:58px;margin:0;width:44px;height:44px;background:#0A1B5E;border:1.5px solid rgba(34,211,238,.35);color:#A5F3FC;box-shadow:0 0 0 7px var(--bg);transition:background .45s,color .45s,border-color .45s,transform .45s,box-shadow .45s}
+#process .tl-node svg{width:20px;height:20px}
+#process .tl-stage.active .tl-node{background:linear-gradient(140deg,#7C3AED,#2563EB 58%,#06B6D4);color:#FFFFFF;border-color:transparent;transform:scale(1.1);box-shadow:0 0 0 7px var(--bg),0 12px 30px rgba(124,58,237,.5)}
+#process .tl-card{height:auto;padding:0;border:0;border-radius:0;background:transparent;overflow:visible;display:grid;grid-template-columns:.92fr 1.08fr;grid-template-areas:"title desc" "title label" "title del";column-gap:72px;align-content:start;transition:none}
+#process .tl-card::after{display:none}
+#process .tl-stage.active .tl-card{border-color:transparent;transform:none}
+#process .tl-card h3{grid-area:title;font-size:clamp(2.3rem,4.2vw,3.3rem);font-weight:800;line-height:1.04;color:var(--muted2);transition:color .45s}
+#process .tl-stage.active .tl-card h3{color:#FFFFFF}
+#process .tl-card>p:not(.tl-del-label){grid-area:desc;color:var(--muted);font-size:1.12rem;line-height:1.72;margin-top:8px;max-width:34rem}
+#process .tl-del-label{grid-area:label;margin:30px 0 4px!important;font-size:.68rem}
+#process .tl-del{grid-area:del;gap:0}
+#process .tl-del li{align-items:center;background:transparent;border:0;border-top:1px solid rgba(219,234,254,.09);border-radius:0;padding:13px 2px;font-size:.98rem;line-height:1.5;color:var(--muted2)}
+#process .tl-del li::before{margin-top:0}
+#process .cta-row{margin-top:64px}
+@media (max-width:1080px){
+  #process .tl-card{column-gap:48px}
+}
+@media (max-width:860px){
+  #process .tl-card{grid-template-columns:1fr;grid-template-areas:"title" "desc" "label" "del"}
+  #process .tl-card h3{font-size:clamp(2rem,7vw,2.6rem)}
+  #process .tl-card>p:not(.tl-del-label){margin-top:16px;font-size:1.05rem}
+}
+@media (max-width:760px){
+  #process .sec-head{margin-bottom:40px}
+  #process .tl{padding-left:52px}
+  #process .tl-line{left:17px;top:10px;bottom:10px}
+  #process .tl-stage{padding:42px 0}
+  #process .tl-node{left:-52px;top:42px;width:36px;height:36px;box-shadow:0 0 0 6px var(--bg)}
+  #process .tl-node svg{width:17px;height:17px}
+  #process .tl-stage.active .tl-node{box-shadow:0 0 0 6px var(--bg),0 10px 24px rgba(124,58,237,.5)}
+  #process .tl-del-label{margin-top:24px!important}
+  #process .tl-del li{padding:11px 2px;font-size:.95rem}
+  #process .cta-row{margin-top:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  #process .tl-node,#process .tl-card h3{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1673,6 +1785,7 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
 
   <!-- CONTACT -->
   <section class="section contact" id="contact">
+    <canvas class="contact-bg-canvas" id="contactBgCanvas" aria-hidden="true"></canvas>
     <div class="big-word" data-drift aria-hidden="true">Let's Build — Let's Build</div>
     <div class="wrap">
       <div class="sec-head reveal">
@@ -1754,32 +1867,37 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
                 <label for="fPhone">Phone Number <span class="req" aria-hidden="true">*</span></label>
                 <div class="input-wrap">
                   <span class="f-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-                  <input id="fPhone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="errPhone phoneHint" />
+                  <input id="fPhone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="errPhone" />
                   <span class="f-tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
                 </div>
-                <p class="field-hint" id="phoneHint">Indian mobile number — 10 digits, with or without +91.</p>
                 <p class="field-error" id="errPhone" role="alert"></p>
               </div>
             </div>
-            <fieldset class="field svc-field" id="serviceField" aria-describedby="errService">
-              <legend>Service Required <span class="req" aria-hidden="true">*</span> <span class="opt">(select all that apply)</span></legend>
-              <div class="chip-grid">
-                  <label class="chip-check"><input type="checkbox" name="service" value="Website Development" /><span>Website Development</span></label>
-                  <label class="chip-check"><input type="checkbox" name="service" value="Branding &amp; Graphic Design" /><span>Branding &amp; Graphic Design</span></label>
-                  <label class="chip-check"><input type="checkbox" name="service" value="Social Media Management" /><span>Social Media Management</span></label>
-                  <label class="chip-check"><input type="checkbox" name="service" value="Digital Marketing &amp; SEO" /><span>Digital Marketing &amp; SEO</span></label>
-                  <label class="chip-check"><input type="checkbox" name="service" value="Business Automation &amp; Technology" /><span>Business Automation &amp; Technology</span></label>
-                  <label class="chip-check"><input type="checkbox" name="service" value="E-commerce Solutions" /><span>E-commerce Solutions</span></label>
+            <div class="field-row service-row">
+              <div class="field" id="serviceField">
+                <label for="fService">Service Required <span class="req" aria-hidden="true">*</span></label>
+                <div class="input-wrap">
+                  <span class="f-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+                  <select id="fService" name="service" required aria-required="true" aria-describedby="errService">
+                    <option value="">Select a service…</option>
+                    <option>Website Development</option>
+                    <option>Branding &amp; Graphic Design</option>
+                    <option>Social Media Management</option>
+                    <option>Digital Marketing &amp; SEO</option>
+                    <option>Business Automation &amp; Technology</option>
+                    <option>E-commerce Solutions</option>
+                    <option>Other</option>
+                  </select>
+                  <span class="f-chevron" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </div>
+                <p class="field-error" id="errService" role="alert"></p>
               </div>
-              <p class="field-error" id="errService" role="alert"></p>
-            </fieldset>
-            <div class="field-row">
               <div class="field">
                 <label for="fProjectType">Project Type</label>
                 <div class="input-wrap">
                   <span class="f-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
                   <select id="fProjectType" name="projectType">
-                    <option value="">Select project type…</option>
+                    <option value="">Select type…</option>
                     <option>New Project</option>
                     <option>Redesign / Revamp</option>
                     <option>Ongoing Support</option>
@@ -1788,24 +1906,23 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
                   <span class="f-chevron" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
                 </div>
               </div>
-              <fieldset class="field contact-method">
-                <legend>Preferred Contact Method</legend>
-                <div class="radio-row" role="radiogroup" aria-label="Preferred contact method">
-                  <label class="radio-pill"><input type="radio" name="contactMethod" value="Call" checked /><span>Call</span></label>
-                  <label class="radio-pill"><input type="radio" name="contactMethod" value="Email" /><span>Email</span></label>
-                </div>
-              </fieldset>
             </div>
-            <div class="field" style="margin-bottom:0">
+            <div class="field">
               <label for="fMessage">Project Description <span class="req" aria-hidden="true">*</span></label>
               <div class="input-wrap is-textarea">
                 <span class="f-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-                <textarea id="fMessage" name="message" placeholder="Tell us about your project — what you need, your goals and any timeline you have in mind…" required aria-required="true" aria-describedby="errMessage msgHint"></textarea>
+                <textarea id="fMessage" name="message" placeholder="Tell us about your project — what you need, your goals and any timeline you have in mind…" required aria-required="true" aria-describedby="errMessage"></textarea>
                 <span class="f-tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
               </div>
-              <p class="field-hint" id="msgHint">A few lines is enough to start — goals, pages or products, and any deadline.</p>
               <p class="field-error" id="errMessage" role="alert"></p>
             </div>
+            <fieldset class="field contact-method">
+              <legend>Preferred Contact Method</legend>
+              <div class="radio-row" role="radiogroup" aria-label="Preferred contact method">
+                <label class="radio-pill"><input type="radio" name="contactMethod" value="Call" checked /><span>Call</span></label>
+                <label class="radio-pill"><input type="radio" name="contactMethod" value="Email" /><span>Email</span></label>
+              </div>
+            </fieldset>
             <div class="hp-field" aria-hidden="true">
               <label for="fWebsite">Leave this field empty</label>
               <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -2085,12 +2202,13 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
 
   /* Pre-select a service in the enquiry form and scroll to it */
   function preselectService(sv){
-    var boxes = document.querySelectorAll('input[name="service"]');
-    boxes.forEach(function(b){ if (b.value === sv.title) b.checked = true; });
+    var select = document.getElementById("fService");
+    if (select) select.value = sv.title;
     var err = document.getElementById("errService");
     if (err){ err.textContent = ""; err.classList.remove("show"); }
     var wrap = document.getElementById("serviceField");
-    if (wrap) wrap.classList.remove("is-invalid");
+    if (wrap){ wrap.classList.remove("is-invalid"); wrap.classList.add("is-valid"); }
+    highlightService(sv.id, false);
     showFormView();
     document.getElementById("contact").scrollIntoView({behavior: REDUCED ? "auto" : "smooth"});
     showToast(sv.title + " selected \u2014 tell us about your project");
@@ -2233,14 +2351,12 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
     phone: document.getElementById("fPhone"),
     email: document.getElementById("fEmail"),
     company: document.getElementById("fCompany"),
+    service: document.getElementById("fService"),
     projectType: document.getElementById("fProjectType"),
     message: document.getElementById("fMessage")
   };
-  var serviceBoxes = Array.prototype.slice.call(
-    document.querySelectorAll('input[name="service"]'));
   function selectedServices(){
-    return serviceBoxes.filter(function(b){ return b.checked; })
-      .map(function(b){ return b.value; });
+    return fields.service.value ? [fields.service.value] : [];
   }
   function preferredContact(){
     var chosen = document.querySelector('input[name="contactMethod"]:checked');
@@ -2298,15 +2414,17 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
     if (el.id === "fPhone") return !!indianMobile(v);
     if (el.id === "fMessage") return v.length >= 10;
     if (el.id === "fCompany") return v.length >= 2;
+    if (el.id === "fService") return !!v;
     return !!v;
   }
   var FIELD_MSGS = {
     fName: "Please enter your full name.",
     fPhone: "Please enter a valid Indian mobile number \u2014 10 digits starting with 6, 7, 8 or 9 (with or without +91).",
     fEmail: "Please enter a valid email address.",
-    fMessage: "Tell us a little about your project (at least 10 characters)."
+    fMessage: "Tell us a little about your project (at least 10 characters).",
+    fService: "Please select a service."
   };
-  [["fName","errName"],["fPhone","errPhone"],["fEmail","errEmail"],["fMessage","errMessage"],["fCompany",null]]
+  [["fName","errName"],["fPhone","errPhone"],["fEmail","errEmail"],["fMessage","errMessage"],["fService","errService"],["fCompany",null]]
   .forEach(function(pair){
     var el = document.getElementById(pair[0]);
     function refresh(){
@@ -2320,18 +2438,10 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
       if (pair[1] && el.value.trim() && !fieldOk(el)) setError(el, pair[1], FIELD_MSGS[pair[0]]);
     });
   });
-  serviceBoxes.forEach(function(box){
-    box.addEventListener("change", function(){
-      if (selectedServices().length){
-        var err = document.getElementById("errService");
-        if (err){ err.textContent = ""; err.classList.remove("show"); }
-        var wrap = document.getElementById("serviceField");
-        if (wrap) wrap.classList.remove("is-invalid");
-      }
-      /* Highlight the matching service card above */
-      var match = SERVICES.filter(function(sv){ return sv.title === box.value; })[0];
-      if (match && box.checked) highlightService(match.id, false);
-    });
+  fields.service.addEventListener("change", function(){
+    /* Highlight the matching service card above */
+    var match = SERVICES.filter(function(sv){ return sv.title === fields.service.value; })[0];
+    if (match) highlightService(match.id, false);
   });
   function validateForm(){
     var firstBad = null;
@@ -2343,21 +2453,11 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
     check(fields.email, "errEmail",
       /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fields.email.value.trim()), FIELD_MSGS.fEmail);
     check(fields.phone, "errPhone", !!indianMobile(fields.phone.value), FIELD_MSGS.fPhone);
-    var svcOk = selectedServices().length > 0;
-    var svcWrap = document.getElementById("serviceField");
-    var svcErr = document.getElementById("errService");
-    if (svcOk){
-      if (svcErr){ svcErr.textContent = ""; svcErr.classList.remove("show"); }
-      if (svcWrap) svcWrap.classList.remove("is-invalid");
-    } else {
-      if (svcErr){ svcErr.textContent = "Please select at least one service."; svcErr.classList.add("show"); }
-      if (svcWrap) svcWrap.classList.add("is-invalid");
-      if (!firstBad) firstBad = serviceBoxes[0];
-    }
+    check(fields.service, "errService", !!fields.service.value, FIELD_MSGS.fService);
     check(fields.message, "errMessage", fields.message.value.trim().length >= 10, FIELD_MSGS.fMessage);
     if (firstBad){
       firstBad.focus({ preventScroll: false });
-      if (HAS_GSAP && !REDUCED && firstBad.type !== "checkbox")
+      if (HAS_GSAP && !REDUCED)
         gsap.fromTo(firstBad, {x:-6}, {x:0, duration:.45, ease:"elastic.out(1,0.35)"});
       showToast("Please fix the highlighted fields, then send again.");
       return false;
@@ -2449,6 +2549,109 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
       setTimeout(function(){ ScrollTrigger.refresh(); }, 100);
     }
   });
+
+
+  /* Contact background: long, wide animated flow lines + drifting
+     particles across the whole section. Pauses offscreen and when
+     the tab is hidden; reduced motion gets one static frame. */
+  (function initContactBg(){
+    var canvas = document.getElementById("contactBgCanvas");
+    var section = document.getElementById("contact");
+    if (!canvas || !section || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, raf = null, running = false, visible = false, start = null;
+    var particles = [], streaks = [], i;
+    for (i = 0; i < 64; i++) particles.push({
+      x: Math.random(), y: Math.random(), r: .8 + Math.random() * 1.9,
+      v: .008 + Math.random() * .02, ph: Math.random() * Math.PI * 2
+    });
+    for (i = 0; i < 16; i++) streaks.push({
+      x: Math.random(), y: Math.random(), len: .14 + Math.random() * .3,
+      v: .02 + Math.random() * .045, a: .05 + Math.random() * .13
+    });
+    var WAVES = [
+      { y: .16, amp: 34, len: .9,  sp: .16, c: "rgba(34,211,238,.30)",  w: 1.6 },
+      { y: .30, amp: 52, len: 1.25, sp: -.11, c: "rgba(37,99,235,.34)",  w: 2.2 },
+      { y: .47, amp: 42, len: .75, sp: .13, c: "rgba(103,232,249,.20)", w: 1.4 },
+      { y: .63, amp: 58, len: 1.1, sp: -.09, c: "rgba(124,58,237,.26)",  w: 2.0 },
+      { y: .79, amp: 38, len: .85, sp: .15, c: "rgba(34,211,238,.24)",  w: 1.6 },
+      { y: .92, amp: 30, len: 1.35, sp: -.12, c: "rgba(59,130,246,.28)", w: 1.8 }
+    ];
+    function resize(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = section.clientWidth; H = section.clientHeight;
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(REDUCED ? 6 : (start ? (performance.now() - start) / 1000 : 0));
+    }
+    function draw(t){
+      if (!W || !H) return;
+      ctx.clearRect(0, 0, W, H);
+      /* Long flowing ribbons spanning the full width */
+      WAVES.forEach(function(wv, wi){
+        ctx.beginPath();
+        ctx.strokeStyle = wv.c;
+        ctx.lineWidth = wv.w;
+        for (var x = -20; x <= W + 20; x += 14){
+          var y = H * wv.y
+            + Math.sin((x / W) * Math.PI * 2 * wv.len + t * wv.sp * Math.PI + wi * 1.7) * wv.amp
+            + Math.sin((x / W) * Math.PI * 5 + t * .35 + wi) * 7;
+          if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      /* Long horizontal light streaks travelling across */
+      streaks.forEach(function(st){
+        var x = (((st.x + t * st.v) % 1.35) - .18) * W;
+        var y = st.y * H + Math.sin(t * .5 + st.y * 9) * 10;
+        var len = st.len * W;
+        var grad = ctx.createLinearGradient(x, y, x + len, y);
+        grad.addColorStop(0, "rgba(103,232,249,0)");
+        grad.addColorStop(.5, "rgba(103,232,249," + st.a + ")");
+        grad.addColorStop(1, "rgba(103,232,249,0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y); ctx.stroke();
+      });
+      /* Drifting particles */
+      particles.forEach(function(pt){
+        var x = (((pt.x + t * pt.v) % 1.04) - .02) * W;
+        var y = pt.y * H + Math.sin(t * .7 + pt.ph) * 12;
+        var tw = .35 + .65 * Math.abs(Math.sin(t * 1.1 + pt.ph));
+        ctx.fillStyle = "rgba(165,243,252," + (0.5 * tw).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(x, y, pt.r, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    function frame(now){
+      if (!running) return;
+      if (start === null) start = now;
+      draw((now - start) / 1000);
+      raf = requestAnimationFrame(frame);
+    }
+    function setRunning(on){
+      if (REDUCED) { draw(6); return; }
+      if (on && !running){ running = true; raf = requestAnimationFrame(frame); }
+      else if (!on && running){ running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+      canvas.setAttribute("data-bg-state", running ? "playing" : "paused");
+    }
+    resize();
+    var resizeTimer = null;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 160);
+    }, { passive: true });
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        visible = entries[0].isIntersecting;
+        setRunning(visible && !document.hidden);
+      }, { threshold: 0.02 }).observe(section);
+    } else { visible = true; setRunning(true); }
+    document.addEventListener("visibilitychange", function(){
+      setRunning(visible && !document.hidden);
+    });
+    if (REDUCED) canvas.setAttribute("data-bg-state", "static");
+  })();
 
   document.getElementById("year").textContent = new Date().getFullYear();
   highlightService(activeId, false);
@@ -3181,16 +3384,14 @@ footer h3{font-family:"JetBrains Mono",monospace;color:#FFFFFF;font-size:.78rem;
     if (!tl || !fill) return;
     var rect = tl.getBoundingClientRect();
     var vh = window.innerHeight || document.documentElement.clientHeight;
-    var progress = (vh * 0.78 - rect.top) / Math.max(1, rect.height * 0.92);
+    var marker = vh * 0.62;
+    var progress = (marker - rect.top) / Math.max(1, rect.height);
     progress = Math.min(1, Math.max(0, progress));
-    if (window.innerWidth <= 760){
-      fill.style.transform = "scaleY(" + progress + ")";
-    } else {
-      fill.style.transform = "scaleX(" + progress + ")";
-    }
-    var activeUpTo = Math.floor(progress * stages.length - 0.001);
-    stages.forEach(function(stage, i){
-      stage.classList.toggle("active", progress > 0 && i <= activeUpTo);
+    fill.style.transform = "scaleY(" + progress + ")";
+    stages.forEach(function(stage){
+      var node = stage.querySelector(".tl-node");
+      var anchor = node ? node.getBoundingClientRect().top + node.offsetHeight / 2 : stage.getBoundingClientRect().top;
+      stage.classList.toggle("active", anchor <= marker);
     });
   }
   function requestUpdate(){
