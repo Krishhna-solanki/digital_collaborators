@@ -52,7 +52,7 @@ export function initMain() {
 
   var FAQS = [
     { q:"How do we start working together?",
-      a:"Fill in the enquiry form on this page, or write to digitalcollaborators@gmail.com. We\u2019ll reply with questions if needed, then a clear scope, timeline and fixed quote before any work begins." },
+      a:"Fill in the enquiry form on this page, or write to digitalcollaboratorsagency@gmail.com. We\u2019ll reply with questions if needed, then a clear scope, timeline and fixed quote before any work begins." },
     { q:"I only need a logo / only a website. Is that okay?",
       a:"Absolutely. Every service can be taken on its own. Many clients start with a logo or a website and add social media, SEO or automation once they see the results." },
     { q:"Can you redesign my existing website or store?",
@@ -118,7 +118,7 @@ export function initMain() {
   var stackEl = document.getElementById("serviceStack");
   var ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function serviceEmail(sv){
-    return "mailto:digitalcollaborators@gmail.com?subject=" +
+    return "mailto:digitalcollaboratorsagency@gmail.com?subject=" +
       encodeURIComponent("Enquiry: " + sv.title + " — Digital Collaborators") +
       "&body=" + encodeURIComponent("Hello Digital Collaborators,\n\nI would like to discuss " +
         sv.title + " for my business.\n\nSource: Digital Collaborators website");
@@ -363,7 +363,7 @@ export function initMain() {
   }
   function mailtoUrl(){
     var subject = "New enquiry from " + fields.name.value.trim() + " \u2014 Digital Collaborators";
-    return "mailto:digitalcollaborators@gmail.com?subject=" + encodeURIComponent(subject) +
+    return "mailto:digitalcollaboratorsagency@gmail.com?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(enquiryLines().join("\n"));
   }
 

@@ -6,7 +6,7 @@ export const SITE = {
   name: "Digital Collaborators",
   tagline: "YOUR VISION. OUR DIGITAL EXPERTISE.",
   /** e.g. "hello@yourdomain.com" */
-  email: "digitalcollaborators@gmail.com",
+  email: "digitalcollaboratorsagency@gmail.com",
   /** digits only, with country code, e.g. "919876543210" */
   whatsapp: "918349921209",
   /** how the number is shown, e.g. "+91 98765 43210" */

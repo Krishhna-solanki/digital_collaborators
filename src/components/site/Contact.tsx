@@ -119,7 +119,7 @@ export function Contact() {
             <p>Thanks for reaching out. We will reply with the next steps soon.</p>
             <p className="ty-meta" id="tyMeta"></p>
             <div className="ty-actions">
-              <a className="btn btn-outline" id="directMail" href="mailto:digitalcollaborators@gmail.com">Email us directly</a>
+              <a className="btn btn-outline" id="directMail" href="mailto:digitalcollaboratorsagency@gmail.com">Email us directly</a>
               <button type="button" className="btn btn-ghost" id="sendAnotherBtn">Send another enquiry</button>
             </div>
           </div>
