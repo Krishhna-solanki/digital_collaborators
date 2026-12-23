@@ -333,16 +333,11 @@ export function initMain() {
     phone: document.getElementById("fPhone"),
     email: document.getElementById("fEmail"),
     company: document.getElementById("fCompany"),
-    projectType: document.getElementById("fProjectType"),
     message: document.getElementById("fMessage")
   };
   function selectedServices(){
     return serviceInputs().filter(function(i){ return i.checked; })
       .map(function(i){ return i.value; });
-  }
-  function preferredContact(){
-    var chosen = document.querySelector('input[name="contactMethod"]:checked');
-    return chosen ? chosen.value : "Call";
   }
   /* Indian mobile: optional +91 / 91 prefix, then 10 digits starting 6-9 */
   function indianMobile(value){
@@ -359,8 +354,6 @@ export function initMain() {
       "Email: " + fields.email.value.trim(),
       "Phone Number: " + fields.phone.value.trim(),
       "Services Required: " + selectedServices().join(", "),
-      "Project Type: " + (fields.projectType.value || "Not Sure Yet"),
-      "Preferred Contact Method: " + preferredContact(),
       "",
       "Project Description:",
       fields.message.value.trim(),

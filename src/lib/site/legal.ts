@@ -8,7 +8,7 @@ export function initLegal() {
   "use strict";
   var DOCS = {
     privacy: { title:"Privacy Policy", html:
-      "<h4>What we collect</h4><p>When you contact Digital Collaborators through this website, we only receive the details you choose to send us: your name, business name, email address, phone number, services required, project type, preferred contact method and project description.</p>" +
+      "<h4>What we collect</h4><p>When you contact Digital Collaborators through this website, we only receive the details you choose to send us: your name, business name, email address, phone number, services required and project description.</p>" +
       "<h4>How we use it</h4><p>We use your details solely to respond to your enquiry, prepare a quote and deliver services you engage us for. We do not sell your personal information.</p>" +
       "<h4>Storage &amp; sharing</h4><p>This website does not store form submissions. Enquiries you send us by email or phone are kept for business correspondence. We share information only with service providers needed to deliver your project, or where required by law.</p>" +
       "<h4>Your choices</h4><p>You may ask us at any time to update or delete the personal information we hold about you by emailing digitalcollaborators@gmail.com or calling +91 83499 21209.</p>" },

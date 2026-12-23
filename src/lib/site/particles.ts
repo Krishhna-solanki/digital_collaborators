@@ -463,6 +463,57 @@ export function initParticles() {
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
+    /* Phone: premium vertical timeline instead of the pinned staircase.
+       Desktop (>860px) keeps the pinned staircase exactly as before. */
+    if (window.matchMedia("(max-width: 860px)").matches){
+      var mCards = Array.prototype.slice.call(section.querySelectorAll(".pp-m-card"));
+      var mFill = document.getElementById("ppMFill");
+      var mList = section.querySelector(".pp-m-list");
+      function setMobileActive(idx){
+        mCards.forEach(function(card, k){
+          card.classList.toggle("done", k < idx);
+          card.classList.toggle("active", k === idx);
+          if (k === idx) card.setAttribute("aria-current", "step");
+          else card.removeAttribute("aria-current");
+        });
+        setStage(idx);
+        section.setAttribute("data-active-stage", STAGES[idx].name);
+      }
+      setMobileActive(0);
+      if (mList && mFill){
+        ScrollTrigger.create({
+          trigger: mList,
+          start: "top 72%",
+          end: "bottom 58%",
+          scrub: .45,
+          invalidateOnRefresh: true,
+          onUpdate: function(self){
+            mFill.style.transform = "scaleY(" + self.progress + ")";
+            section.setAttribute("data-progress", self.progress.toFixed(3));
+          },
+          onRefresh: function(self){
+            mFill.style.transform = "scaleY(" + self.progress + ")";
+          }
+        });
+      }
+      mCards.forEach(function(card, k){
+        ScrollTrigger.create({
+          trigger: card,
+          start: "top 62%",
+          end: "bottom 38%",
+          onToggle: function(self){ if (self.isActive) setMobileActive(k); }
+        });
+        gsap.fromTo(card.querySelector(".pp-m-body"),
+          {opacity: 0, y: 34},
+          {opacity: 1, y: 0, duration: .8, ease: "power3.out", clearProps: "opacity,transform",
+           scrollTrigger: {trigger: card, start: "top 88%", once: true}});
+        card.addEventListener("click", function(){
+          card.scrollIntoView({behavior: "smooth", block: "center"});
+        });
+      });
+      window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+      return;
+    }
     var st = ScrollTrigger.create({
       trigger: section,
       start: "top top",

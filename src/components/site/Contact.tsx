@@ -94,29 +94,6 @@ export function Contact() {
               </div>
               <p className="field-error" id="errService" role="alert"></p>
             </fieldset>
-            <div className="field-row pref-row">
-              <div className="field">
-                <label htmlFor="fProjectType">Project Type</label>
-                <div className="input-wrap">
-                  <span className="f-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span>
-                  <select id="fProjectType" name="projectType">
-                    <option value="">Select type&hellip;</option>
-                    <option>New Project</option>
-                    <option>Redesign / Revamp</option>
-                    <option>Ongoing Support</option>
-                    <option>Not Sure Yet</option>
-                  </select>
-                  <span className="f-chevron" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
-                </div>
-              </div>
-              <fieldset className="field contact-method">
-                <legend>Preferred Contact</legend>
-                <div className="radio-row" role="radiogroup" aria-label="Preferred contact method">
-                  <label className="radio-pill"><input type="radio" name="contactMethod" value="Call" checked /><span>Call</span></label>
-                  <label className="radio-pill"><input type="radio" name="contactMethod" value="Email" /><span>Email</span></label>
-                </div>
-              </fieldset>
-            </div>
             <div className="field">
               <label htmlFor="fMessage">Project Description <span className="req" aria-hidden="true">*</span></label>
               <div className="input-wrap is-textarea">
