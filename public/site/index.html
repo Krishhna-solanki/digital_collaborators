@@ -1226,6 +1226,11 @@ footer{background:rgba(0,12,62,.86)}
   setTimeout(function(){
     pre.classList.add("done");
     document.body.classList.remove("pre-lock");
+    /* Mid-page reload: the browser restores the scroll position while
+       the loader locks scrolling, so re-sync scroll animations to the
+       restored position once the lock lifts — otherwise text stays in
+       its dimmed pre-animation state. */
+    if (window.ScrollTrigger) requestAnimationFrame(function(){ ScrollTrigger.refresh(); });
   }, 3200);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     pre.classList.add("pre-reduced");
@@ -2929,6 +2934,18 @@ footer{background:rgba(0,12,62,.86)}
     document.body.classList.remove("pre-lock");
     if (preRaf) cancelAnimationFrame(preRaf);
     preRaf = null;
+    /* On a mid-page reload the browser restores the scroll position
+       while the preloader locks scrolling, and that jump may not fire
+       a scroll event ScrollTrigger can react to. Refresh once the lock
+       lifts (and again shortly after, once restoration settles) so
+       scrubbed dimming — mission quote, stacked service cards, hero
+       fade — matches where the visitor actually landed instead of
+       leaving fonts dull with their colour washed out. */
+    if (typeof ScrollTrigger !== "undefined"){
+      requestAnimationFrame(function(){ ScrollTrigger.refresh(); });
+      setTimeout(function(){ ScrollTrigger.refresh(); }, 160);
+      setTimeout(function(){ ScrollTrigger.refresh(); }, 520);
+    }
   }
   function finishPreloader(instant){
     if (preFinished) return;
@@ -3093,6 +3110,24 @@ footer{background:rgba(0,12,62,.86)}
 
   if (HAS_GSAP && typeof ScrollTrigger !== "undefined" && !REDUCED){
 
+    /* One-shot entrance animations that also survive a mid-page reload:
+       if the restored scroll position is already past the trigger, jump
+       straight to the final (full-colour) state on refresh instead of
+       waiting for an enter event that may never fire. */
+    function entranceOnce(targets, fromVars, toVars, triggerEl, start){
+      var vars = { paused: true, immediateRender: false };
+      for (var k in toVars) vars[k] = toVars[k];
+      var tween = gsap.fromTo(targets, fromVars, vars);
+      ScrollTrigger.create({
+        trigger: triggerEl, start: start, once: true,
+        onEnter: function(){ tween.play(); },
+        onRefresh: function(self){
+          if (window.scrollY >= self.start) tween.progress(1);
+        }
+      });
+      return tween;
+    }
+
     /* Scroll progress bar */
     gsap.to("#progressBar", {
       scaleX: 1, ease: "none",
@@ -3214,11 +3249,11 @@ footer{background:rgba(0,12,62,.86)}
       })(h);
       h.querySelectorAll(".grad .split-word").forEach(function(w){ w.classList.add("grad"); });
       var words = h.querySelectorAll(".split-word");
-      gsap.fromTo(words,
+      entranceOnce(words,
         { yPercent: 70, rotate: 2 },
         { yPercent: 0, rotate: 0, duration: 0.85, stagger: 0.055, ease: "power4.out",
-          immediateRender: false, clearProps: "transform",
-          scrollTrigger: { trigger: h, start: "top 88%", once: true } });
+          clearProps: "transform" },
+        h, "top 88%");
     });
 
     /* ---- Stacked service cards: each card scales back and dims
@@ -3257,11 +3292,11 @@ footer{background:rgba(0,12,62,.86)}
           scrollTrigger: { trigger: media, start: "top bottom", end: "top 42%", scrub: 0.8 } });
     });
     gsap.utils.toArray(".check-list").forEach(function(list){
-      gsap.fromTo(list.querySelectorAll("li"),
+      entranceOnce(list.querySelectorAll("li"),
         { x: -26, opacity: 0 },
         { x: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: "power3.out",
-          immediateRender: false, clearProps: "transform,opacity",
-          scrollTrigger: { trigger: list, start: "top 86%", once: true } });
+          clearProps: "transform,opacity" },
+        list, "top 86%");
     });
 
     /* Mission logo + pillars */
@@ -3270,11 +3305,11 @@ footer{background:rgba(0,12,62,.86)}
       { scale: 1, y: 0, ease: "none",
         scrollTrigger: { trigger: ".mission-logo", start: "top bottom", end: "top 38%", scrub: 0.8 } });
     /* Contact fields cascade in */
-    gsap.fromTo(".contact-form .field, .contact-form .form-actions",
+    entranceOnce(".contact-form .field, .contact-form .form-actions",
       { y: 28, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.75, stagger: 0.09, ease: "power3.out",
-        immediateRender: false, clearProps: "transform,opacity",
-        scrollTrigger: { trigger: "#contactForm", start: "top 84%", once: true } });
+        clearProps: "transform,opacity" },
+      "#contactForm", "top 84%");
 
     /* Giant footer word drifts across as you reach the end */
     gsap.fromTo(".foot-word",
@@ -3305,6 +3340,15 @@ footer{background:rgba(0,12,62,.86)}
         }
       });
     });
+
+    /* Web fonts swap in after first paint and shift section heights;
+       refresh once they (and the full page) settle so trigger positions
+       — and the dim/bright states tied to them — stay accurate,
+       including when the browser restores a mid-page scroll position. */
+    window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+    }
   } else {
     /* No GSAP / reduced motion: everything simply visible, counters final */
     document.querySelectorAll("[data-count]").forEach(function(el){
