@@ -1117,6 +1117,67 @@ footer{background:rgba(0,12,62,.88)}
   .pp-node.active .pp-node-box::after{animation:none}
 }
 
+/* ---------- Particles visible on blue + smaller process icons + roomier contact form ---------- */
+/* Let the particle layer shine through the blue section backgrounds */
+.hero{background:radial-gradient(900px 560px at 88% -10%,rgba(34,211,238,.13),transparent 62%),radial-gradient(900px 620px at -14% 18%,rgba(37,99,235,.18),transparent 62%),linear-gradient(165deg,rgba(0,12,62,.34),rgba(0,12,62,.27) 48%,rgba(10,27,94,.42))}
+.hero::after{background:linear-gradient(90deg,rgba(0,12,62,.20),rgba(0,12,62,.03) 55%,transparent),linear-gradient(0deg,rgba(0,12,62,.55),transparent 24%)}
+.mission{background:radial-gradient(760px 480px at 92% 0%,rgba(34,211,238,.09),transparent 60%),radial-gradient(760px 540px at 0% 100%,rgba(37,99,235,.14),transparent 60%),linear-gradient(155deg,rgba(0,12,62,.52),rgba(10,27,94,.52))}
+#contact{background:linear-gradient(160deg,rgba(0,12,62,.52),rgba(6,22,74,.48) 52%,rgba(10,27,94,.55))}
+#contact::after{background:linear-gradient(180deg,rgba(0,12,62,.34),rgba(0,12,62,.06) 30%,rgba(0,12,62,.10) 68%,rgba(0,12,62,.40))}
+footer{background:rgba(0,12,62,.78)}
+
+/* How It Works: smaller, balanced icons */
+.pp-stage-icon{width:44px;height:44px;border-radius:14px;box-shadow:0 10px 26px rgba(37,99,235,.4)}
+.pp-stage-icon svg{width:21px;height:21px}
+.pp-stage-head{gap:14px}
+.pp-node-box{width:50px;height:50px;border-radius:15px}
+.pp-node-box svg{width:22px;height:22px}
+.pp-node.active .pp-node-box{transform:scale(1.08)}
+.pp-node.active .pp-node-box::after{inset:-10px;border-radius:21px}
+.pp-node-label{right:calc(100% + 10px);font-size:.68rem}
+.pp-static li{grid-template-columns:44px 1fr}
+@media (max-width:1020px){.pp-node-box{width:46px;height:46px;border-radius:14px}.pp-node-box svg{width:20px;height:20px}}
+@media (max-width:860px){
+  .pp-stage-icon{width:38px;height:38px;border-radius:12px}
+  .pp-stage-icon svg{width:18px;height:18px}
+  .pp-node-box{width:40px;height:40px;border-radius:12px}
+  .pp-node-box svg{width:18px;height:18px}
+  .pp-node-label{top:calc(100% + 6px)}
+}
+
+/* Contact: no call/email option cards — panel is next steps only, form breathes */
+.contact-shell{gap:22px;align-items:stretch}
+.contact-panel{padding:32px 30px}
+.contact-panel .panel-sub{margin:10px 0 24px}
+.contact-panel .next-steps{gap:20px;margin-bottom:26px}
+.contact-panel .panel-cta{margin-top:0}
+.contact-shell .contact-form{padding:30px 30px 26px}
+.form-intro{margin-bottom:16px}
+.contact-form .field{margin-bottom:14px}
+.contact-form .field textarea{min-height:76px}
+.contact-form fieldset.field{margin-bottom:14px}
+.contact-form fieldset.field legend{margin-bottom:9px}
+.svc-count{color:var(--cyan2);text-transform:none;letter-spacing:.02em;font-weight:700}
+.svc-chip-grid{display:flex;flex-wrap:wrap;gap:8px}
+.chip-check input,.radio-pill input{inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.svc-chip span{min-height:42px;padding:9px 14px 9px 12px;border-radius:999px;font-size:.88rem;gap:9px;background:rgba(0,8,46,.55)}
+.svc-chip span::before{width:17px;height:17px;border-radius:50%}
+.svc-chip input:checked + span{background:linear-gradient(120deg,rgba(124,58,237,.34),rgba(37,99,235,.34) 55%,rgba(34,211,238,.26));border-color:var(--cyan);color:#FFFFFF;box-shadow:0 8px 22px rgba(34,211,238,.16)}
+.svc-chip input:checked + span::before{background:linear-gradient(140deg,#2563EB,#06B6D4) center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E")}
+.contact-form .field-row.pref-row{grid-template-columns:1fr 1fr;align-items:start}
+.contact-form .field-row.pref-row fieldset.field{margin-bottom:14px}
+.radio-pill span{min-height:48px;border-radius:13px}
+.contact-shell .form-actions{padding-top:6px}
+@media (max-width:760px){
+  .contact-panel{padding:26px 22px}
+  .contact-shell .contact-form{padding:26px 20px 22px}
+  .svc-chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .svc-chip span{min-height:42px;height:100%;padding:8px 11px 8px 10px;font-size:.81rem;line-height:1.3}
+  .contact-form .field-row.pref-row{grid-template-columns:1fr;gap:0}
+  .contact-form .field textarea{min-height:74px}
+}
+@media (prefers-reduced-motion:reduce){.svc-chip span{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1870,19 +1931,9 @@ footer{background:rgba(0,12,62,.88)}
         <p>Have an idea, a business challenge or a project in mind? Tell us about it. Let's turn your vision into a digital solution.</p>
       </div>
       <div class="contact-shell">
-        <aside class="contact-panel reveal rim" aria-label="Contact details and what happens next">
-          <h3>Prefer to talk first?</h3>
-          <p class="panel-sub">Call or email directly — or send the enquiry form and we will reply with the next steps.</p>
-          <div class="contact-cards">
-            <a class="contact-card rim" href="tel:+918349921209" aria-label="Call Digital Collaborators on +91 83499 21209">
-              <span class="cicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span><small>Call us</small><b>+91 83499 21209</b></span><svg class="cgo" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-            <a class="contact-card rim" href="mailto:digitalcollaborators@gmail.com">
-              <span class="cicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-              <span><small>Email us</small><b>digitalcollaborators@gmail.com</b></span><svg class="cgo" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
+        <aside class="contact-panel reveal rim" aria-label="What happens after you enquire">
+          <h3>What happens next?</h3>
+          <p class="panel-sub">Send the enquiry form and we will reply with the next steps for your project.</p>
           <a class="btn btn-grad panel-cta" href="#contactForm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a Free Consultation</a>
           <div class="panel-divider" aria-hidden="true"></div>
           <ol class="next-steps">
@@ -1949,31 +2000,26 @@ footer{background:rgba(0,12,62,.88)}
                 <p class="field-error" id="errPhone" role="alert"></p>
               </div>
             </div>
-            <div class="field-row service-row">
-              <div class="field" id="serviceField">
-                <label for="fService">Service Required <span class="req" aria-hidden="true">*</span></label>
-                <div class="input-wrap">
-                  <span class="f-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
-                  <select id="fService" name="service" required aria-required="true" aria-describedby="errService">
-                    <option value="">Select a service…</option>
-                    <option>Website Development</option>
-                    <option>Branding &amp; Graphic Design</option>
-                    <option>Social Media Management</option>
-                    <option>Digital Marketing &amp; SEO</option>
-                    <option>Business Automation &amp; Technology</option>
-                    <option>E-commerce Solutions</option>
-                    <option>Other</option>
-                  </select>
-                  <span class="f-chevron" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-                </div>
-                <p class="field-error" id="errService" role="alert"></p>
+            <fieldset class="field svc-field" id="serviceField">
+              <legend>Services Required <span class="req" aria-hidden="true">*</span> <span class="svc-count" id="svcCount">&middot; select all that apply</span></legend>
+              <div class="svc-chip-grid">
+                <label class="chip-check svc-chip"><input type="checkbox" name="service" value="Website Development" /><span>Website Development</span></label>
+                <label class="chip-check svc-chip"><input type="checkbox" name="service" value="Branding &amp; Graphic Design" /><span>Branding &amp; Design</span></label>
+                <label class="chip-check svc-chip"><input type="checkbox" name="service" value="Social Media Management" /><span>Social Media</span></label>
+                <label class="chip-check svc-chip"><input type="checkbox" name="service" value="Digital Marketing &amp; SEO" /><span>Marketing &amp; SEO</span></label>
+                <label class="chip-check svc-chip"><input type="checkbox" name="service" value="Business Automation &amp; Technology" /><span>Automation</span></label>
+                <label class="chip-check svc-chip"><input type="checkbox" name="service" value="E-commerce Solutions" /><span>E-commerce</span></label>
+                <label class="chip-check svc-chip"><input type="checkbox" name="service" value="Other" /><span>Other</span></label>
               </div>
+              <p class="field-error" id="errService" role="alert"></p>
+            </fieldset>
+            <div class="field-row pref-row">
               <div class="field">
                 <label for="fProjectType">Project Type</label>
                 <div class="input-wrap">
                   <span class="f-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
                   <select id="fProjectType" name="projectType">
-                    <option value="">Select type…</option>
+                    <option value="">Select type&hellip;</option>
                     <option>New Project</option>
                     <option>Redesign / Revamp</option>
                     <option>Ongoing Support</option>
@@ -1982,6 +2028,13 @@ footer{background:rgba(0,12,62,.88)}
                   <span class="f-chevron" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
                 </div>
               </div>
+              <fieldset class="field contact-method">
+                <legend>Preferred Contact</legend>
+                <div class="radio-row" role="radiogroup" aria-label="Preferred contact method">
+                  <label class="radio-pill"><input type="radio" name="contactMethod" value="Call" checked /><span>Call</span></label>
+                  <label class="radio-pill"><input type="radio" name="contactMethod" value="Email" /><span>Email</span></label>
+                </div>
+              </fieldset>
             </div>
             <div class="field">
               <label for="fMessage">Project Description <span class="req" aria-hidden="true">*</span></label>
@@ -1992,13 +2045,6 @@ footer{background:rgba(0,12,62,.88)}
               </div>
               <p class="field-error" id="errMessage" role="alert"></p>
             </div>
-            <fieldset class="field contact-method">
-              <legend>Preferred Contact Method</legend>
-              <div class="radio-row" role="radiogroup" aria-label="Preferred contact method">
-                <label class="radio-pill"><input type="radio" name="contactMethod" value="Call" checked /><span>Call</span></label>
-                <label class="radio-pill"><input type="radio" name="contactMethod" value="Email" /><span>Email</span></label>
-              </div>
-            </fieldset>
             <div class="hp-field" aria-hidden="true">
               <label for="fWebsite">Leave this field empty</label>
               <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -2276,18 +2322,46 @@ footer{background:rgba(0,12,62,.88)}
     stackEl.appendChild(card);
   });
 
-  /* Pre-select a service in the enquiry form and scroll to it */
-  function preselectService(sv){
-    var select = document.getElementById("fService");
-    if (select) select.value = sv.title;
-    var err = document.getElementById("errService");
-    if (err){ err.textContent = ""; err.classList.remove("show"); }
+  /* Services multi-select: chip toggles, any number can be chosen */
+  function serviceInputs(){
+    return Array.prototype.slice.call(document.querySelectorAll('input[name="service"]'));
+  }
+  function refreshServiceField(){
+    var chosen = serviceInputs().filter(function(i){ return i.checked; });
+    var count = document.getElementById("svcCount");
+    if (count) count.innerHTML = chosen.length
+      ? "&middot; " + chosen.length + " selected"
+      : "&middot; select all that apply";
     var wrap = document.getElementById("serviceField");
-    if (wrap){ wrap.classList.remove("is-invalid"); wrap.classList.add("is-valid"); }
+    if (wrap){
+      wrap.classList.toggle("is-valid", chosen.length > 0);
+      if (chosen.length) wrap.classList.remove("is-invalid");
+    }
+    if (chosen.length){
+      var err = document.getElementById("errService");
+      if (err){ err.textContent = ""; err.classList.remove("show"); }
+    }
+    return chosen;
+  }
+  serviceInputs().forEach(function(input){
+    input.addEventListener("change", function(){
+      refreshServiceField();
+      if (input.checked){
+        var match = SERVICES.filter(function(sv){ return sv.title === input.value; })[0];
+        if (match) highlightService(match.id, false);
+      }
+    });
+  });
+
+  /* Add a service to the multi-select and scroll to the form */
+  function preselectService(sv){
+    var input = serviceInputs().filter(function(i){ return i.value === sv.title; })[0];
+    if (input) input.checked = true;
+    refreshServiceField();
     highlightService(sv.id, false);
     showFormView();
     document.getElementById("contact").scrollIntoView({behavior: REDUCED ? "auto" : "smooth"});
-    showToast(sv.title + " selected \u2014 tell us about your project");
+    showToast(sv.title + " added \u2014 pick any others, then tell us about your project");
     setTimeout(function(){
       var name = document.getElementById("fName");
       if (name) name.focus({preventScroll:true});
@@ -2427,12 +2501,12 @@ footer{background:rgba(0,12,62,.88)}
     phone: document.getElementById("fPhone"),
     email: document.getElementById("fEmail"),
     company: document.getElementById("fCompany"),
-    service: document.getElementById("fService"),
     projectType: document.getElementById("fProjectType"),
     message: document.getElementById("fMessage")
   };
   function selectedServices(){
-    return fields.service.value ? [fields.service.value] : [];
+    return serviceInputs().filter(function(i){ return i.checked; })
+      .map(function(i){ return i.value; });
   }
   function preferredContact(){
     var chosen = document.querySelector('input[name="contactMethod"]:checked');
@@ -2452,7 +2526,7 @@ footer{background:rgba(0,12,62,.88)}
       "Business / Company: " + (fields.company.value.trim() || "\u2014"),
       "Email: " + fields.email.value.trim(),
       "Phone Number: " + fields.phone.value.trim(),
-      "Service Required: " + selectedServices().join(", "),
+      "Services Required: " + selectedServices().join(", "),
       "Project Type: " + (fields.projectType.value || "Not Sure Yet"),
       "Preferred Contact Method: " + preferredContact(),
       "",
@@ -2490,7 +2564,6 @@ footer{background:rgba(0,12,62,.88)}
     if (el.id === "fPhone") return !!indianMobile(v);
     if (el.id === "fMessage") return v.length >= 10;
     if (el.id === "fCompany") return v.length >= 2;
-    if (el.id === "fService") return !!v;
     return !!v;
   }
   var FIELD_MSGS = {
@@ -2498,9 +2571,9 @@ footer{background:rgba(0,12,62,.88)}
     fPhone: "Please enter a valid Indian mobile number \u2014 10 digits starting with 6, 7, 8 or 9 (with or without +91).",
     fEmail: "Please enter a valid email address.",
     fMessage: "Tell us a little about your project (at least 10 characters).",
-    fService: "Please select a service."
+    fService: "Please select at least one service."
   };
-  [["fName","errName"],["fPhone","errPhone"],["fEmail","errEmail"],["fMessage","errMessage"],["fService","errService"],["fCompany",null]]
+  [["fName","errName"],["fPhone","errPhone"],["fEmail","errEmail"],["fMessage","errMessage"],["fCompany",null]]
   .forEach(function(pair){
     var el = document.getElementById(pair[0]);
     function refresh(){
@@ -2514,11 +2587,6 @@ footer{background:rgba(0,12,62,.88)}
       if (pair[1] && el.value.trim() && !fieldOk(el)) setError(el, pair[1], FIELD_MSGS[pair[0]]);
     });
   });
-  fields.service.addEventListener("change", function(){
-    /* Highlight the matching service card above */
-    var match = SERVICES.filter(function(sv){ return sv.title === fields.service.value; })[0];
-    if (match) highlightService(match.id, false);
-  });
   function validateForm(){
     var firstBad = null;
     function check(input, errId, ok, msg){
@@ -2529,12 +2597,12 @@ footer{background:rgba(0,12,62,.88)}
     check(fields.email, "errEmail",
       /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fields.email.value.trim()), FIELD_MSGS.fEmail);
     check(fields.phone, "errPhone", !!indianMobile(fields.phone.value), FIELD_MSGS.fPhone);
-    check(fields.service, "errService", !!fields.service.value, FIELD_MSGS.fService);
+    check(serviceInputs()[0], "errService", selectedServices().length > 0, FIELD_MSGS.fService);
     check(fields.message, "errMessage", fields.message.value.trim().length >= 10, FIELD_MSGS.fMessage);
     if (firstBad){
       firstBad.focus({ preventScroll: false });
       if (HAS_GSAP && !REDUCED)
-        gsap.fromTo(firstBad, {x:-6}, {x:0, duration:.45, ease:"elastic.out(1,0.35)"});
+        gsap.fromTo(fieldWrap(firstBad) || firstBad, {x:-6}, {x:0, duration:.45, ease:"elastic.out(1,0.35)"});
       showToast("Please fix the highlighted fields, then send again.");
       return false;
     }
@@ -2619,6 +2687,7 @@ footer{background:rgba(0,12,62,.88)}
     contactForm.querySelectorAll(".field.is-valid,.field.is-invalid").forEach(function(f){
       f.classList.remove("is-valid", "is-invalid");
     });
+    refreshServiceField();
     showFormView();
     fields.name.focus();
     if (HAS_GSAP && typeof ScrollTrigger !== "undefined"){
@@ -3401,17 +3470,23 @@ footer{background:rgba(0,12,62,.88)}
     var canvas = document.getElementById("siteParticles");
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext("2d");
-    var W = 0, H = 0, raf = null, running = false, shape = "network", start = null;
-    var COUNT = window.innerWidth < 700 ? 180 : 420;
-    var COLORS = ["34,211,238","103,232,249","96,165,250","37,99,235","165,243,252","167,139,250"];
+    var W = 0, H = 0, raf = null, running = false, shape = "network", start = null, last = null, morphT = 99;
+    var COUNT = window.innerWidth < 700 ? 190 : 540;
+    var RS = window.innerWidth < 700 ? .92 : 1.22;
+    /* Bright ice/cyan palette so particles read clearly on the blue brand bg */
+    var COLORS = ["165,243,252","103,232,249","125,211,252","147,197,253","224,242,254","196,181,253"];
+    var mouse = {x:-9999, y:-9999, a:0, on:false};
     var particles = [], i;
     for (i = 0; i < COUNT; i++){
+      var z = .35 + Math.random() * .65; /* depth layer */
       particles.push({
-        x: Math.random(), y: Math.random(), tx: .5, ty: .5,
-        r: .9 + Math.random() * 1.5,
-        c: COLORS[i % 11 === 10 ? 5 : i % 5],
-        a: .28 + Math.random() * .38,
-        ph: Math.random() * Math.PI * 2
+        x: Math.random(), y: Math.random(), vx: 0, vy: 0, tx: .5, ty: .5,
+        z: z,
+        r: (.85 + z * 1.95) * RS,
+        c: COLORS[i % 13 === 12 ? 5 : i % 5],
+        a: .56 + z * .44,
+        ph: Math.random() * Math.PI * 2,
+        delay: 0
       });
     }
     function line(pts,x1,y1,x2,y2,n){
@@ -3440,12 +3515,12 @@ footer{background:rgba(0,12,62,.88)}
       var pts = [], off = document.createElement("canvas");
       off.width = 360; off.height = 220;
       var octx = off.getContext("2d");
-      octx.font = "800 158px Arial, sans-serif";
+      octx.font = '800 158px "Bricolage Grotesque", Arial, sans-serif';
       octx.textAlign = "center"; octx.textBaseline = "middle";
       octx.fillStyle = "#fff";
       octx.fillText(text, 180, 116);
       var data = octx.getImageData(0,0,360,220).data, x, y;
-      for (y=0;y<220;y+=5) for (x=0;x<360;x+=5){
+      for (y=0;y<220;y+=4) for (x=0;x<360;x+=4){
         if (data[(y*360+x)*4+3] > 120)
           pts.push([x0+(x/360)*(x1-x0), y0+(y/220)*(y1-y0)]);
       }
@@ -3498,50 +3573,90 @@ footer{background:rgba(0,12,62,.88)}
         line(pts,.84,.50,.91,.50,12);
       } else { /* network / DC */
         pts = pts.concat(textPoints("DC",.53,.13,.97,.85));
-        var hubs = [[.08,.22],[.20,.55],[.07,.82],[.32,.30],[.38,.74],[.47,.48]];
-        hubs.forEach(function(hb){ circle(pts,hb[0],hb[1],.026,20,aspect); });
+        var hubs = [[.08,.22],[.20,.55],[.07,.82],[.32,.30],[.38,.74],[.47,.48],[.16,.12],[.28,.88],[.44,.14]];
+        hubs.forEach(function(hb){ circle(pts,hb[0],hb[1],.028,22,aspect); });
         for (k=0;k<hubs.length-1;k++)
           line(pts,hubs[k][0],hubs[k][1],hubs[k+1][0],hubs[k+1][1],26);
         line(pts,.47,.48,.60,.48,20);
+        /* ambient starfield so no part of the hero sits empty */
+        for (k=0;k<120;k++){
+          var ax = Math.abs(Math.sin(k*127.1)*43758.5453) % 1;
+          var ay = Math.abs(Math.sin(k*311.7)*12543.1234) % 1;
+          pts.push([.025 + ax*.95, .04 + ay*.92]);
+        }
       }
       return pts.length ? pts : [[.5,.5]];
     }
-    function assign(name, snap){
+    function assign(name, snap, noStagger){
       shape = name;
       canvas.setAttribute("data-shape", name);
       var pts = buildShape(name);
+      morphT = 0;
       particles.forEach(function(pt, idx){
         var t = pts[Math.floor(idx * pts.length / particles.length) % pts.length];
-        pt.tx = t[0] + (((idx*37)%13)-6)*.0011;
-        pt.ty = t[1] + (((idx*53)%13)-6)*.0014;
-        if (snap){ pt.x = pt.tx; pt.y = pt.ty; }
+        pt.tx = t[0] + (((idx*37)%13)-6)*.0007;
+        pt.ty = t[1] + (((idx*53)%13)-6)*.0009;
+        /* staggered release: the formation assembles in a smooth wave */
+        pt.delay = (snap || noStagger) ? 0 : ((idx*29) % 100) / 100 * .38;
+        if (snap){ pt.x = pt.tx; pt.y = pt.ty; pt.vx = 0; pt.vy = 0; }
       });
     }
     function draw(t){
       if (!W || !H) return;
       ctx.clearRect(0,0,W,H);
-      var maxD = W < 700 ? 40 : 48, k, pt, nx, ny, dx, dy;
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(56,189,248,.07)";
-      ctx.beginPath();
-      for (k=0;k<particles.length-1;k++){
-        pt = particles[k]; nx = particles[k+1];
-        dx = (nx.x-pt.x)*W; dy = (nx.y-pt.y)*H;
-        if (dx*dx+dy*dy < maxD*maxD){
-          ctx.moveTo(pt.x*W, pt.y*H);
-          ctx.lineTo(nx.x*W, nx.y*H);
-        }
-      }
-      ctx.stroke();
+      var k, pt, px = [], py = [], boost = [];
+      var parX = mouse.on ? (mouse.x/W - .5) : 0;
+      var parY = mouse.on ? (mouse.y/H - .5) : 0;
       for (k=0;k<particles.length;k++){
         pt = particles[k];
-        var tw = REDUCED ? 1 : .72 + .28*Math.sin(t*1.4 + pt.ph);
-        ctx.fillStyle = "rgba(" + pt.c + "," + (pt.a*tw).toFixed(3) + ")";
+        var fx = REDUCED ? 0 : Math.sin(t*.5 + pt.ph) * (1.2 + pt.z*2.2);
+        var fy = REDUCED ? 0 : Math.cos(t*.42 + pt.ph) * (1.2 + pt.z*2.2);
+        px[k] = pt.x*W + fx - parX * pt.z * 14;
+        py[k] = pt.y*H + fy - parY * pt.z * 14;
+        boost[k] = 0;
+        if (mouse.a > .01){
+          var mdx = px[k]-mouse.x, mdy = py[k]-mouse.y;
+          var md = Math.sqrt(mdx*mdx + mdy*mdy);
+          if (md < 150) boost[k] = (1 - md/150) * mouse.a;
+        }
+      }
+      /* connecting lines along the formation, fading with distance */
+      var maxD = W < 700 ? 48 : 66;
+      ctx.lineWidth = 1;
+      for (k=0;k<particles.length-1;k++){
+        var dx = px[k+1]-px[k], dy = py[k+1]-py[k];
+        var d2 = dx*dx + dy*dy;
+        if (d2 < maxD*maxD){
+          var la = .30 * (1 - Math.sqrt(d2)/maxD) + .06;
+          ctx.strokeStyle = "rgba(103,232,249," + la.toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(px[k],py[k]); ctx.lineTo(px[k+1],py[k+1]); ctx.stroke();
+        }
+      }
+      /* cursor constellation lines */
+      if (mouse.a > .01){
+        for (k=0;k<particles.length;k++){
+          if (boost[k] > .12){
+            ctx.strokeStyle = "rgba(165,243,252," + (boost[k]*.34).toFixed(3) + ")";
+            ctx.beginPath(); ctx.moveTo(mouse.x,mouse.y); ctx.lineTo(px[k],py[k]); ctx.stroke();
+          }
+        }
+      }
+      for (k=0;k<particles.length;k++){
+        pt = particles[k];
+        var tw = REDUCED ? 1 : .82 + .18*Math.sin(t*1.15 + pt.ph);
+        var alpha = Math.min(1, pt.a*tw + boost[k]*.45);
+        if (pt.z > .7){ /* soft halo on the nearest layers */
+          ctx.fillStyle = "rgba(" + pt.c + "," + (alpha*.19).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*3.1,0,Math.PI*2); ctx.fill();
+        }
+        ctx.fillStyle = "rgba(" + pt.c + "," + alpha.toFixed(3) + ")";
         ctx.beginPath();
-        ctx.arc(pt.x*W + (REDUCED?0:Math.sin(t*.55+pt.ph)*3),
-                pt.y*H + (REDUCED?0:Math.cos(t*.45+pt.ph)*3),
-                pt.r, 0, Math.PI*2);
+        ctx.arc(px[k], py[k], pt.r * (1 + boost[k]*.55), 0, Math.PI*2);
         ctx.fill();
+        if (pt.z > .9){ /* bright core */
+          ctx.fillStyle = "rgba(255,255,255," + (alpha*.85).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(px[k],py[k],pt.r*.42,0,Math.PI*2); ctx.fill();
+        }
       }
       if (shape === "envelope" && !REDUCED){
         /* Enquiry flow: pulses travel sender -> envelope -> reply */
@@ -3552,23 +3667,23 @@ footer{background:rgba(0,12,62,.88)}
           segs.push(len); total += len;
         }
         for (var pulse=0;pulse<3;pulse++){
-          var d = ((t*.14 + pulse/3) % 1) * total, acc = 0, px = flow[0][0], py = flow[0][1];
+          var d = ((t*.14 + pulse/3) % 1) * total, acc = 0, qx = flow[0][0], qy = flow[0][1];
           for (s2=0;s2<segs.length;s2++){
             if (d <= acc + segs[s2]){
               var f = segs[s2] ? (d-acc)/segs[s2] : 0;
-              px = flow[s2][0] + (flow[s2+1][0]-flow[s2][0])*f;
-              py = flow[s2][1] + (flow[s2+1][1]-flow[s2][1])*f;
+              qx = flow[s2][0] + (flow[s2+1][0]-flow[s2][0])*f;
+              qy = flow[s2][1] + (flow[s2+1][1]-flow[s2][1])*f;
               break;
             }
             acc += segs[s2];
           }
-          ctx.fillStyle = "rgba(165,243,252,.95)";
-          ctx.shadowColor = "rgba(34,211,238,.9)"; ctx.shadowBlur = 16;
-          ctx.beginPath(); ctx.arc(px*W, py*H, 3.4, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "rgba(224,242,254,.98)";
+          ctx.shadowColor = "rgba(34,211,238,.95)"; ctx.shadowBlur = 18;
+          ctx.beginPath(); ctx.arc(qx*W, qy*H, 3.6, 0, Math.PI*2); ctx.fill();
           ctx.shadowBlur = 0;
         }
         [.055,.945].forEach(function(nx2){
-          ctx.strokeStyle = "rgba(103,232,249,.55)";
+          ctx.strokeStyle = "rgba(103,232,249,.6)";
           ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(nx2*W, .50*H, 13 + Math.sin(t*2.2)*2.5, 0, Math.PI*2); ctx.stroke();
         });
@@ -3577,27 +3692,47 @@ footer{background:rgba(0,12,62,.88)}
     function frame(now){
       if (!running) return;
       if (start === null) start = now;
+      if (last === null) last = now;
+      var dt = Math.min(.033, Math.max(.001, (now-last)/1000));
+      last = now;
+      morphT += dt;
       var t = (now-start)/1000;
+      mouse.a += ((mouse.on ? 1 : 0) - mouse.a) * Math.min(1, dt*5);
       particles.forEach(function(pt){
-        pt.x += (pt.tx-pt.x)*.048;
-        pt.y += (pt.ty-pt.y)*.048;
+        if (morphT < pt.delay) return;
+        /* near-critically-damped spring: smooth glide, gentle settle */
+        var stiff = 15 + pt.z*19;
+        var damp = 2*Math.sqrt(stiff)*.92;
+        pt.vx += ((pt.tx-pt.x)*stiff - pt.vx*damp) * dt;
+        pt.vy += ((pt.ty-pt.y)*stiff - pt.vy*damp) * dt;
+        if (mouse.a > .01){
+          var dx = pt.x*W - mouse.x, dy = pt.y*H - mouse.y;
+          var dist = Math.sqrt(dx*dx + dy*dy), R = 145;
+          if (dist > 1 && dist < R){
+            var force = (1 - dist/R) * .85 * mouse.a * pt.z;
+            pt.vx += (dx/dist) * force * dt;
+            pt.vy += (dy/dist) * force * dt;
+          }
+        }
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
       });
       draw(t);
       raf = requestAnimationFrame(frame);
     }
     function setRunning(on){
       if (REDUCED){ draw(0); canvas.setAttribute("data-state","static"); return; }
-      if (on && !running){ running = true; raf = requestAnimationFrame(frame); }
+      if (on && !running){ running = true; last = null; raf = requestAnimationFrame(frame); }
       else if (!on && running){ running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
       canvas.setAttribute("data-state", running ? "playing" : "paused");
     }
     function resize(){
-      var dpr = Math.min(window.devicePixelRatio || 1, W && W < 700 ? 1.25 : 1.5);
       W = window.innerWidth; H = window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 1.75);
       canvas.width = Math.max(1, Math.round(W*dpr));
       canvas.height = Math.max(1, Math.round(H*dpr));
       ctx.setTransform(dpr,0,0,dpr,0,0);
-      assign(shape, REDUCED);
+      assign(shape, REDUCED, true);
       if (REDUCED) draw(0);
     }
     var sections = Array.prototype.slice.call(document.querySelectorAll("[data-particles]"));
@@ -3621,9 +3756,23 @@ footer{background:rgba(0,12,62,.88)}
       if (!checkQueued){ checkQueued = true; requestAnimationFrame(checkShape); }
     }
     resize();
-    assign("network", false);
+    assign("network", REDUCED);
     checkShape();
     setRunning(!document.hidden);
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){
+        textCache = {};
+        assign(shape, REDUCED, true);
+        if (REDUCED) draw(0);
+      });
+    }
+    if (!REDUCED && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+      window.addEventListener("pointermove", function(e){
+        mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
+      }, {passive:true});
+      document.addEventListener("mouseleave", function(){ mouse.on = false; });
+      window.addEventListener("blur", function(){ mouse.on = false; });
+    }
     window.addEventListener("scroll", queueCheck, {passive:true});
     var resizeTimer = null;
     window.addEventListener("resize", function(){
