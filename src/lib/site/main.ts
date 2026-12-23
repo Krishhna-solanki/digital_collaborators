@@ -249,13 +249,23 @@ export function initMain() {
       if (match) target = c;
     });
     if (!scrollToCard || !target) return;
-    /* Sticky stacked cards: scrollIntoView uses the stuck rect, so from
-       below the stack every card looks already visible and the last card
-       wins. Use the card's layout offset (offsetTop chain) instead so we
-       land on the requested card itself. */
-    var y = 0, node = target;
-    while (node){ y += node.offsetTop || 0; node = node.offsetParent; }
-    window.scrollTo({top: Math.max(0, y - 104), behavior: REDUCED ? "auto" : "smooth"});
+    /* Sticky stacked cards: neither scrollIntoView nor offsetTop works
+       from below the stack — a stuck card reports its pushed-to-the-
+       container-bottom position, so every target overshoots to the last
+       card. Compute the card's true layout position instead: stack top
+       (stack itself is not sticky) + heights/margins of previous cards.
+       Scroll just past the point where the target sticks at its sticky
+       top (102px + i*14 desktop / 86px + i*10 mobile, from CSS), well
+       before the next card (a full card height + 15vh later) covers it. */
+    var idx = Array.prototype.indexOf.call(cards, target);
+    var layoutTop = stackEl.getBoundingClientRect().top + window.scrollY;
+    for (var k = 0; k < idx; k++){
+      layoutTop += cards[k].offsetHeight +
+        (parseFloat(getComputedStyle(cards[k]).marginBottom) || 0);
+    }
+    var stickyTop = parseFloat(getComputedStyle(target).top) || 102;
+    var y = layoutTop - stickyTop + 40;
+    window.scrollTo({top: Math.max(0, y), behavior: REDUCED ? "auto" : "smooth"});
     setTimeout(function(){
       target.classList.remove("flash");
       void target.offsetWidth;
